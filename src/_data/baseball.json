@@ -1,6 +1,6 @@
 {
   "currentSeason": "fall2026",
-  "lastUpdated": "2026-12-06T10:11:22.264Z",
+  "lastUpdated": "2026-12-07T10:12:53.657Z",
   "seasons": {
     "fall2025": {
       "id": "fall2025",
@@ -1423,25 +1423,25 @@
       "position": "Utility (P/IF/OF)",
       "stats": {
         "hitting": {
-          "PA": 21,
-          "H": 2,
-          "2B": 0,
+          "PA": 25,
+          "H": 3,
+          "2B": 1,
           "3B": 0,
           "HR": 0,
-          "RBI": 2,
+          "RBI": 3,
           "R": 3,
-          "BB": 2,
+          "BB": 3,
           "K": 8,
           "HBP": 2,
           "SF": 0,
           "FC": 1,
-          "SB": 1,
+          "SB": 2,
           "CS": 1,
-          "RISP": 7,
-          "RISP_H": 1,
-          "hard_contact": 1,
+          "RISP": 8,
+          "RISP_H": 2,
+          "hard_contact": 2,
           "pitches_seen": 23,
-          "AB": 17
+          "AB": 20
         },
         "fielding": {
           "PO": 11,
@@ -1462,9 +1462,9 @@
           "PC": 0
         },
         "games": {
-          "total": 6,
-          "played": 6,
-          "wins": 3,
+          "total": 7,
+          "played": 7,
+          "wins": 4,
           "losses": 3,
           "ties": 0
         },
@@ -1779,33 +1779,85 @@
               },
               "avg": 0
             }
+          },
+          {
+            "date": "2026-12-06",
+            "opponent": "The OG",
+            "location": "\"@Monte Vista HS\"",
+            "result": "W",
+            "score": "7-12",
+            "played": true,
+            "rating": "",
+            "notable": "",
+            "stats": {
+              "hitting": {
+                "PA": 4,
+                "AB": 3,
+                "H": 1,
+                "2B": 1,
+                "3B": 0,
+                "HR": 0,
+                "RBI": 1,
+                "R": 0,
+                "BB": 1,
+                "K": 0,
+                "HBP": 0,
+                "SF": 0,
+                "FC": 0,
+                "SB": 1,
+                "CS": 0,
+                "RISP": 1,
+                "RISP_H": 1,
+                "hard_contact": 1,
+                "pitches_seen": 0
+              },
+              "fielding": {
+                "PO": 0,
+                "A": 0,
+                "E": 0,
+                "TC": 0,
+                "DP": 0
+              },
+              "pitching": {
+                "IP": 0,
+                "H_p": 0,
+                "R_p": 0,
+                "ER": 0,
+                "BB_p": 0,
+                "K_p": 0,
+                "HR_p": 0,
+                "BF": 0,
+                "PC": 0
+              },
+              "avg": 0.3333333333333333
+            }
           }
         ],
         "calculated": {
-          "AVG": 0.11764705882352941,
-          "OBP": 0.2857142857142857,
+          "AVG": 0.15,
+          "OBP": 0.32,
           "singles": 2,
-          "tb": 2,
-          "SLG": 0.11764705882352941,
-          "OPS": 0.40336134453781514,
-          "BABIP": 0.2222222222222222,
-          "ISO": 0,
-          "XBH": 0,
-          "XBH_pct": 0,
-          "BB_pct": 0.09523809523809523,
-          "K_pct": 0.38095238095238093,
-          "clutch_avg": 0.14285714285714285,
-          "contact_quality": 0.058823529411764705,
+          "tb": 4,
+          "SLG": 0.2,
+          "OPS": 0.52,
+          "BABIP": 0.25,
+          "ISO": 0.05000000000000002,
+          "XBH": 1,
+          "XBH_pct": 0.3333333333333333,
+          "BB_pct": 0.12,
+          "K_pct": 0.32,
+          "clutch_avg": 0.25,
+          "contact_quality": 0.1,
           "ERA": 9,
           "WHIP": 2.3333333333333335,
           "K_BB": 0.4444444444444444,
           "K9": 6,
           "BB9": 13.5,
           "fieldingPct": 0.8695652173913043,
-          "rangeFactor": 3.3333333333333335
+          "rangeFactor": 2.857142857142857
         }
       },
-      "gamesProcessed": 6
+      "gamesProcessed": 7
     }
   }
 }
