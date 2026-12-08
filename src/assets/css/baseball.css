@@ -318,6 +318,7 @@ tr.game-detail > td {
   .league-standings .clinch-badge { font-size: 12px; margin-left: 2px; padding: 0 3px; white-space: nowrap; }
 }
 
+.league-standings .tb-mark { text-decoration: underline dotted; }
 .league-standings tr.is-me {
   background: var(--accent-yellow);
 }

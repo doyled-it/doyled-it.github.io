@@ -26,6 +26,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defaultPlayoffSpots } from "../lib/league-predictions.mjs";
+import { rankTeams } from "../lib/standings.mjs";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const API = "https://se-api.sportsengine.com/v3/microsites/events";
@@ -113,16 +114,16 @@ function buildSeason(events, teamName, cfg = {}) {
   const recStr = (t) => { const r = rec.get(t); return r ? `${r.W} - ${r.L}` : ""; };
   for (const s of schedule) { s.away.record = recStr(s.away.team); s.home.record = recStr(s.home.team); }
 
-  // Standings, ranked by win pct then run differential.
-  const standings = [...rec.values()]
-    .map((r) => {
+  // Standings in rule-book order: win %, head-to-head, fewest runs allowed.
+  const standings = rankTeams(
+    [...rec.values()].map((r) => {
       const denom = r.W + r.L + r.T || 1;
       return { ...r, PCT: Math.round(((r.W + 0.5 * r.T) / denom) * 1000) / 1000, diff: r.RF - r.RA };
-    })
-    .sort((a, b) => b.PCT - a.PCT || b.diff - a.diff);
+    }),
+    schedule,
+  );
   const lead = standings[0];
-  standings.forEach((t, i) => {
-    t.rank = i + 1;
+  standings.forEach((t) => {
     t.GB = lead ? Math.round((((lead.W - t.W) + (t.L - lead.L)) / 2) * 10) / 10 : 0;
   });
   const ordered = standings.map(({ rank, team, W, L, T, GP, PCT, GB, RF, RA, diff }) =>

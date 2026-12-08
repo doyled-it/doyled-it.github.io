@@ -489,7 +489,7 @@
   {% endif %}
 
   <div class="league-block">
-    <h3>LEAGUE STANDINGS <span class="league-sub">{{ season.league.divisionName }} · top {{ season.league.playoffSpots }} make playoffs{% if season.league.note %} · {{ season.league.note }}{% endif %}</span></h3>
+    <h3>LEAGUE STANDINGS <span class="league-sub">{{ season.league.divisionName }} · top {{ season.league.playoffSpots }} make playoffs · * = seeded by tiebreaker{% if season.league.note %} · {{ season.league.note }}{% endif %}</span></h3>
     <div class="table-scroll">
     <table class="stat-table league-standings">
       <thead>
@@ -512,7 +512,7 @@
           {% set isMine = userTeams.includes(t.team) %}
           {% set diff = t.RF - t.RA %}
         <tr{% if isMine %} class="is-me"{% endif %}>
-          <td>{{ t.rank }}</td>
+          <td>{% if t.tiebreak %}<span class="tb-mark" data-tip="Tied on win % · {{ t.tiebreak }} (SDABL rule 8.2)">{{ t.rank }}*</span>{% else %}{{ t.rank }}{% endif %}</td>
           <td class="team-col">{{ t.team }}{% if isMine %} <span class="me-badge">YOU</span>{% endif %}{% if t.clinched %} <span class="clinch-badge clinched" data-tip="Clinched a playoff spot — even if they lose out, no one can pass or tie them">CLINCHED</span>{% elif t.eliminated %} <span class="clinch-badge eliminated" data-tip="Mathematically eliminated from playoffs — cannot reach the cutoff even by winning out">OUT</span>{% endif %}</td>
           <td>{{ t.W }}</td>
           <td>{{ t.L }}</td>
