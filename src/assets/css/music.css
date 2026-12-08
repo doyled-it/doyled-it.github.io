@@ -341,7 +341,7 @@
    (1 hour-label row + 7 day rows) */
 .music-heatmap {
   display: grid;
-  grid-template-columns: 28px repeat(24, 1fr);
+  grid-template-columns: 28px repeat(24, minmax(0, 1fr));
   gap: 2px;
   font-family: var(--font-mono);
 }
@@ -424,7 +424,7 @@
   .music-grid { grid-template-columns: 1fr; }
   .music-tags-list { gap: 4px 8px; }
   .music-tag { font-size: 12px !important; }
-  .music-heatmap { grid-template-columns: 22px repeat(24, 1fr); }
+  .music-heatmap { grid-template-columns: 22px repeat(24, minmax(0, 1fr)); gap: 1px; }
   .music-heatmap-hour-label { font-size: 7px; }
   .music-heatmap-day-label { font-size: 8px; }
 }

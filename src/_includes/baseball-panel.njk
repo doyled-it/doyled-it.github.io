@@ -489,19 +489,21 @@
   {% endif %}
 
   <div class="league-block">
-    <h3>LEAGUE STANDINGS <span class="league-sub">{{ season.league.divisionName }} · top {{ season.league.playoffSpots }} make playoffs</span></h3>
+    <h3>LEAGUE STANDINGS <span class="league-sub">{{ season.league.divisionName }} · top {{ season.league.playoffSpots }} make playoffs{% if season.league.note %} · {{ season.league.note }}{% endif %}</span></h3>
+    <div class="table-scroll">
     <table class="stat-table league-standings">
       <thead>
         <tr>
           <th data-tip="Rank">#</th>
           <th class="team-col">Team</th>
-          {{ th("W") }}{{ th("L") }}{{ th("T") }}
+          {{ th("W") }}{{ th("L") }}
+          <th class="col-opt" data-tip="Ties">T</th>
           <th data-tip="Games Played">GP</th>
           <th data-tip="Winning percentage">PCT</th>
-          <th data-tip="Runs For">RF</th>
-          <th data-tip="Runs Allowed">RA</th>
+          <th class="col-opt" data-tip="Runs For">RF</th>
+          <th class="col-opt" data-tip="Runs Allowed">RA</th>
           <th data-tip="Run differential (RF - RA)">DIFF</th>
-          <th data-tip="Pythagorean expected win% from RF²/(RF²+RA²) — baseball exponent 1.83">PYTH</th>
+          <th class="col-opt" data-tip="Pythagorean expected win% from RF²/(RF²+RA²) — baseball exponent 1.83">PYTH</th>
           <th data-tip="Monte Carlo playoff odds: 1000 simulations of the remaining schedule using 70% Pythagorean + 30% actual win%">PLAYOFF%</th>
         </tr>
       </thead>
@@ -511,16 +513,16 @@
           {% set diff = t.RF - t.RA %}
         <tr{% if isMine %} class="is-me"{% endif %}>
           <td>{{ t.rank }}</td>
-          <td class="team-col">{{ t.team }}{% if isMine %} <span class="me-badge">YOU</span>{% endif %}{% if t.clinched %} <span class="clinch-badge clinched" data-tip="Clinched a playoff spot — even if they lose out, no one can pass them">CLINCHED</span>{% elif t.eliminated %} <span class="clinch-badge eliminated" data-tip="Mathematically eliminated from playoffs — cannot reach the cutoff even by winning out">OUT</span>{% endif %}</td>
+          <td class="team-col">{{ t.team }}{% if isMine %} <span class="me-badge">YOU</span>{% endif %}{% if t.clinched %} <span class="clinch-badge clinched" data-tip="Clinched a playoff spot — even if they lose out, no one can pass or tie them">CLINCHED</span>{% elif t.eliminated %} <span class="clinch-badge eliminated" data-tip="Mathematically eliminated from playoffs — cannot reach the cutoff even by winning out">OUT</span>{% endif %}</td>
           <td>{{ t.W }}</td>
           <td>{{ t.L }}</td>
-          <td>{{ t.T }}</td>
+          <td class="col-opt">{{ t.T }}</td>
           <td>{{ t.GP }}</td>
-          <td class="stat-rate">{{ t.PCT | fmtRate }}</td>
-          <td>{{ t.RF }}</td>
-          <td>{{ t.RA }}</td>
+          <td class="stat-rate {% if t.PCT > 0.5 %}stat-good{% elif t.PCT < 0.5 %}stat-poor{% else %}stat-even{% endif %}">{{ t.PCT | fmtRate }}</td>
+          <td class="col-opt">{{ t.RF }}</td>
+          <td class="col-opt">{{ t.RA }}</td>
           <td class="stat-rate {% if diff > 0 %}stat-good{% elif diff < 0 %}stat-poor{% endif %}">{{ "+" if diff > 0 }}{{ diff }}</td>
-          <td class="stat-rate">{{ t.pyth | fmtRate }}</td>
+          <td class="stat-rate col-opt {% if t.pyth > 0.5 %}stat-good{% elif t.pyth < 0.5 %}stat-poor{% else %}stat-even{% endif %}">{{ t.pyth | fmtRate }}</td>
           <td class="stat-rate {% if t.playoffPct >= 0.75 %}stat-great{% elif t.playoffPct >= 0.40 %}stat-good{% elif t.playoffPct >= 0.15 %}stat-average{% else %}stat-poor{% endif %}">{{ t.playoffPct | fmtPct(0) }}</td>
         </tr>
         {% if loop.index == season.league.playoffSpots %}
@@ -529,6 +531,7 @@
         {% endfor %}
       </tbody>
     </table>
+    </div>
   </div>
 
   {% if season.league.allHistory and season.league.allHistory.length > 0 and season.league.history and season.league.history.length > 1 %}
@@ -590,8 +593,9 @@
   </div>
   {% endif %}
 
-  {% if season.league.playoffBracket and season.league.playoffBracket.qf1 %}
   {% set pb = season.league.playoffBracket %}
+  {% set br = season.league.bracket %}
+  {% if pb and pb.size == 6 and pb.qf1 %}
   <div class="league-block">
     <h3>PLAYOFF BRACKET <span class="league-sub">final results</span></h3>
     <div class="bracket">
@@ -648,8 +652,38 @@
       </div>
     </div>
   </div>
-  {% elif season.league.bracket %}
-  {% set br = season.league.bracket %}
+  {% elif pb and pb.size == 4 and pb.sf1 %}
+  <div class="league-block">
+    <h3>PLAYOFF BRACKET <span class="league-sub">final results</span></h3>
+    <div class="bracket bracket--four">
+      <div class="bracket-col col-sf">
+        <div class="bracket-round">Semifinals</div>
+        {% for g in [pb.sf1, pb.sf2] %}
+        {% if g %}
+        <div class="bracket-matchup slot-s{{ loop.index }}">
+          <div class="seed-line{% if g.aWon %} winner{% else %} loser{% endif %}"><span class="seed">{{ loop.index }}</span> <span class="t {% if userTeams.includes(g.teamA) %}is-me{% endif %}">{{ g.teamA }}</span> {% if g.aScore != null %}<span class="br-score">{{ g.aScore }}</span>{% elif g.aWon %}<span class="br-badge">W</span>{% else %}<span class="br-badge">L</span>{% endif %}</div>
+          <div class="vs">{{ g.date }}</div>
+          <div class="seed-line{% if g.bWon %} winner{% else %} loser{% endif %}"><span class="seed">{{ 5 - loop.index }}</span> <span class="t {% if userTeams.includes(g.teamB) %}is-me{% endif %}">{{ g.teamB }}</span> {% if g.bScore != null %}<span class="br-score">{{ g.bScore }}</span>{% elif g.bWon %}<span class="br-badge">W</span>{% else %}<span class="br-badge">L</span>{% endif %}</div>
+        </div>
+        {% endif %}
+        {% endfor %}
+      </div>
+      <div class="bracket-col col-final">
+        <div class="bracket-round">Championship</div>
+        <div class="bracket-matchup championship">
+        {% if pb.champ %}
+          <div class="seed-line{% if pb.champ.aWon %} winner{% else %} loser{% endif %}"><span class="t {% if userTeams.includes(pb.champ.teamA) %}is-me{% endif %}">{{ pb.champ.teamA }}</span> {% if pb.champ.aScore != null %}<span class="br-score">{{ pb.champ.aScore }}</span>{% elif pb.champ.aWon %}<span class="br-badge">W</span>{% else %}<span class="br-badge">L</span>{% endif %}</div>
+          <div class="vs">{{ pb.champ.date }}</div>
+          <div class="seed-line{% if pb.champ.bWon %} winner{% else %} loser{% endif %}"><span class="t {% if userTeams.includes(pb.champ.teamB) %}is-me{% endif %}">{{ pb.champ.teamB }}</span> {% if pb.champ.bScore != null %}<span class="br-score">{{ pb.champ.bScore }}</span>{% elif pb.champ.bWon %}<span class="br-badge">W</span>{% else %}<span class="br-badge">L</span>{% endif %}</div>
+          <div class="champion-label">🏆 {{ pb.champ.winner }}</div>
+        {% else %}
+          <div class="championship-tbd">SF1 Winner<br>vs<br>SF2 Winner</div>
+        {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% elif br and br.size == 6 %}
   <div class="league-block">
     <h3>PROJECTED BRACKET <span class="league-sub">as of current standings</span></h3>
     <div class="bracket">
@@ -691,6 +725,29 @@
         </div>
       </div>
 
+      <div class="bracket-col col-final">
+        <div class="bracket-round">Championship</div>
+        <div class="bracket-matchup championship">
+          <div class="championship-tbd">SF1 Winner<br>vs<br>SF2 Winner</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% elif br and br.size == 4 %}
+  <div class="league-block">
+    <h3>PROJECTED BRACKET <span class="league-sub">as of current standings · top {{ season.league.playoffSpots }}, no byes</span></h3>
+    <div class="bracket bracket--four">
+      <div class="bracket-col col-sf">
+        <div class="bracket-round">Semifinals</div>
+        {% for m in [br.sf1, br.sf2] %}
+        <div class="bracket-matchup slot-s{{ loop.index }}">
+          <div class="seed-line"><span class="seed">{{ loop.index }}</span> <span class="t {% if userTeams.includes(m.high.team) %}is-me{% endif %}">{{ m.high.team }}</span> <span class="rec">{{ m.high.W }}-{{ m.high.L }}</span></div>
+          <div class="vs">vs</div>
+          <div class="seed-line"><span class="seed">{{ 5 - loop.index }}</span> <span class="t {% if userTeams.includes(m.low.team) %}is-me{% endif %}">{{ m.low.team }}</span> <span class="rec">{{ m.low.W }}-{{ m.low.L }}</span></div>
+          <div class="bracket-prob">{{ m.highWinProb | fmtPct(0) }} / {{ m.lowWinProb | fmtPct(0) }}</div>
+        </div>
+        {% endfor %}
+      </div>
       <div class="bracket-col col-final">
         <div class="bracket-round">Championship</div>
         <div class="bracket-matchup championship">
