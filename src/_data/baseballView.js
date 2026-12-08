@@ -14,6 +14,7 @@ import {
   evaluatePredictions,
   defaultPlayoffSpots,
 } from "../../lib/league-predictions.mjs";
+import { rankTeams } from "../../lib/standings.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const jsonPath = join(here, "baseball.json");
@@ -71,17 +72,9 @@ function computeStandings(allEvents, fallback = []) {
     diff: t.RF - t.RA,
   }));
 
-  // Sort by PCT, then diff.
-  out.sort((a, b) => b.PCT - a.PCT || b.diff - a.diff || b.W - a.W);
-  // Rank with ties (same PCT → same rank).
-  let prev = null, rank = 0, seen = 0;
-  for (const t of out) {
-    seen++;
-    if (prev === null || t.PCT !== prev) rank = seen;
-    t.rank = rank;
-    prev = t.PCT;
-  }
-  return out;
+  // SDABL rule-book order (Section 8): win %, then head-to-head, then fewest
+  // runs allowed. rank is the seed; tiebreak explains a tie-decided spot.
+  return rankTeams(out, allEvents);
 }
 
 // Parse a schedule date string like "Apr 19" (with optional ISO fallback).
@@ -316,6 +309,7 @@ function enrichLeague(league) {
         simulations: 1000,
         playoffSpots,
         totalGames,
+        played: results,
       }),
       clinched: status.clinched,
       eliminated: status.eliminated,
