@@ -216,6 +216,7 @@
 .stat-good { color: #0f7a1e; }
 .stat-average { color: #b38600; }
 .stat-poor { color: #b32020; }
+.stat-even { color: var(--ink); }
 
 /* Advanced metrics table sits flush with primary stats */
 .stat-table--advanced { margin-top: 6px; }

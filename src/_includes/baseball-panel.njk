@@ -518,11 +518,11 @@
           <td>{{ t.L }}</td>
           <td class="col-opt">{{ t.T }}</td>
           <td>{{ t.GP }}</td>
-          <td class="stat-rate">{{ t.PCT | fmtRate }}</td>
+          <td class="stat-rate {% if t.PCT > 0.5 %}stat-good{% elif t.PCT < 0.5 %}stat-poor{% else %}stat-even{% endif %}">{{ t.PCT | fmtRate }}</td>
           <td class="col-opt">{{ t.RF }}</td>
           <td class="col-opt">{{ t.RA }}</td>
           <td class="stat-rate {% if diff > 0 %}stat-good{% elif diff < 0 %}stat-poor{% endif %}">{{ "+" if diff > 0 }}{{ diff }}</td>
-          <td class="stat-rate col-opt">{{ t.pyth | fmtRate }}</td>
+          <td class="stat-rate col-opt {% if t.pyth > 0.5 %}stat-good{% elif t.pyth < 0.5 %}stat-poor{% else %}stat-even{% endif %}">{{ t.pyth | fmtRate }}</td>
           <td class="stat-rate {% if t.playoffPct >= 0.75 %}stat-great{% elif t.playoffPct >= 0.40 %}stat-good{% elif t.playoffPct >= 0.15 %}stat-average{% else %}stat-poor{% endif %}">{{ t.playoffPct | fmtPct(0) }}</td>
         </tr>
         {% if loop.index == season.league.playoffSpots %}
