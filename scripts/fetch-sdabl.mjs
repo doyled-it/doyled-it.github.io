@@ -5,9 +5,18 @@
 // sdabl1.info, which broke when SDABL moved behind a SportsEngine login:
 // the public season site still reads this API with no auth.
 //
-// Config: scripts/sdabl-sources.json maps seasonId -> { program_id, team }.
+// Config: scripts/sdabl-sources.json maps seasonId -> { program_id, team, ... }.
 // program_id is the SportsEngine program for that season (find it in the
 // schedule page's network calls); team is your team's exact display name.
+// Optional per-season overrides, for when the league changes format midseason
+// (rainouts, a short division) and the API can't tell us:
+//   playoffSpots  how many teams make the playoffs (default: by team count,
+//                 see defaultPlayoffSpots in lib/league-predictions.mjs)
+//   totalGames    games per team (default: games on your team's card)
+//   note          short text shown next to the standings header
+//   extraGames    [{ isoDate, time, away, home, venue }] games announced but
+//                 not yet on the SportsEngine schedule; dropped automatically
+//                 once the league posts the same matchup on that date.
 //
 // SDABL is the source of truth for wins, losses and final scores. Your
 // Obsidian notes remain the source of truth for personal batting/fielding
@@ -16,10 +25,10 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { defaultPlayoffSpots } from "../lib/league-predictions.mjs";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const API = "https://se-api.sportsengine.com/v3/microsites/events";
-const PLAYOFF_SPOTS = 6;
 
 const sources = JSON.parse(
   readFileSync(join(repoRoot, "scripts/sdabl-sources.json"), "utf8")
@@ -43,7 +52,7 @@ const fmt = (iso, opts) =>
   new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", ...opts }).format(new Date(iso));
 
 // Build the full division schedule for the team's division.
-function buildSeason(events, teamName) {
+function buildSeason(events, teamName, cfg = {}) {
   const games = events.filter((e) => e.event_type === "game");
 
   // The team's division is whichever division its principal sits in.
@@ -123,6 +132,32 @@ function buildSeason(events, teamName) {
     (s) => (s.home.team === teamName || s.away.team === teamName) && !isBye(s.home.team) && !isBye(s.away.team)
   );
 
+  // Games the league has announced but not posted yet. Skip any whose matchup
+  // already appears on that date so the real listing wins once it exists.
+  for (const x of cfg.extraGames || []) {
+    const pair = [x.away, x.home].sort().join("|");
+    const dupe = schedule.some(
+      (s) => s.isoDate === x.isoDate && [s.away.team, s.home.team].sort().join("|") === pair
+    );
+    if (dupe) continue;
+    const d = new Date(`${x.isoDate}T12:00:00Z`);
+    schedule.push({
+      date: new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric" }).format(d),
+      dow: new Intl.DateTimeFormat("en-US", { timeZone: "UTC", weekday: "short" }).format(d),
+      isoDate: x.isoDate,
+      time: x.time || "TBD",
+      status: "Scheduled",
+      completed: false,
+      away: { team: x.away, score: null, record: recStr(x.away) },
+      home: { team: x.home, score: null, record: recStr(x.home) },
+      venue: x.venue || "",
+      recapUrl: null,
+      manual: true,
+      _iso: d.toISOString(),
+    });
+  }
+  schedule.sort((a, b) => (a.isoDate < b.isoDate ? -1 : a.isoDate > b.isoDate ? 1 : 0));
+
   // Drop the private sort key.
   for (const s of schedule) delete s._iso;
 
@@ -131,8 +166,9 @@ function buildSeason(events, teamName) {
     source: "se-api",
     divisionName,
     userTeams: [teamName],
-    playoffSpots: PLAYOFF_SPOTS,
-    totalGames: myGames.length,
+    playoffSpots: cfg.playoffSpots ?? defaultPlayoffSpots(ordered.length),
+    totalGames: cfg.totalGames ?? myGames.length,
+    ...(cfg.note ? { note: cfg.note } : {}),
     standings: ordered,
     schedule,
   };
@@ -145,7 +181,7 @@ league.seasons = league.seasons || {};
 for (const [seasonId, cfg] of Object.entries(sources)) {
   console.log(`\u{1F3DF}️  sdabl: ${seasonId} (${cfg.team})...`);
   const events = await fetchEvents(cfg.program_id);
-  const season = buildSeason(events, cfg.team);
+  const season = buildSeason(events, cfg.team, cfg);
   league.seasons[seasonId] = season;
   const done = season.schedule.filter((s) => s.completed).length;
   console.log(`   ${season.divisionName}: ${season.schedule.length} games (${done} final), ${season.totalGames} on ${cfg.team}'s card`);

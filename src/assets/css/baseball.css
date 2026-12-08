@@ -302,6 +302,21 @@ tr.game-detail > td {
   font-weight: 700;
   white-space: nowrap;
 }
+/* Wide tables scroll inside their own box instead of pushing the page. */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+@media (max-width: 560px) {
+  /* Phones: drop the secondary standings columns (T, RF, RA, PYTH) — DIFF
+     and PLAYOFF% carry the same story — and let long team names wrap. */
+  .league-standings .col-opt { display: none; }
+  .league-standings .team-col { white-space: normal; min-width: 7.5em; }
+  .league-standings .me-badge,
+  .league-standings .clinch-badge { font-size: 12px; margin-left: 2px; padding: 0 3px; white-space: nowrap; }
+}
+
 .league-standings tr.is-me {
   background: var(--accent-yellow);
 }
@@ -484,7 +499,7 @@ tr.playoff-cutoff > td {
    from the middle pair of QF matchups. */
 .bracket {
   display: grid;
-  grid-template-columns: minmax(220px, 1fr) minmax(220px, 1fr) minmax(220px, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
   padding: 16px;
   background: var(--card-body);
@@ -512,6 +527,13 @@ tr.playoff-cutoff > td {
 
 /* Championship: dead-center across all 4 slots */
 .col-final .championship { grid-row: 2 / span 4; align-self: center; }
+
+/* Four-team bracket: no quarterfinals, semis feed straight into the final. */
+.bracket--four { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-width: 520px; }
+.bracket--four .bracket-col { grid-template-rows: auto repeat(2, minmax(90px, 1fr)); }
+.bracket--four .col-sf .slot-s1 { grid-row: 2; align-self: stretch; }
+.bracket--four .col-sf .slot-s2 { grid-row: 3; align-self: stretch; }
+.bracket--four .col-final .championship { grid-row: 2 / span 2; }
 
 /* BYE matchups are visually quieter — they're just a team awaiting an opponent */
 .bracket-matchup.bye-matchup {
@@ -618,6 +640,12 @@ tr.playoff-cutoff > td {
     align-self: stretch;
   }
   .bracket-matchup.championship { min-height: 0; padding: 12px; }
+}
+@media (max-width: 720px) {
+  .bracket--four .bracket-col { grid-template-rows: none; }
+  .bracket--four .col-sf .slot-s1,
+  .bracket--four .col-sf .slot-s2,
+  .bracket--four .col-final .championship { grid-row: auto; }
 }
 
 /* Clinching / elimination badges */

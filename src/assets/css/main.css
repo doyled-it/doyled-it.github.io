@@ -596,7 +596,7 @@ th[data-tip] {
   line-height: 1.35;
   padding: 8px 10px;
   width: max-content;
-  max-width: 260px;
+  max-width: min(260px, 80vw);
   white-space: normal;
   text-align: left;
   text-transform: none;
@@ -624,6 +624,11 @@ th[data-tip] {
 [data-tip]:focus::after,
 [data-tip]:hover::before,
 [data-tip]:focus::before { opacity: 1; }
+/* Resting tooltips are invisible but still take up layout, and a 260px box
+   hanging off a cell near the right edge widens the whole page on phones
+   (the "everything scrolls sideways" bug). Only render them while active. */
+[data-tip]:not(:hover):not(:focus)::after,
+[data-tip]:not(:hover):not(:focus)::before { display: none; }
 
 /* Projects page — sectioned layout with category icons */
 .projects-intro {

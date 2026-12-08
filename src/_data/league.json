@@ -3969,14 +3969,15 @@
       ]
     },
     "fall2026": {
-      "updated": "2026-12-07T23:54:36.165Z",
+      "updated": "2026-12-08T00:10:41.234Z",
       "source": "se-api",
       "divisionName": "25A",
       "userTeams": [
         "Expos (25A)"
       ],
-      "playoffSpots": 6,
-      "totalGames": 12,
+      "playoffSpots": 4,
+      "totalGames": 9,
+      "note": "rain-shortened to 9 games, 2-round playoff",
       "standings": [
         {
           "rank": 1,
@@ -5130,6 +5131,27 @@
           },
           "venue": "BYE · Week off",
           "recapUrl": null
+        },
+        {
+          "date": "Dec 13",
+          "dow": "Sun",
+          "isoDate": "2026-12-13",
+          "time": "Morning",
+          "status": "Scheduled",
+          "completed": false,
+          "away": {
+            "team": "Bubblegum Boys",
+            "score": null,
+            "record": "5 - 3"
+          },
+          "home": {
+            "team": "THE OG",
+            "score": null,
+            "record": "4 - 4"
+          },
+          "venue": "Makeup game (9th game, not yet on SDABL schedule)",
+          "recapUrl": null,
+          "manual": true
         }
       ]
     }
