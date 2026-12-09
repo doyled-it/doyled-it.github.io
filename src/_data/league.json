@@ -3969,7 +3969,7 @@
       ]
     },
     "fall2026": {
-      "updated": "2026-12-08T10:12:18.743Z",
+      "updated": "2026-12-09T10:14:27.491Z",
       "source": "se-api",
       "divisionName": "25A",
       "userTeams": [
@@ -4737,26 +4737,6 @@
           "dow": "Sun",
           "isoDate": "2026-11-08",
           "time": "1:00 PM",
-          "status": "Scheduled",
-          "completed": false,
-          "away": {
-            "team": "Bubblegum Boys",
-            "score": null,
-            "record": "5 - 3"
-          },
-          "home": {
-            "team": "Bombers",
-            "score": null,
-            "record": "0 - 8"
-          },
-          "venue": "Chollas · Field",
-          "recapUrl": null
-        },
-        {
-          "date": "Nov 8",
-          "dow": "Sun",
-          "isoDate": "2026-11-08",
-          "time": "1:00 PM",
           "status": "Final",
           "completed": true,
           "away": {
@@ -4771,6 +4751,26 @@
           },
           "venue": "Presidio · Field",
           "recapUrl": "https://game-recap.ui.sportngin.com/public/261679d2-0fdd-4477-b5b6-d9df658e4e01"
+        },
+        {
+          "date": "Nov 8",
+          "dow": "Sun",
+          "isoDate": "2026-11-08",
+          "time": "1:00 PM",
+          "status": "Scheduled",
+          "completed": false,
+          "away": {
+            "team": "Bubblegum Boys",
+            "score": null,
+            "record": "5 - 3"
+          },
+          "home": {
+            "team": "Bombers",
+            "score": null,
+            "record": "0 - 8"
+          },
+          "venue": "Chollas · Field",
+          "recapUrl": null
         },
         {
           "date": "Nov 8",
@@ -5136,22 +5136,81 @@
           "date": "Dec 13",
           "dow": "Sun",
           "isoDate": "2026-12-13",
-          "time": "Morning",
+          "time": "8:30 AM",
           "status": "Scheduled",
           "completed": false,
           "away": {
-            "team": "Bubblegum Boys",
-            "score": null,
-            "record": "5 - 3"
-          },
-          "home": {
             "team": "THE OG",
             "score": null,
             "record": "4 - 4"
           },
-          "venue": "Makeup game (9th game, not yet on SDABL schedule)",
-          "recapUrl": null,
-          "manual": true
+          "home": {
+            "team": "Bubblegum Boys",
+            "score": null,
+            "record": "5 - 3"
+          },
+          "venue": "Hilton Head · Field",
+          "recapUrl": null
+        },
+        {
+          "date": "Dec 13",
+          "dow": "Sun",
+          "isoDate": "2026-12-13",
+          "time": "12:30 PM",
+          "status": "Scheduled",
+          "completed": false,
+          "away": {
+            "team": "TBD",
+            "score": null,
+            "record": ""
+          },
+          "home": {
+            "team": "Reapers Baseball Club",
+            "score": null,
+            "record": "6 - 3"
+          },
+          "venue": "Monte Vista HS · JV",
+          "recapUrl": null
+        },
+        {
+          "date": "Dec 13",
+          "dow": "Sun",
+          "isoDate": "2026-12-13",
+          "time": "12:30 PM",
+          "status": "Scheduled",
+          "completed": false,
+          "away": {
+            "team": "Vaqueros",
+            "score": null,
+            "record": "2 - 7"
+          },
+          "home": {
+            "team": "Bombers",
+            "score": null,
+            "record": "0 - 8"
+          },
+          "venue": "Chollas · Field",
+          "recapUrl": null
+        },
+        {
+          "date": "Dec 13",
+          "dow": "Sun",
+          "isoDate": "2026-12-13",
+          "time": "12:30 PM",
+          "status": "Scheduled",
+          "completed": false,
+          "away": {
+            "team": "TBD",
+            "score": null,
+            "record": ""
+          },
+          "home": {
+            "team": "Fighting Friars",
+            "score": null,
+            "record": "7 - 2"
+          },
+          "venue": "Hilton Head · Field",
+          "recapUrl": null
         }
       ]
     }
