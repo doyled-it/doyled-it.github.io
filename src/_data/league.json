@@ -3969,7 +3969,7 @@
       ]
     },
     "fall2026": {
-      "updated": "2026-12-10T10:14:48.274Z",
+      "updated": "2026-12-11T10:14:40.023Z",
       "source": "se-api",
       "divisionName": "25A",
       "userTeams": [
@@ -4048,27 +4048,27 @@
           "rank": 6,
           "team": "Vaqueros",
           "W": 2,
-          "L": 7,
+          "L": 8,
           "T": 0,
-          "GP": 9,
-          "PCT": 0.222,
-          "GB": 5,
+          "GP": 10,
+          "PCT": 0.2,
+          "GB": 5.5,
           "RF": 81,
-          "RA": 131,
-          "diff": -50
+          "RA": 140,
+          "diff": -59
         },
         {
           "rank": 7,
           "team": "Bombers",
-          "W": 0,
+          "W": 1,
           "L": 8,
           "T": 0,
-          "GP": 8,
-          "PCT": 0,
-          "GB": 6.5,
-          "RF": 47,
+          "GP": 9,
+          "PCT": 0.111,
+          "GB": 6,
+          "RF": 56,
           "RA": 144,
-          "diff": -97
+          "diff": -88
         }
       ],
       "schedule": [
@@ -4122,7 +4122,7 @@
           "away": {
             "team": "Vaqueros",
             "score": null,
-            "record": "2 - 7"
+            "record": "2 - 8"
           },
           "home": {
             "team": "BYE",
@@ -4147,7 +4147,7 @@
           "home": {
             "team": "Bombers",
             "score": 2,
-            "record": "0 - 8"
+            "record": "1 - 8"
           },
           "venue": "Chollas · Field",
           "recapUrl": "https://game-recap.ui.sportngin.com/public/85cbb436-5da5-40ae-9898-e251a349f519"
@@ -4187,7 +4187,7 @@
           "home": {
             "team": "Vaqueros",
             "score": 8,
-            "record": "2 - 7"
+            "record": "2 - 8"
           },
           "venue": "San Ysidro HS · JV",
           "recapUrl": "https://game-recap.ui.sportngin.com/public/f3ad3f1e-217b-41fc-affd-ef43994577c6"
@@ -4222,7 +4222,7 @@
           "away": {
             "team": "Bombers",
             "score": 5,
-            "record": "0 - 8"
+            "record": "1 - 8"
           },
           "home": {
             "team": "Bubblegum Boys",
@@ -4247,7 +4247,7 @@
           "home": {
             "team": "Vaqueros",
             "score": 2,
-            "record": "2 - 7"
+            "record": "2 - 8"
           },
           "venue": "Otay Ranch HS · JV",
           "recapUrl": "https://game-recap.ui.sportngin.com/public/e8aeee36-fbbe-4abf-bc9b-54dec71a36d0"
@@ -4307,7 +4307,7 @@
           "home": {
             "team": "Bombers",
             "score": 12,
-            "record": "0 - 8"
+            "record": "1 - 8"
           },
           "venue": "Chollas · Field",
           "recapUrl": "https://game-recap.ui.sportngin.com/public/a228e167-c49c-47f3-894d-1435638a2946"
@@ -4322,7 +4322,7 @@
           "away": {
             "team": "Bombers",
             "score": 8,
-            "record": "0 - 8"
+            "record": "1 - 8"
           },
           "home": {
             "team": "Reapers Baseball Club",
@@ -4367,7 +4367,7 @@
           "home": {
             "team": "Bombers",
             "score": 6,
-            "record": "0 - 8"
+            "record": "1 - 8"
           },
           "venue": "Presidio · Field",
           "recapUrl": "https://game-recap.ui.sportngin.com/public/a832e065-6320-45d7-90dc-ec019e152c7b"
@@ -4382,7 +4382,7 @@
           "away": {
             "team": "Vaqueros",
             "score": 4,
-            "record": "2 - 7"
+            "record": "2 - 8"
           },
           "home": {
             "team": "Expos (25A)",
@@ -4442,7 +4442,7 @@
           "away": {
             "team": "Bombers",
             "score": null,
-            "record": "0 - 8"
+            "record": "1 - 8"
           },
           "home": {
             "team": "BYE",
@@ -4467,7 +4467,7 @@
           "home": {
             "team": "Vaqueros",
             "score": null,
-            "record": "2 - 7"
+            "record": "2 - 8"
           },
           "venue": "Hilton Head · Field",
           "recapUrl": null
@@ -4522,12 +4522,12 @@
           "away": {
             "team": "Bombers",
             "score": 2,
-            "record": "0 - 8"
+            "record": "1 - 8"
           },
           "home": {
             "team": "Vaqueros",
             "score": 14,
-            "record": "2 - 7"
+            "record": "2 - 8"
           },
           "venue": "Chollas · Field",
           "recapUrl": "https://game-recap.ui.sportngin.com/public/f828c9c2-a8f3-4858-b5d5-0dc4d36049a0"
@@ -4587,7 +4587,7 @@
           "home": {
             "team": "Bombers",
             "score": 2,
-            "record": "0 - 8"
+            "record": "1 - 8"
           },
           "venue": "Chollas · Field",
           "recapUrl": "https://game-recap.ui.sportngin.com/public/19aa968e-16c3-4ab0-a3d2-c86aec9b5883"
@@ -4602,7 +4602,7 @@
           "away": {
             "team": "Vaqueros",
             "score": 17,
-            "record": "2 - 7"
+            "record": "2 - 8"
           },
           "home": {
             "team": "Bubblegum Boys",
@@ -4647,7 +4647,7 @@
           "home": {
             "team": "Vaqueros",
             "score": null,
-            "record": "2 - 7"
+            "record": "2 - 8"
           },
           "venue": "Presidio · Field",
           "recapUrl": null
@@ -4702,7 +4702,7 @@
           "away": {
             "team": "Bombers",
             "score": null,
-            "record": "0 - 8"
+            "record": "1 - 8"
           },
           "home": {
             "team": "Expos (25A)",
@@ -4722,7 +4722,7 @@
           "away": {
             "team": "Vaqueros",
             "score": null,
-            "record": "2 - 7"
+            "record": "2 - 8"
           },
           "home": {
             "team": "THE OG",
@@ -4747,7 +4747,7 @@
           "home": {
             "team": "Bombers",
             "score": null,
-            "record": "0 - 8"
+            "record": "1 - 8"
           },
           "venue": "Chollas · Field",
           "recapUrl": null
@@ -4762,7 +4762,7 @@
           "away": {
             "team": "Vaqueros",
             "score": 3,
-            "record": "2 - 7"
+            "record": "2 - 8"
           },
           "home": {
             "team": "Fighting Friars",
@@ -4842,7 +4842,7 @@
           "away": {
             "team": "Bombers",
             "score": null,
-            "record": "0 - 8"
+            "record": "1 - 8"
           },
           "home": {
             "team": "THE OG",
@@ -4862,7 +4862,7 @@
           "away": {
             "team": "Vaqueros",
             "score": 6,
-            "record": "2 - 7"
+            "record": "2 - 8"
           },
           "home": {
             "team": "Reapers Baseball Club",
@@ -4947,7 +4947,7 @@
           "home": {
             "team": "Vaqueros",
             "score": null,
-            "record": "2 - 7"
+            "record": "2 - 8"
           },
           "venue": "San Ysidro HS · JV",
           "recapUrl": null
@@ -4962,7 +4962,7 @@
           "away": {
             "team": "Bombers",
             "score": null,
-            "record": "0 - 8"
+            "record": "1 - 8"
           },
           "home": {
             "team": "BYE",
@@ -4982,7 +4982,7 @@
           "away": {
             "team": "Bombers",
             "score": null,
-            "record": "0 - 8"
+            "record": "1 - 8"
           },
           "home": {
             "team": "THE OG",
@@ -5007,7 +5007,7 @@
           "home": {
             "team": "Bombers",
             "score": 10,
-            "record": "0 - 8"
+            "record": "1 - 8"
           },
           "venue": "Hilton Head · Field",
           "recapUrl": "https://game-recap.ui.sportngin.com/public/72dbe99f-b20e-404f-b74f-17f44b26320b"
@@ -5042,7 +5042,7 @@
           "away": {
             "team": "Vaqueros",
             "score": 14,
-            "record": "2 - 7"
+            "record": "2 - 8"
           },
           "home": {
             "team": "Bubblegum Boys",
@@ -5062,7 +5062,7 @@
           "away": {
             "team": "Vaqueros",
             "score": 13,
-            "record": "2 - 7"
+            "record": "2 - 8"
           },
           "home": {
             "team": "THE OG",
@@ -5082,7 +5082,7 @@
           "away": {
             "team": "Bombers",
             "score": null,
-            "record": "0 - 8"
+            "record": "1 - 8"
           },
           "home": {
             "team": "BYE",
@@ -5160,26 +5160,6 @@
           "status": "Scheduled",
           "completed": false,
           "away": {
-            "team": "Vaqueros",
-            "score": null,
-            "record": "2 - 7"
-          },
-          "home": {
-            "team": "Bombers",
-            "score": null,
-            "record": "0 - 8"
-          },
-          "venue": "Chollas · Field",
-          "recapUrl": null
-        },
-        {
-          "date": "Dec 13",
-          "dow": "Sun",
-          "isoDate": "2026-12-13",
-          "time": "12:30 PM",
-          "status": "Scheduled",
-          "completed": false,
-          "away": {
             "team": "TBD",
             "score": null,
             "record": ""
@@ -5190,6 +5170,46 @@
             "record": "7 - 2"
           },
           "venue": "Hilton Head · Field",
+          "recapUrl": null
+        },
+        {
+          "date": "Dec 13",
+          "dow": "Sun",
+          "isoDate": "2026-12-13",
+          "time": "12:30 PM",
+          "status": "Final",
+          "completed": true,
+          "away": {
+            "team": "Vaqueros",
+            "score": 0,
+            "record": "2 - 8"
+          },
+          "home": {
+            "team": "Bombers",
+            "score": 9,
+            "record": "1 - 8"
+          },
+          "venue": "Chollas · Field",
+          "recapUrl": "https://game-recap.ui.sportngin.com/public/ee308ca7-b91a-4a4b-84d0-09429e96f94b"
+        },
+        {
+          "date": "Dec 13",
+          "dow": "Sun",
+          "isoDate": "2026-12-13",
+          "time": "12:30 PM",
+          "status": "Scheduled",
+          "completed": false,
+          "away": {
+            "team": "Expos (25A)",
+            "score": null,
+            "record": "6 - 3"
+          },
+          "home": {
+            "team": "Reapers Baseball Club",
+            "score": null,
+            "record": "6 - 3"
+          },
+          "venue": "Monte Vista HS · JV",
           "recapUrl": null
         }
       ]
