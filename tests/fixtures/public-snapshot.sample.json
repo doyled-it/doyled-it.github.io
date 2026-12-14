@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "kind": "public",
+  "generatedAt": "2026-12-14T12:00:00Z",
+  "sources": {
+    "github": { "fetchedAt": "2026-12-14T12:00:00Z" },
+    "codeberg": { "fetchedAt": "2026-12-14T12:00:00Z" }
+  },
+  "projects": [
+    {
+      "name": "sample-planner",
+      "repo": "example-org/sample-planner",
+      "url": "https://github.com/example-org/sample-planner",
+      "visibility": "public",
+      "host": "github",
+      "description": "An invented planner used as page fixture data.",
+      "section": "Projects with roadmaps",
+      "sprite": "janus",
+      "latestRelease": null,
+      "lastPush": "2026-12-12T09:00:00Z",
+      "ci": { "status": "passing", "url": "https://github.com/example-org/sample-planner/actions" },
+      "roadmapUrl": "https://github.com/example-org/sample-planner/blob/main/roadmap/roadmap.json",
+      "roadmap": {
+        "version": 4,
+        "issuesDone": 22,
+        "issuesTotal": 43,
+        "currentEpic": { "id": "e3", "name": "Sample epic", "inProgress": 2, "blocked": 0 },
+        "latestTimeline": { "title": "Sample milestone reached", "date": "2026-12-14" }
+      }
+    },
+    {
+      "name": "sample-mapper",
+      "repo": "example-org/sample-mapper",
+      "url": "https://codeberg.org/example-org/sample-mapper",
+      "visibility": "public",
+      "host": "codeberg",
+      "description": "A second invented project with a blocked epic.",
+      "section": "Projects with roadmaps",
+      "sprite": "janus",
+      "latestRelease": { "name": "v0.2.0", "date": "2026-11-05" },
+      "lastPush": "2026-12-13T09:00:00Z",
+      "ci": { "status": "failing" },
+      "roadmapUrl": "https://codeberg.org/example-org/sample-mapper/src/branch/main/roadmap.json",
+      "roadmap": {
+        "version": "2",
+        "issuesDone": 8,
+        "issuesTotal": 28,
+        "currentEpic": { "id": "e1", "name": "Foundations", "inProgress": 1, "blocked": 2 },
+        "latestTimeline": null
+      }
+    },
+    {
+      "name": "sample-tool",
+      "repo": "example-org/sample-tool",
+      "url": "https://github.com/example-org/sample-tool",
+      "visibility": "public",
+      "host": "github",
+      "description": "A small invented command line tool.",
+      "section": "Tools & AI",
+      "sprite": "tools-ai",
+      "latestRelease": { "name": "v1.4.1", "date": "2026-11-05" },
+      "lastPush": "2026-12-14T08:00:00Z",
+      "ci": { "status": "none" }
+    },
+    {
+      "name": "sample-tool-with-an-extremely-long-unbroken-name-that-keeps-going-and-going-forever",
+      "repo": "example-org/sample-long",
+      "url": "https://github.com/example-org/sample-long",
+      "visibility": "public",
+      "host": "github",
+      "section": "Tools & AI",
+      "sprite": "tools-ai",
+      "lastPush": "2026-10-01T08:00:00Z",
+      "ci": { "status": "running" }
+    },
+    {
+      "name": "sample-board",
+      "repo": "example-org/sample-board",
+      "url": "https://github.com/example-org/sample-board",
+      "visibility": "public",
+      "description": "Lands in a section with no sprite.",
+      "section": "Home & hardware",
+      "lastPush": "2026-06-01T08:00:00Z",
+      "ci": { "status": "unknown" }
+    }
+  ]
+}

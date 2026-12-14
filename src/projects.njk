@@ -5,22 +5,9 @@ cardNum: 2
 cardTitle: projects
 ---
 <h2>◆ Projects ◆</h2>
-<p class="projects-intro">Public open-source things I've built or contributed to.</p>
+<p class="projects-intro">Public open-source things I've built or contributed to. Projects with a roadmap come first, with live progress.</p>
 
-{% for section in projects %}
-<section class="projects-section">
-  <header class="projects-section-head">
-    <img src="/assets/sprites/projects/{{ section.sprite }}.png" alt="" class="projects-section-icon">
-    <h3>{{ section.title }}</h3>
-  </header>
-  <ul class="projects-list">
-    {% for item in section.items %}
-    <li>
-      <a href="{{ item.url }}"><strong>{{ item.name }}</strong></a>
-      {%- if item.description %} · {{ item.description }}{% endif %}
-      {%- if item.extra %} {{ item.extra.before }} <a href="{{ item.extra.url }}">{{ item.extra.label }}</a>.{% endif %}
-    </li>
-    {% endfor %}
-  </ul>
-</section>
-{% endfor %}
+{#- The Worker replaces everything between the markers with rows rendered from
+    the public snapshot (lib/projects-route.mjs). This message is what shows
+    when the Worker is bypassed or the snapshot is missing. -#}
+<div id="projects-rows"><!--projects-rows--><p class="projects-empty">The project list is unavailable right now. Try again in a few minutes.</p><!--/projects-rows--></div>

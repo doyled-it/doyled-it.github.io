@@ -6,7 +6,7 @@ compatibility_flags = [ "nodejs_compat" ]
 [assets]
 directory = "./_site"
 binding = "ASSETS"
-run_worker_first = [ "/card/chat" ]
+run_worker_first = [ "/card/chat", "/projects", "/projects/" ]
 
 [vars]
 CARD_CHAT_DISABLED = "false"
@@ -14,3 +14,7 @@ CARD_CHAT_DISABLED = "false"
 [[kv_namespaces]]
 binding = "RATE_LIMIT"
 id = "c407eee5592549e194ad8c2b4ee04698"
+
+[[kv_namespaces]]
+binding = "OVERVIEW_PUBLIC"
+id = "56fd0cdeb41d4ff0bad8cc2e72d37052"
