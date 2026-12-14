@@ -37,10 +37,10 @@ test("a shell without markers is returned as is", async () => {
   assert.equal(await res.text(), "<p>x</p>");
 });
 
-test("a render failure keeps the shell message and does not throw", async () => {
-  const bad = structuredClone(fixture);
-  bad.projects = { not: "an array" };
+test("a render exception keeps the shell and its message, cached briefly", async () => {
+  const bad = { schemaVersion: 1, kind: "public", projects: [{ name: "x", get ci() { throw new Error("boom"); } }] };
   const res = await serveProjects(req, { ASSETS: assets, SNAPSHOT_SOURCE: "fixture" }, { fixture: bad });
   assert.equal(res.status, 200);
-  assert.match(await res.text(), /unavailable/);
+  assert.match(await res.text(), /fallback/);
+  assert.equal(res.headers.get("cache-control"), "public, max-age=60");
 });
