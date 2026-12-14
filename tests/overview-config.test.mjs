@@ -64,3 +64,16 @@ test("no public page or include links to the overview", () => {
     }
   }
 });
+
+test("og and twitter tags are suppressed on noindex pages but kept on public pages", () => {
+  const base = read("../src/_includes/base.njk");
+  const a = base.indexOf("{% if not noindex %}");
+  const b = base.indexOf('<link rel="icon"', a);
+  const block = base.slice(a, b);
+  for (const t of ["og:title", "og:description", "og:url", "og:locale", "twitter:card"]) assert.ok(block.includes(t), t);
+  if (fs.existsSync(new URL("../_site/overview/index.html", import.meta.url))) {
+    const shell = read("../_site/overview/index.html");
+    assert.doesNotMatch(shell, /og:|twitter:card|canonical/);
+    assert.match(read("../_site/projects/index.html"), /og:locale[\s\S]*twitter:card/);
+  }
+});
