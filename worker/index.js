@@ -11,6 +11,10 @@
 //   OVERVIEW_PUBLIC     : KV namespace holding the public projects snapshot
 //                         (not provisioned yet; /projects/ shows a plain
 //                         "unavailable" message until it is bound)
+//   OVERVIEW_PRIVATE    : KV namespace holding the private snapshot; read only
+//                         after a verified Cloudflare Access JWT
+//   ACCESS_TEAM_DOMAIN  : var, "<team>.cloudflareaccess.com"; empty = /overview is 404
+//   ACCESS_AUD          : var, the Access app AUD tag (64 hex); empty = /overview is 404
 //   SNAPSHOT_SOURCE     : "fixture" in local dev to render sample projects
 //   RATE_LIMIT          — KV namespace (optional; rate-limit becomes a no-op
 //                         if absent, which is the local-dev default)
@@ -20,6 +24,7 @@ import Anthropic from "@anthropic-ai/sdk";
 // it bundles bio.json with summarized golf/baseball stats and paper list.
 import bio from "../src/_data/bio-bundle.json";
 import { serveProjects } from "../lib/projects-route.mjs";
+import { handleOverview } from "../lib/overview-route.mjs";
 // Invented sample data, used only when SNAPSHOT_SOURCE is "fixture" (local dev).
 import projectsFixture from "../tests/fixtures/public-snapshot.sample.json";
 
@@ -31,6 +36,9 @@ const SYSTEM_PROMPT = buildSystemPrompt(bio);
 
 export default {
   async fetch(request, env) {
+    // The private overview comes first, before routing, assets or any KV access.
+    const overview = await handleOverview(request, env);
+    if (overview) return overview;
     const url = new URL(request.url);
     if (url.pathname === "/api/chat") return handleChat(request, env);
     if ((url.pathname === "/projects" || url.pathname === "/projects/") && request.method === "GET") {
