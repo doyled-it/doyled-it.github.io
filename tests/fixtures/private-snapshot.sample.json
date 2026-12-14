@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "kind": "private",
+  "generatedAt": "2026-12-14T12:00:00Z",
+  "sources": {
+    "github": { "fetchedAt": "2026-12-14T12:00:00Z" },
+    "codeberg": { "fetchedAt": "2026-12-14T12:00:00Z" },
+    "roadmaps": { "fetchedAt": "2026-12-14T12:00:00Z", "unavailable": true, "note": "Sample roadmap folder is not mounted" }
+  },
+  "projects": [
+    {
+      "name": "sample-planner",
+      "repo": "example-org/sample-planner",
+      "url": "https://github.com/example-org/sample-planner",
+      "visibility": "public",
+      "host": "github",
+      "description": "An invented planner used as page fixture data.",
+      "section": "Projects with roadmaps",
+      "sprite": "janus",
+      "latestRelease": null,
+      "lastPush": "2026-12-12T09:00:00Z",
+      "ci": { "status": "passing", "url": "https://github.com/example-org/sample-planner/actions" },
+      "roadmapUrl": "https://github.com/example-org/sample-planner/blob/main/roadmap/roadmap.json",
+      "roadmapPublic": true,
+      "roadmap": {
+        "version": 4,
+        "issuesDone": 22,
+        "issuesTotal": 43,
+        "currentEpic": { "id": "e3", "name": "Sample epic", "inProgress": 2, "blocked": 0 },
+        "latestTimeline": { "title": "Sample milestone reached", "date": "2026-12-14" }
+      }
+    },
+    {
+      "name": "sample-vault",
+      "repo": "example-org/sample-vault",
+      "url": "https://github.com/example-org/sample-vault",
+      "visibility": "private",
+      "host": "github",
+      "description": "An invented private project with a blocked epic.",
+      "section": "Projects with roadmaps",
+      "sprite": "janus",
+      "latestRelease": { "name": "v0.2.0", "date": "2026-11-05" },
+      "lastPush": "2026-12-13T09:00:00Z",
+      "ci": { "status": "failing" },
+      "roadmapPublic": false,
+      "roadmap": {
+        "version": "2",
+        "issuesDone": 8,
+        "issuesTotal": 28,
+        "currentEpic": { "id": "e1", "name": "Foundations", "inProgress": 1, "blocked": 2 },
+        "latestTimeline": { "title": "Sample design approved", "date": "2026-12-13" }
+      }
+    },
+    {
+      "name": "sample-ledger",
+      "visibility": "private",
+      "description": "An invented roadmap-only row with no repository.",
+      "section": "Projects with roadmaps",
+      "sprite": "janus",
+      "roadmapPublic": false,
+      "roadmapOnly": true,
+      "relatedRepos": [
+        { "repo": "example-org/sample-ledger-api", "url": "https://github.com/example-org/sample-ledger-api" },
+        { "repo": "example-org/sample-ledger-ui", "url": "https://github.com/example-org/sample-ledger-ui" }
+      ],
+      "roadmap": {
+        "version": 1,
+        "issuesDone": 3,
+        "issuesTotal": 12,
+        "currentEpic": null,
+        "latestTimeline": { "title": "Sample kickoff", "date": "2026-12-10" }
+      }
+    },
+    {
+      "name": "sample-codeberg-tool",
+      "repo": "example-org/sample-codeberg-tool",
+      "url": "https://codeberg.org/example-org/sample-codeberg-tool",
+      "visibility": "private",
+      "host": "codeberg",
+      "description": "An invented project hosted elsewhere.",
+      "section": "Tools and AI",
+      "sprite": "tools-ai",
+      "latestRelease": null,
+      "lastPush": "2026-12-14T08:00:00Z",
+      "ci": { "status": "none" },
+      "roadmapPublic": false
+    },
+    {
+      "name": "sample-notes",
+      "repo": "example-org/sample-notes",
+      "url": "https://github.com/example-org/sample-notes",
+      "visibility": "public",
+      "host": "github",
+      "description": "An invented small public project.",
+      "section": "Tools and AI",
+      "sprite": "tools-ai",
+      "latestRelease": { "name": "v1.0.0", "date": "2026-10-01" },
+      "lastPush": "2026-12-14T11:00:00Z",
+      "ci": { "status": "running" },
+      "roadmapPublic": false
+    }
+  ]
+}

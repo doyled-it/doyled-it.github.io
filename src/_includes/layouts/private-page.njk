@@ -1,0 +1,12 @@
+---
+layout: base.njk
+---
+{#- Like card-page, but without the footer card navigation: this page is not
+    part of the public card sequence and links to nothing public-facing. -#}
+<main class="card" id="main">
+  {% include "titlebar.njk" %}
+  {% include "marquee.njk" %}
+  <div class="card-body">
+    {{ content | safe }}
+  </div>
+</main>

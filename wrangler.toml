@@ -6,10 +6,15 @@ compatibility_flags = [ "nodejs_compat" ]
 [assets]
 directory = "./_site"
 binding = "ASSETS"
-run_worker_first = [ "/card/chat", "/projects", "/projects/" ]
+run_worker_first = [ "/card/chat", "/projects", "/projects/", "/overview", "/overview/*", "/overview*" ]
 
 [vars]
 CARD_CHAT_DISABLED = "false"
+# Cloudflare Access settings for /overview. Not secret. Empty means the Worker
+# answers every /overview request with a plain 404. Fill in after the Access
+# application exists: "<team>.cloudflareaccess.com" and the app's 64 char AUD tag.
+ACCESS_TEAM_DOMAIN = ""
+ACCESS_AUD = ""
 
 [[kv_namespaces]]
 binding = "RATE_LIMIT"
@@ -18,3 +23,7 @@ id = "c407eee5592549e194ad8c2b4ee04698"
 [[kv_namespaces]]
 binding = "OVERVIEW_PUBLIC"
 id = "56fd0cdeb41d4ff0bad8cc2e72d37052"
+
+[[kv_namespaces]]
+binding = "OVERVIEW_PRIVATE"
+id = "4a1d674f07c24d3399ad8cefdb2e3061"
