@@ -36,3 +36,11 @@ test("a shell without markers is returned as is", async () => {
   const res = await serveProjects(req, { ASSETS: plain, SNAPSHOT_SOURCE: "fixture" }, { fixture });
   assert.equal(await res.text(), "<p>x</p>");
 });
+
+test("a render failure keeps the shell message and does not throw", async () => {
+  const bad = structuredClone(fixture);
+  bad.projects = { not: "an array" };
+  const res = await serveProjects(req, { ASSETS: assets, SNAPSHOT_SOURCE: "fixture" }, { fixture: bad });
+  assert.equal(res.status, 200);
+  assert.match(await res.text(), /unavailable/);
+});

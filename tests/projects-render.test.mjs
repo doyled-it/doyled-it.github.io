@@ -122,3 +122,12 @@ test("empty, missing or malformed snapshots give a plain message", () => {
     assert.match(html, /unavailable/);
   }
 });
+
+test("an off-schema ci.status falls back to CI unknown instead of throwing", () => {
+  for (const status of ["constructor", "__proto__", "toString", "hasOwnProperty", "nope"]) {
+    const s = clone();
+    s.projects[0].ci = { status };
+    const html = renderProjectRows(s, NOW);
+    assert.match(html, /CI unknown/);
+  }
+});
