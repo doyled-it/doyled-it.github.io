@@ -15,7 +15,7 @@
   },
   "doyled-it/claude-skills": {
     "url": "https://github.com/doyled-it/doyled-it-skills",
-    "description": "Personal Claude Code skills marketplace",
+    "description": "Personal agent harness skills marketplace",
     "language": "Python",
     "homepage": null,
     "archived": false
