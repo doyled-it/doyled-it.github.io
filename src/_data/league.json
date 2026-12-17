@@ -3969,7 +3969,7 @@
       ]
     },
     "fall2026": {
-      "updated": "2026-12-16T10:11:19.152Z",
+      "updated": "2026-12-17T10:10:22.716Z",
       "source": "se-api",
       "divisionName": "25A",
       "userTeams": [
@@ -5211,6 +5211,46 @@
           },
           "venue": "Monte Vista HS · JV",
           "recapUrl": "https://game-recap.ui.sportngin.com/public/9977b0a4-ca2f-4c13-9c8f-fe36bf725d34"
+        },
+        {
+          "date": "Dec 20",
+          "dow": "Sun",
+          "isoDate": "2026-12-20",
+          "time": "8:30 AM",
+          "status": "Scheduled",
+          "completed": false,
+          "away": {
+            "team": "THE OG",
+            "score": null,
+            "record": "5 - 4"
+          },
+          "home": {
+            "team": "Reapers Baseball Club",
+            "score": null,
+            "record": "7 - 3"
+          },
+          "venue": "Montgomery HS · Varsity",
+          "recapUrl": null
+        },
+        {
+          "date": "Dec 20",
+          "dow": "Sun",
+          "isoDate": "2026-12-20",
+          "time": "1:00 PM",
+          "status": "Scheduled",
+          "completed": false,
+          "away": {
+            "team": "Bubblegum Boys",
+            "score": null,
+            "record": "5 - 4"
+          },
+          "home": {
+            "team": "Bombers",
+            "score": null,
+            "record": "1 - 8"
+          },
+          "venue": "McElroy · Field",
+          "recapUrl": null
         }
       ]
     }
