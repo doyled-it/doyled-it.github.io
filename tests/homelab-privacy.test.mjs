@@ -35,7 +35,7 @@ export function findLeaks(text) {
 }
 
 test("the scanner flags real-looking values and allows invented ones", () => {
-  assert.deepEqual(findLeaks("host 192.168.1.20 up"), ["IPv4 literal"]);
+  assert.deepEqual(findLeaks("host 203.0.113.20 up"), ["IPv4 literal"]);
   assert.ok(findLeaks("box.local:8080").includes("host:port literal"));
   assert.ok(findLeaks("nas:8080").includes("bare host:port literal"));
   assert.deepEqual(findLeaks("at 2026-12-14T12:00:00Z"), []);
