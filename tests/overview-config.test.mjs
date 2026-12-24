@@ -21,7 +21,9 @@ test("Access vars hold real values that the Worker's validation accepts", () => 
 test("the Worker runs first for /overview and everything under or beside it", () => {
   const m = toml.match(/run_worker_first = \[([^\]]*)\]/);
   assert.ok(m);
-  for (const p of ['"/overview"', '"/overview/*"', '"/overview*"']) assert.ok(m[1].includes(p), p);
+  // Wrangler rejects a pattern that another one makes redundant, so one glob covers all.
+  assert.ok(m[1].includes('"/overview*"'));
+  assert.doesNotMatch(m[1], /"\/overview"|"\/overview\/\*"/);
 });
 
 test("the Worker hands every request to the overview gate before anything else", () => {
