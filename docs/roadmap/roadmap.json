@@ -347,7 +347,16 @@
       "author": "doyled-it-site level 1 (claude-opus-5-5)",
       "title": "Stale PRs settled",
       "text": "With the owner's OK, #10 was closed as superseded (stats already run daily) and #9 was closed with its branch kept; its GrapheneOS post joins the next posts list. stale-prs is done."
+    },
+    {
+      "date": "2026-12-24",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "Leads started",
+      "text": "The roadmap PR #25 merged after its build passed. Sonnet leads started for post-format (blog) and retire-stats-site (tidy) in Orca run run_2780f1d47271. post-format's D gate waits on a mockup for the owner."
     }
   ],
-  "agreed_by": "the owner (Michael), 2026-12-24"
+  "agreed_by": "the owner (Michael), 2026-12-24",
+  "orca": {
+    "run": "run_2780f1d47271"
+  }
 }
