@@ -1,15 +1,31 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { handleOverview, SHELL_START, SHELL_END, MISS_PATH } from "../lib/overview-route.mjs";
+import { handleOverview, SHELL_START, SHELL_END, HOMELAB_START, HOMELAB_END, MISS_PATH } from "../lib/overview-route.mjs";
 import { loadPrivateSnapshot } from "../lib/private-snapshot.mjs";
 import { createJwksCache } from "../lib/access-jwt.mjs";
 import { TEAM, AUD, makeKey, claims, signToken, hs256Token, unsignedToken, certsDouble, kvDouble } from "./helpers/access-keys.mjs";
 
 const fixture = JSON.parse(fs.readFileSync(new URL("./fixtures/private-snapshot.sample.json", import.meta.url), "utf8"));
+const homelab = JSON.parse(fs.readFileSync(new URL("./fixtures/homelab-snapshot.sample.json", import.meta.url), "utf8"));
+// The route tests run at a fixed NOW far from the fixture's dates, so move the report to 2 minutes before it.
+homelab.source.fetchedAt = homelab.generatedAt = new Date(1_800_000_000_000 - 120_000).toISOString();
+
+// A KV double that answers per key, like the real namespace, and records reads.
+function keyedKv(values, { throwOn = [] } = {}) {
+  const calls = [];
+  return {
+    calls,
+    async get(key, ...rest) {
+      calls.push(["get", key, ...rest]);
+      if (throwOn.includes(key)) throw new Error("kv down");
+      return Object.hasOwn(values, key) ? values[key] : null;
+    },
+  };
+}
 const NOW = 1_800_000_000_000;
 const nowSec = NOW / 1000;
-const shell = `<html><body><div id="overview-rows">${SHELL_START}<p class="projects-empty">fallback</p>${SHELL_END}</div><!-- homelab-slot --></body></html>`;
+const shell = `<html><body><div id="overview-rows">${SHELL_START}<p class="projects-empty">fallback</p>${SHELL_END}</div><div id="homelab-rows">${HOMELAB_START}${HOMELAB_END}</div></body></html>`;
 
 // What the platform's generic asset 404 looks like (invented but realistic).
 function realistic404() {
@@ -20,7 +36,7 @@ function realistic404() {
 }
 
 function fixtureEnv(over = {}) {
-  const priv = kvDouble(fixture);
+  const priv = keyedKv({ private: fixture, homelab });
   const other = kvDouble(null);
   const assetCalls = [];
   const ASSETS = {
@@ -62,16 +78,65 @@ test("a valid token gets the page with the private headers", async () => {
   const html = await res.text();
   assert.match(html, /sample-planner/);
   assert.doesNotMatch(html, /fallback/);
-  assert.match(html, /homelab-slot/);
+  assert.doesNotMatch(html, /homelab-slot/);
+  assert.match(html, /Sample Wiki/);
   assert.equal(res.headers.get("cache-control"), "private, no-store");
   assert.equal(res.headers.get("x-robots-tag"), "noindex, nofollow");
   assert.equal(res.headers.get("access-control-allow-origin"), null);
   assert.equal(res.headers.get("etag"), null);
   assert.equal(res.headers.get("last-modified"), null);
   assert.match(res.headers.get("content-type"), /text\/html/);
-  assert.equal(priv.calls.length, 1);
-  assert.deepEqual(priv.calls[0], ["get", "private", "json"]);
+  assert.deepEqual(priv.calls, [["get", "private", "json"], ["get", "homelab", "json"]]);
   assert.deepEqual(assetCalls, ["/overview/"]);
+});
+
+async function page(env) {
+  const { deps, good } = await rig();
+  const res = await handleOverview(get("/overview/", good), env, deps);
+  return { res, html: await res.text() };
+}
+
+test("homelab missing: projects rows stay and the block says not reporting, not a gap", async () => {
+  const { env } = fixtureEnv({ OVERVIEW_PRIVATE: keyedKv({ private: fixture }) });
+  const { res, html } = await page(env);
+  assert.equal(res.status, 200);
+  assert.match(html, /sample-planner/);
+  assert.match(html, /Homelab checker not reporting/);
+  assert.doesNotMatch(html, /Sample Wiki/);
+  assert.match(html, new RegExp(`${HOMELAB_START}<section`));
+});
+
+test("homelab KV throws: projects rows unaffected, block says not reporting", async () => {
+  const { env } = fixtureEnv({ OVERVIEW_PRIVATE: keyedKv({ private: fixture, homelab }, { throwOn: ["homelab"] }) });
+  const { res, html } = await page(env);
+  assert.equal(res.status, 200);
+  assert.match(html, /sample-planner/);
+  assert.match(html, /Homelab checker not reporting/);
+});
+
+test("projects missing but homelab present: homelab renders, projects keep the fallback", async () => {
+  const { env } = fixtureEnv({ OVERVIEW_PRIVATE: keyedKv({ homelab }) });
+  const { res, html } = await page(env);
+  assert.equal(res.status, 200);
+  assert.match(html, /Sample Wiki/);
+  assert.match(html, /fallback/);
+});
+
+test("projects KV throws: homelab still renders", async () => {
+  const { env } = fixtureEnv({ OVERVIEW_PRIVATE: keyedKv({ private: fixture, homelab }, { throwOn: ["private"] }) });
+  const { html } = await page(env);
+  assert.match(html, /Sample Wiki/);
+  assert.match(html, /fallback/);
+});
+
+test("a shell without homelab markers still serves the projects rows", async () => {
+  const { env } = fixtureEnv();
+  env.ASSETS = {
+    fetch: async () => new Response(`<div>${SHELL_START}x${SHELL_END}</div>`, { status: 200, headers: { "content-type": "text/html" } }),
+  };
+  const { res, html } = await page(env);
+  assert.equal(res.status, 200);
+  assert.match(html, /sample-planner/);
 });
 
 test("no CORS headers and no preflight handling", async () => {

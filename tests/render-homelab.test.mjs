@@ -29,7 +29,7 @@ test("fresh: strip counts, three groups, age, no stale marker", () => {
   for (const g of ["Services", "Devices", "Connections"]) assert.match(html, new RegExp(`<h4[^>]*>${g}</h4>`));
   assert.match(html, /hl-state-fresh/);
   assert.doesNotMatch(html, /STALE|hl-muted|not reporting/i);
-  assert.doesNotMatch(html, /—/);
+  assert.doesNotMatch(html, /\u2014/);
 });
 
 test("alert style on a stat only when something is down or degraded", () => {
