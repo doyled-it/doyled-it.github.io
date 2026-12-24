@@ -97,7 +97,7 @@
       "title": "Post format with authorship labels",
       "detail": "Post template and front matter that mark owner-written parts (the intro) and AI-drafted parts (the body) visibly and in the feed, in the site's look; agreed with the owner from a mockup.",
       "epic": "blog",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [],
       "release": "blog",
       "gates": [
@@ -128,9 +128,9 @@
     {
       "id": "pipeline-proof",
       "title": "Prove words to site publishing",
-      "detail": "Publish one post end to end: words editor, published flag, copy workflow, site build, RSS feed, profile writing card.",
+      "detail": "Publish one post end to end: words editor, published flag, copy workflow, site build, RSS feed, profile writing card. Owner chose an 'About this blog' post (owner intro, AI body on the labels and coming posts). The profile writing card also needs profile-cards' feed fix.",
       "epic": "blog",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [
         "post-format"
       ],
@@ -387,6 +387,12 @@
           "text": "The lead implemented before the owner saw the mockup, after an unanswered ask. The owner's decisions matched what was built, so nothing was redone."
         }
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "Post format merged",
+      "text": "The owner approved post-format; site PR #26 and words PR #3 merged. pipeline-proof started with an 'About this blog' post. The overview program will rebase its #21 to #24 onto #26."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
