@@ -97,21 +97,25 @@
       "title": "Post format with authorship labels",
       "detail": "Post template and front matter that mark owner-written parts (the intro) and AI-drafted parts (the body) visibly and in the feed, in the site's look; agreed with the owner from a mockup.",
       "epic": "blog",
-      "status": "in_progress",
+      "status": "in_review",
       "depends_on": [],
       "release": "blog",
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-24"
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/doyled-it.github.io/pull/26"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/doyled-it.github.io/pull/26"
         },
         {
           "gate": "U",
@@ -271,17 +275,19 @@
       "title": "Retire the obsidian-baseball stats site",
       "detail": "Remove the GitHub Pages deploy workflow and turn off Pages in obsidian-baseball, keeping the game data the site reads; check the site's baseball card still updates.",
       "epic": "tidy",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [],
       "release": "tidy",
       "gates": [
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/obsidian-baseball/pull/2"
         },
         {
           "gate": "G",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/doyled-it.github.io/actions/runs/51674231300"
         }
       ]
     },
@@ -290,7 +296,7 @@
       "title": "Fix the profile now cards (Apple Music)",
       "detail": "Replace Last.fm with Apple Music for the listening card: the update-now job mints a MusicKit developer token each run from secrets in doyled-it/doyled-it and reads recent tracks and heavy rotation with a Music User Token the owner gets once from a small sign-in page. The feed fetch sends a proper user agent (or a Cloudflare allow rule, owner OK), and the job fails loudly when every source fails or the user token has expired. Credential work takes the high-effort reviewer.",
       "epic": "tidy",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [],
       "release": "tidy",
       "gates": [
@@ -359,6 +365,26 @@
       "author": "doyled-it-site level 1 (claude-opus-5-5)",
       "title": "profile-cards moves to Apple Music (version 2)",
       "text": "Last.fm now needs a Pro subscription for API keys, so the owner chose Apple Music through their developer account. The Music User Token needs a manual browser sign-in when it expires. The issue still waits for the tidy slot."
+    },
+    {
+      "date": "2026-12-24",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "Stats site retired",
+      "text": "obsidian-baseball PR #2 merged (Opus 4.8 review clean, no leftover references) and GitHub Pages was turned off with the owner's OK. The site's Update Stats Data run afterwards succeeded, so the baseball card still updates. retire-stats-site is done; profile-cards started in the tidy slot."
+    },
+    {
+      "date": "2026-12-24",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "Post format design agreed",
+      "text": "The owner passed D on the mockup with every recommendation: 'Written by Michael' and 'Drafted by AI' labels, optional model name, index badge, build failure for a published AI post without an intro, and separate editor boxes. Site PR #26 and words PR #3 passed R and S. U (owner approval) is open.",
+      "children": [
+        {
+          "date": "2026-12-24",
+          "author": "doyled-it-site level 1 (claude-opus-5-5)",
+          "title": "Built before D",
+          "text": "The lead implemented before the owner saw the mockup, after an unanswered ask. The owner's decisions matched what was built, so nothing was redone."
+        }
+      ]
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
