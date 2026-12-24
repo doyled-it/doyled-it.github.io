@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "kind": "homelab",
+  "generatedAt": "2026-12-14T11:58:00Z",
+  "source": { "fetchedAt": "2026-12-14T11:58:00Z" },
+  "services": [
+    { "id": "svc-wiki", "name": "Sample Wiki", "status": "up", "checkedAt": "2026-12-14T11:58:00Z", "detail": "Notes and docs", "detailUrl": "https://wiki.example.invalid/", "uptimePct": 99.98, "latencyMs": 42 },
+    { "id": "svc-feed", "name": "Sample Feed Reader", "status": "up", "checkedAt": "2026-12-14T11:58:00Z", "uptimePct": 99.91, "latencyMs": 120 },
+    { "id": "svc-ai", "name": "Sample Model Server", "status": "degraded", "checkedAt": "2026-12-14T11:58:00Z", "detail": "Slow responses", "uptimePct": 96.4, "latencyMs": 2300 },
+    { "id": "svc-page", "name": "Sample House Page", "status": "up", "checkedAt": "2026-12-14T11:58:00Z", "uptimePct": 100 }
+  ],
+  "devices": [
+    { "id": "dev-hub-a", "name": "sample-hub-a", "status": "up", "checkedAt": "2026-12-14T11:58:00Z", "uptimePct": 99.9, "cpuPct": 12, "memPct": 48, "diskPct": 61 },
+    { "id": "dev-node-b", "name": "sample-node-b", "status": "up", "checkedAt": "2026-12-14T11:58:00Z", "uptimePct": 98.9, "cpuPct": 9, "memPct": 41, "diskPct": 92 },
+    { "id": "dev-node-c", "name": "sample-node-c", "status": "down", "checkedAt": "2026-12-14T11:58:00Z", "detail": "No metrics", "uptimePct": 91.2 }
+  ],
+  "connections": [
+    { "id": "con-tunnel", "name": "Sample tunnel", "status": "up", "checkedAt": "2026-12-14T11:58:00Z", "from": "sample-hub-a", "to": "Sample Edge", "latencyMs": 18 },
+    { "id": "con-link", "name": "Sample link", "status": "up", "checkedAt": "2026-12-14T11:58:00Z", "from": "sample-hub-a", "to": "sample-node-b" }
+  ]
+}
