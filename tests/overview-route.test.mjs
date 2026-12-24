@@ -375,3 +375,13 @@ test("the fixed miss path is outside /overview and no such file exists in src or
     assert.equal(fs.existsSync(new URL(root + rel, import.meta.url)), false, root);
   }
 });
+
+test("the gate 404 carries no refresh and equals the site 404 byte for byte", async () => {
+  const { env } = fixtureEnv();
+  const { deps } = await rig();
+  const res = await handleOverview(get("/overview/"), env, deps);
+  assert.equal(res.status, 404);
+  const site = await realistic404().text();
+  assert.equal(await res.text(), site);
+  assert.doesNotMatch(site, /http-equiv="refresh"/i);
+});
