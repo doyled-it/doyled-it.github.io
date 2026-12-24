@@ -119,7 +119,9 @@
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-24"
         }
       ]
     },
