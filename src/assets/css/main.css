@@ -470,6 +470,53 @@ a:visited { color: var(--accent-purple); }
 .music-list .when, .music-list .plays { color: #777; font-size: 13px; }
 .post-meta { font-family: var(--font-mono); color: #555; margin-top: -8px; }
 
+/* ---- authorship labels on posts (intro by the owner, body drafted by AI) ---- */
+.authored { margin: 22px 0; }
+.authored-label {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
+  margin: 0; padding: 5px 12px;
+  font-family: var(--font-display); font-weight: 700; font-size: 16px;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  border-bottom: 2px solid var(--ink);
+}
+.authored-label .authored-note {
+  font-family: var(--font-mono); font-weight: 400; font-size: 16px;
+  letter-spacing: 0; text-transform: none;
+}
+.card-body .authored-label { color: var(--ink); font-size: 16px; }
+.card-body .authored-label .authored-note { font-size: 17px; }
+.authored--owner {
+  border: 2px solid var(--ink);
+  background: #fff6bf;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.authored--owner .authored-label { background: var(--accent-yellow); }
+.authored--owner .authored-text { padding: 4px 16px 6px; font-size: 19px; }
+.authored--ai {
+  border: 2px dashed var(--ink);
+  background: #f4ebff;
+}
+.authored--ai .authored-label { background: var(--accent-purple); }
+.authored--ai .authored-text { padding: 4px 18px 8px; }
+.authored-end {
+  margin: 0; padding: 4px 12px;
+  border-top: 2px dashed var(--ink);
+  font-family: var(--font-mono); font-size: 16px; color: #333;
+}
+.authored-text > :first-child { margin-top: 12px; }
+.authored-text h3 { margin-top: 24px; }
+
+/* the existing .post-meta line gains a one-line summary of who wrote what */
+.post-meta .post-by { display: block; }
+.words-by { color: #555; }
+
+@media (max-width: 720px) {
+  .authored-label { padding: 5px 10px; }
+  .authored--owner .authored-text { font-size: 18px; padding: 2px 12px 4px; }
+  .authored--ai .authored-text { padding: 2px 12px 6px; }
+  .authored-label .authored-note { flex-basis: 100%; }
+}
+
 .chiptune-btn {
   position: fixed;
   bottom: 12px;

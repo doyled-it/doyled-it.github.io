@@ -8,8 +8,24 @@ cardTitle: words
   {% include "marquee.njk" %}
   <article class="card-body">
     <h2>◆ {{ title }} ◆</h2>
-    <p class="post-meta"><time datetime="{{ page.date | dateToISOString }}">{{ page.date | readableDate }}</time></p>
-    {{ content | safe }}
+    <p class="post-meta"><time datetime="{{ page.date | dateToISOString }}">{{ page.date | readableDate }}</time>
+      <span class="post-by">{{ authorship.summary }}</span></p>
+    {% if authorship.bodyBy == "owner" %}
+    <section class="authored authored--owner" aria-labelledby="by-owner">
+      <p class="authored-label" id="by-owner">&#9670; Written by Michael</p>
+      <div class="authored-text">{% if authorship.hasIntro %}{{ intro | markdown | safe }}{% endif %}{{ content | safe }}</div>
+    </section>
+    {% else %}
+    <section class="authored authored--owner" aria-labelledby="by-owner">
+      <p class="authored-label" id="by-owner">&#9670; Written by Michael</p>
+      <div class="authored-text">{{ intro | markdown | safe }}</div>
+    </section>
+    <section class="authored authored--ai" aria-labelledby="by-ai">
+      <p class="authored-label" id="by-ai">&#9671; Drafted by AI{% if authorship.model %} <span class="authored-note">{{ authorship.model }}</span>{% endif %}</p>
+      <div class="authored-text">{{ content | safe }}</div>
+      <p class="authored-end">&#9671; end of the AI-drafted section</p>
+    </section>
+    {% endif %}
     <p><a href="/words/">◀ back to words index</a></p>
   </article>
   {% include "footer.njk" %}

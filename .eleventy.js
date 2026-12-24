@@ -45,6 +45,12 @@ export default function (eleventyConfig) {
     return date.toISOString();
   });
 
+  // Renders a front matter string (a post's intro) with the site's own markdown
+  // library, so it matches post bodies exactly. No extra dependency.
+  let md;
+  eleventyConfig.amendLibrary("md", (lib) => { md = lib; });
+  eleventyConfig.addFilter("markdown", (s) => (md ? md.render(String(s ?? "")) : ""));
+
   eleventyConfig.addFilter("dateRange", dateRange);
   eleventyConfig.addFilter("yearOf", yearOf);
   eleventyConfig.addFilter("statColor", statColor);
