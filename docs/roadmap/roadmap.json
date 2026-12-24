@@ -1,6 +1,6 @@
 {
   "title": "doyled-it.com roadmap",
-  "version": "1",
+  "version": "2",
   "date": "2026-12-24",
   "agreed": true,
   "goal": "Make doyled-it.com the place for writing about the projects: a blog with clear labels for what the owner wrote and what AI drafted, posts for the current projects, big-eiffel on the site, and the broken or unused pieces (the old baseball stats site, the stale profile cards, stale PRs) fixed or removed.",
@@ -97,34 +97,40 @@
       "title": "Post format with authorship labels",
       "detail": "Post template and front matter that mark owner-written parts (the intro) and AI-drafted parts (the body) visibly and in the feed, in the site's look; agreed with the owner from a mockup.",
       "epic": "blog",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [],
       "release": "blog",
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-24"
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/doyled-it.github.io/pull/26"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/doyled-it.github.io/pull/26"
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-24"
         }
       ]
     },
     {
       "id": "pipeline-proof",
       "title": "Prove words to site publishing",
-      "detail": "Publish one post end to end: words editor, published flag, copy workflow, site build, RSS feed, profile writing card.",
+      "detail": "Publish one post end to end: words editor, published flag, copy workflow, site build, RSS feed, profile writing card. Owner chose an 'About this blog' post (owner intro, AI body on the labels and coming posts). The profile writing card also needs profile-cards' feed fix.",
       "epic": "blog",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [
         "post-format"
       ],
@@ -271,26 +277,28 @@
       "title": "Retire the obsidian-baseball stats site",
       "detail": "Remove the GitHub Pages deploy workflow and turn off Pages in obsidian-baseball, keeping the game data the site reads; check the site's baseball card still updates.",
       "epic": "tidy",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [],
       "release": "tidy",
       "gates": [
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/obsidian-baseball/pull/2"
         },
         {
           "gate": "G",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/doyled-it.github.io/actions/runs/51674231300"
         }
       ]
     },
     {
       "id": "profile-cards",
-      "title": "Fix the profile now cards",
-      "detail": "Owner makes a new Last.fm API key; the update-now job sends a proper user agent or the feed gets a Cloudflare allow rule (owner OK), and the job fails loudly when every source fails.",
+      "title": "Fix the profile now cards (Apple Music)",
+      "detail": "Replace Last.fm with Apple Music for the listening card: the update-now job mints a MusicKit developer token each run from secrets in doyled-it/doyled-it and reads recent tracks and heavy rotation with a Music User Token the owner gets once from a small sign-in page. The feed fetch sends a proper user agent (or a Cloudflare allow rule, owner OK), and the job fails loudly when every source fails or the user token has expired. Credential work takes the high-effort reviewer.",
       "epic": "tidy",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [],
       "release": "tidy",
       "gates": [
@@ -347,7 +355,48 @@
       "author": "doyled-it-site level 1 (claude-opus-5-5)",
       "title": "Stale PRs settled",
       "text": "With the owner's OK, #10 was closed as superseded (stats already run daily) and #9 was closed with its branch kept; its GrapheneOS post joins the next posts list. stale-prs is done."
+    },
+    {
+      "date": "2026-12-24",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "Leads started",
+      "text": "The roadmap PR #25 merged after its build passed. Sonnet leads started for post-format (blog) and retire-stats-site (tidy) in Orca run run_2780f1d47271. post-format's D gate waits on a mockup for the owner."
+    },
+    {
+      "date": "2026-12-24",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "profile-cards moves to Apple Music (version 2)",
+      "text": "Last.fm now needs a Pro subscription for API keys, so the owner chose Apple Music through their developer account. The Music User Token needs a manual browser sign-in when it expires. The issue still waits for the tidy slot."
+    },
+    {
+      "date": "2026-12-24",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "Stats site retired",
+      "text": "obsidian-baseball PR #2 merged (Opus 4.8 review clean, no leftover references) and GitHub Pages was turned off with the owner's OK. The site's Update Stats Data run afterwards succeeded, so the baseball card still updates. retire-stats-site is done; profile-cards started in the tidy slot."
+    },
+    {
+      "date": "2026-12-24",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "Post format design agreed",
+      "text": "The owner passed D on the mockup with every recommendation: 'Written by Michael' and 'Drafted by AI' labels, optional model name, index badge, build failure for a published AI post without an intro, and separate editor boxes. Site PR #26 and words PR #3 passed R and S. U (owner approval) is open.",
+      "children": [
+        {
+          "date": "2026-12-24",
+          "author": "doyled-it-site level 1 (claude-opus-5-5)",
+          "title": "Built before D",
+          "text": "The lead implemented before the owner saw the mockup, after an unanswered ask. The owner's decisions matched what was built, so nothing was redone."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "Post format merged",
+      "text": "The owner approved post-format; site PR #26 and words PR #3 merged. pipeline-proof started with an 'About this blog' post. The overview program will rebase its #21 to #24 onto #26."
     }
   ],
-  "agreed_by": "the owner (Michael), 2026-12-24"
+  "agreed_by": "the owner (Michael), 2026-12-24",
+  "orca": {
+    "run": "run_2780f1d47271"
+  }
 }
