@@ -64,7 +64,8 @@
       "Review cap: at most 2 Opus 4.8 review rounds per issue (the first review plus one re-review). Later rounds on that issue go to Sonnet, or Haiku for a one-file fix. Security, credential and privacy issues may take a third Opus 4.8 round.",
       "Sub-sessions are nested Orca workers: leads, implementers and reviewers start with `orca orchestration worker-start --environment local --worktree new-child --name <short-name> --agent claude --model <id> --effort <level>` from the starting session's checkout, not the Agent tool or claude -p (except a quick read-only lookup within one turn). Leads follow the same rule for their workers.",
       "Sidebar: start workers without --keep-open unless the owner asks to watch or talk to one, so finished workers close on their own. Before a lead reports worker_done, it closes every worker it kept open (orca terminal close --worktree <selector> --all) once that work is merged or handed on.",
-      "Every lead brief and every handoff document carries these rules."
+      "Every lead brief and every handoff document carries these rules.",
+      "Standing authority (owner, 2026-12-24): level 1 merges any PR whose required gates have all passed. Deploys outside a merge, publishing a post, and anything else outward-facing still go to the owner."
     ],
     "rules_recorded_on": "2026-12-21"
   },
@@ -96,7 +97,7 @@
       "title": "Post format with authorship labels",
       "detail": "Post template and front matter that mark owner-written parts (the intro) and AI-drafted parts (the body) visibly and in the feed, in the site's look; agreed with the owner from a mockup.",
       "epic": "blog",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [],
       "release": "blog",
       "gates": [
@@ -251,7 +252,7 @@
     {
       "id": "post-backlog",
       "title": "Next posts list",
-      "detail": "A ranked list of further posts (birddog after launch, Behind the Screen, the overview pages, unmicd results, three-blueberries and other finished drafts) for the owner to pick from.",
+      "detail": "A ranked list of further posts (birddog after launch, Behind the Screen, the overview pages, unmicd results, three-blueberries and other finished drafts) for the owner to pick from. Include the GrapheneOS migration post from closed PR #9 (branch feat/grapheneos-degoogle-post kept), to move into words.",
       "epic": "blog",
       "status": "to_do",
       "depends_on": [
@@ -270,7 +271,7 @@
       "title": "Retire the obsidian-baseball stats site",
       "detail": "Remove the GitHub Pages deploy workflow and turn off Pages in obsidian-baseball, keeping the game data the site reads; check the site's baseball card still updates.",
       "epic": "tidy",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [],
       "release": "tidy",
       "gates": [
@@ -308,13 +309,16 @@
       "title": "Settle PRs #9 and #10",
       "detail": "Close or rebase #9 (post infrastructure, now owned by words) and #10 (daily stats staleness) with the owner's OK.",
       "epic": "tidy",
-      "status": "to_do",
+      "status": "done",
       "depends_on": [],
       "release": "tidy",
       "gates": [
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-24",
+          "evidence": "https://github.com/doyled-it/doyled-it.github.io/pull/9"
         }
       ]
     }
@@ -331,6 +335,18 @@
       "author": "overview level 1 (claude-opus-5-5)",
       "title": "Roadmap agreed",
       "text": "The owner agreed version 1 and asked for its own orchestrator."
+    },
+    {
+      "date": "2026-12-24",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "Kickoff decisions",
+      "text": "The owner approved merging the roadmap PR after its build, gave standing authority to merge PRs whose required gates have all passed, and started post-format (blog) and retire-stats-site (tidy). profile-cards waits for a new Last.fm key."
+    },
+    {
+      "date": "2026-12-24",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "Stale PRs settled",
+      "text": "With the owner's OK, #10 was closed as superseded (stats already run daily) and #9 was closed with its branch kept; its GrapheneOS post joins the next posts list. stale-prs is done."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24"
