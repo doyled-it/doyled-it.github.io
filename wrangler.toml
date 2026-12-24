@@ -10,11 +10,10 @@ run_worker_first = [ "/card/chat", "/projects", "/projects/", "/overview", "/ove
 
 [vars]
 CARD_CHAT_DISABLED = "false"
-# Cloudflare Access settings for /overview. Not secret. Empty means the Worker
-# answers every /overview request with a plain 404. Fill in after the Access
-# application exists: "<team>.cloudflareaccess.com" and the app's 64 char AUD tag.
-ACCESS_TEAM_DOMAIN = ""
-ACCESS_AUD = ""
+# Cloudflare Access settings for /overview. Not secret. Empty would make the
+# Worker answer every /overview request with a plain 404.
+ACCESS_TEAM_DOMAIN = "curly-poetry-9741.cloudflareaccess.com"
+ACCESS_AUD = "4a14dbe43285db13dbf88a515a78f14017ce74904a84200956d9629d445775de"
 
 [[kv_namespaces]]
 binding = "RATE_LIMIT"

@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { accessConfig } from "../lib/access-jwt.mjs";
 
 const read = (p) => fs.readFileSync(new URL(p, import.meta.url), "utf8");
 const toml = read("../wrangler.toml");
@@ -10,9 +11,11 @@ test("the private namespace is bound as OVERVIEW_PRIVATE", () => {
   assert.match(toml, /binding = "OVERVIEW_PRIVATE"\s*\nid = "4a1d674f07c24d3399ad8cefdb2e3061"/);
 });
 
-test("Access vars exist with empty placeholders", () => {
-  assert.match(toml, /ACCESS_TEAM_DOMAIN = ""/);
-  assert.match(toml, /ACCESS_AUD = ""/);
+test("Access vars hold real values that the Worker's validation accepts", () => {
+  const team = toml.match(/^ACCESS_TEAM_DOMAIN = "([^"]*)"/m)?.[1];
+  const aud = toml.match(/^ACCESS_AUD = "([^"]*)"/m)?.[1];
+  assert.ok(team && aud, "both vars are set and non-empty");
+  assert.deepEqual(accessConfig({ ACCESS_TEAM_DOMAIN: team, ACCESS_AUD: aud }), { teamDomain: team, aud });
 });
 
 test("the Worker runs first for /overview and everything under or beside it", () => {
