@@ -1,6 +1,6 @@
 {
   "title": "doyled-it.com roadmap",
-  "version": "1",
+  "version": "2",
   "date": "2026-12-24",
   "agreed": true,
   "goal": "Make doyled-it.com the place for writing about the projects: a blog with clear labels for what the owner wrote and what AI drafted, posts for the current projects, big-eiffel on the site, and the broken or unused pieces (the old baseball stats site, the stale profile cards, stale PRs) fixed or removed.",
@@ -287,8 +287,8 @@
     },
     {
       "id": "profile-cards",
-      "title": "Fix the profile now cards",
-      "detail": "Owner makes a new Last.fm API key; the update-now job sends a proper user agent or the feed gets a Cloudflare allow rule (owner OK), and the job fails loudly when every source fails.",
+      "title": "Fix the profile now cards (Apple Music)",
+      "detail": "Replace Last.fm with Apple Music for the listening card: the update-now job mints a MusicKit developer token each run from secrets in doyled-it/doyled-it and reads recent tracks and heavy rotation with a Music User Token the owner gets once from a small sign-in page. The feed fetch sends a proper user agent (or a Cloudflare allow rule, owner OK), and the job fails loudly when every source fails or the user token has expired. Credential work takes the high-effort reviewer.",
       "epic": "tidy",
       "status": "to_do",
       "depends_on": [],
@@ -353,6 +353,12 @@
       "author": "doyled-it-site level 1 (claude-opus-5-5)",
       "title": "Leads started",
       "text": "The roadmap PR #25 merged after its build passed. Sonnet leads started for post-format (blog) and retire-stats-site (tidy) in Orca run run_2780f1d47271. post-format's D gate waits on a mockup for the owner."
+    },
+    {
+      "date": "2026-12-24",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "profile-cards moves to Apple Music (version 2)",
+      "text": "Last.fm now needs a Pro subscription for API keys, so the owner chose Apple Music through their developer account. The Music User Token needs a manual browser sign-in when it expires. The issue still waits for the tidy slot."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
