@@ -3969,7 +3969,7 @@
       ]
     },
     "fall2026": {
-      "updated": "2026-12-24T10:10:43.741Z",
+      "updated": "2026-12-24T21:58:39.334Z",
       "source": "se-api",
       "divisionName": "25A",
       "userTeams": [
@@ -5251,6 +5251,26 @@
           },
           "venue": "McElroy · Field",
           "recapUrl": "https://game-recap.ui.sportngin.com/public/5dd79841-e0bc-4c58-8d1f-344a45815ad6"
+        },
+        {
+          "date": "Jan 2",
+          "dow": "Sat",
+          "isoDate": "2027-01-02",
+          "time": "1:00 PM",
+          "status": "Scheduled",
+          "completed": false,
+          "away": {
+            "team": "TBD",
+            "score": null,
+            "record": ""
+          },
+          "home": {
+            "team": "BYE",
+            "score": null,
+            "record": ""
+          },
+          "venue": "Monte Vista HS · Varsity",
+          "recapUrl": null
         }
       ]
     }

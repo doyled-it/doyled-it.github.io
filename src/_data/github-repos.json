@@ -88,7 +88,7 @@
     "description": "A Spotify Heroku app that puts all likes from your Discover Weekly playlist into an archive playlist.",
     "language": "Python",
     "homepage": null,
-    "archived": false
+    "archived": true
   },
   "doyled-it/obsidian-baseball": {
     "url": "https://github.com/doyled-it/obsidian-baseball",
@@ -123,7 +123,7 @@
     "description": "Golf Practice Playbook Website",
     "language": "JavaScript",
     "homepage": null,
-    "archived": false
+    "archived": true
   },
   "doyled-it/ratchet": {
     "url": "https://github.com/doyled-it/ratchet",
