@@ -49,7 +49,10 @@ export default function (eleventyConfig) {
   // library, so it matches post bodies exactly. No extra dependency.
   let md;
   eleventyConfig.amendLibrary("md", (lib) => { md = lib; });
-  eleventyConfig.addFilter("markdown", (s) => (md ? md.render(String(s ?? "")) : ""));
+  eleventyConfig.addFilter("markdown", (s) => {
+    if (!md) throw new Error('the "markdown" filter ran before Eleventy created its markdown library');
+    return md.render(String(s ?? ""));
+  });
 
   eleventyConfig.addFilter("dateRange", dateRange);
   eleventyConfig.addFilter("yearOf", yearOf);
