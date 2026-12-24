@@ -1,6 +1,6 @@
 {
   "title": "doyled-it.com roadmap",
-  "version": "2",
+  "version": "3",
   "date": "2026-12-24",
   "agreed": true,
   "goal": "Make doyled-it.com the place for writing about the projects: a blog with clear labels for what the owner wrote and what AI drafted, posts for the current projects, big-eiffel on the site, and the broken or unused pieces (the old baseball stats site, the stale profile cards, stale PRs) fixed or removed.",
@@ -142,6 +142,27 @@
         },
         {
           "gate": "U",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "words-editor-deploy",
+      "title": "Deploy the words editor on merge",
+      "detail": "A GitHub Actions step in words deploys the editor Worker (wrangler deploy) when editor files change on main, using a scoped Cloudflare API token stored as an Actions secret that the owner creates. Today the editor is deployed by hand and went stale after words PR #3. Security review at high effort.",
+      "epic": "blog",
+      "status": "to_do",
+      "depends_on": [
+        "pipeline-proof"
+      ],
+      "release": "blog",
+      "gates": [
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "G",
           "passed": false
         }
       ]
@@ -298,13 +319,14 @@
       "title": "Fix the profile now cards (Apple Music)",
       "detail": "Replace Last.fm with Apple Music for the listening card: the update-now job mints a MusicKit developer token each run from secrets in doyled-it/doyled-it and reads recent tracks and heavy rotation with a Music User Token the owner gets once from a small sign-in page. The feed fetch sends a proper user agent (or a Cloudflare allow rule, owner OK), and the job fails loudly when every source fails or the user token has expired. Credential work takes the high-effort reviewer.",
       "epic": "tidy",
-      "status": "in_progress",
+      "status": "in_review",
       "depends_on": [],
       "release": "tidy",
       "gates": [
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/doyled-it/pull/1"
         },
         {
           "gate": "G",
@@ -393,6 +415,18 @@
       "author": "doyled-it-site level 1 (claude-opus-5-5)",
       "title": "Post format merged",
       "text": "The owner approved post-format; site PR #26 and words PR #3 merged. pipeline-proof started with an 'About this blog' post. The overview program will rebase its #21 to #24 onto #26."
+    },
+    {
+      "date": "2026-12-24",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "Editor deploy gap found (version 3)",
+      "text": "The words editor Worker is deployed by hand and was last deployed 2026-10-30, so the intro field from words PR #3 never reached words.doyled-it.com. The owner approved a manual deploy now and a new issue, words-editor-deploy, to deploy on merge. pipeline-proof waits on the deploy and the owner's intro."
+    },
+    {
+      "date": "2026-12-24",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "profile-cards ready for owner setup",
+      "text": "doyled-it/doyled-it PR #1 replaces Last.fm with Apple Music and fails loudly on any failed source; R passed (Opus 4.8 high, then a Sonnet scoped round). G waits on the owner's four Apple Music secrets, the merge and one update-now run."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
