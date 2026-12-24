@@ -13,6 +13,17 @@ npm install
 npm run dev    # http://localhost:8080
 ```
 
+
+## Post authorship labels
+
+Every post shows who wrote what. Front matter in the words repo drives it:
+
+- `intro`: markdown, written by the owner. Shown in a solid yellow block labelled "Written by Michael". Required when the body is AI-drafted.
+- `body_by`: `ai` (default) or `owner`. `ai` shows the body in a dashed lilac block labelled "Drafted by AI". `owner` shows one "Written by Michael" block.
+- `ai_model`: optional name shown beside the AI label, for example `Claude`.
+
+A published post with an AI-drafted body and no `intro` fails the build (`authorship()` in `lib/words.mjs`). The feed carries the same labels as headings, puts the intro alone in `<summary>`, and adds an `authorship` `<category>`. Fixture posts for checking the look live in `tests/fixtures/words-sample/`; copy one into `src/words/` to preview it, and never commit it there.
+
 ## Test
 
 ```sh
