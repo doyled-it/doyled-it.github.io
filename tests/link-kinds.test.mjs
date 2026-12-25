@@ -84,3 +84,8 @@ test("rendering one string does not leak state into the next", () => {
   render("[a](https://github.com/doyled-it/a)", "page");
   assert.equal(render("[a](https://github.com/doyled-it/a)"), '<p><a href="https://github.com/doyled-it/a">a</a></p>\n');
 });
+
+test("feed mode keeps chips apart from the text before them", () => {
+  const html = render('[a](https://github.com/doyled-it/a "a")[+](https://github.com/doyled-it/b "b")[+](https://sotto.doyled-it.com "c")', "feed");
+  assert.match(html, /\(a, GitHub repository\) <a [^>]*>b \(GitHub repository\)<\/a> <a [^>]*>c \(live site\)<\/a>/);
+});
