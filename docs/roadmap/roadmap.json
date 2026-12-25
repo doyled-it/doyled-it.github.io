@@ -171,11 +171,11 @@
     {
       "id": "intro-links",
       "title": "Link the About intro to the projects",
-      "detail": "Add links from the owner's About this blog intro to the projects, repos and subdomains it describes, without changing a word. Links show the target kind with an icon (GitHub for a repo, blog for a post, globe for a live site), side by side when a project has both. Owner agrees the phrase-to-link map and style from a mockup.",
+      "detail": "Add links from the owner's About this blog intro to the projects, repos and subdomains it describes, without changing a word. Links show the target kind with an icon (GitHub for a repo, blog for a post, globe for a live site), side by side when a project has both. Owner agrees the phrase-to-link map and style from a mockup. Needs only the live About post (published 2026-12-24), not pipeline-proof's remaining profile card check.",
       "epic": "blog",
       "status": "in_progress",
       "depends_on": [
-        "pipeline-proof"
+        "post-format"
       ],
       "release": "blog",
       "gates": [
