@@ -9,7 +9,7 @@ const hrefOf = (tag) => tag.match(/href="([^"]+)"/)[1];
 
 test("the favicon set names ico, svg, apple touch icon and the manifest", () => {
   const tags = faviconTags();
-  assert.match(tags, /<link rel="icon" href="\/favicon\.ico" sizes="32x32">/);
+  assert.match(tags, /<link rel="icon" href="\/favicon\.ico" sizes="any">/);
   assert.match(tags, /<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml">/);
   assert.match(tags, /<link rel="apple-touch-icon" href="\/apple-touch-icon\.png">/);
   assert.match(tags, /<link rel="manifest" href="\/site\.webmanifest">/);
@@ -28,7 +28,11 @@ test("the manifest parses and its icons exist", () => {
   const manifest = JSON.parse(src("site.webmanifest"));
   assert.ok(manifest.name);
   assert.ok(manifest.icons.length > 0);
-  for (const icon of manifest.icons) assert.ok(exists(icon.src.slice(1)), icon.src);
+  for (const icon of manifest.icons) {
+    assert.ok(exists(icon.src.slice(1)), icon.src);
+    const buf = fs.readFileSync(new URL(`../src${icon.src}`, import.meta.url));
+    assert.equal(`${buf.readUInt32BE(16)}x${buf.readUInt32BE(20)}`, icon.sizes, icon.src);
+  }
 });
 
 test("the Cloudflare login image is at a stable path and exists", () => {
