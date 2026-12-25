@@ -4,6 +4,7 @@ import pluginRss from "@11ty/eleventy-plugin-rss";
 import fs from "node:fs";
 import { isPublished, publishedPosts } from "./lib/words.mjs";
 import { faviconTags } from "./lib/brand.mjs";
+import { renderWithLinkKinds } from "./lib/link-kinds.mjs";
 
 export default function (eleventyConfig) {
   eleventyConfig.setInputDirectory("src");
@@ -50,12 +51,14 @@ export default function (eleventyConfig) {
   });
 
   // Renders a front matter string (a post's intro) with the site's own markdown
-  // library, so it matches post bodies exactly. No extra dependency.
+  // library, so it matches post bodies exactly. No extra dependency. The optional
+  // mode ("page" or "feed") adds link-kind icons or labels (lib/link-kinds.mjs);
+  // without it links come out as written, and icon-only chips are dropped.
   let md;
   eleventyConfig.amendLibrary("md", (lib) => { md = lib; });
-  eleventyConfig.addFilter("markdown", (s) => {
+  eleventyConfig.addFilter("markdown", (s, mode) => {
     if (!md) throw new Error('the "markdown" filter ran before Eleventy created its markdown library');
-    return md.render(String(s ?? ""));
+    return renderWithLinkKinds(md, s, mode);
   });
 
   eleventyConfig.addFilter("dateRange", dateRange);
