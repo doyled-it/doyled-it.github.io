@@ -130,7 +130,7 @@
       "title": "Prove words to site publishing",
       "detail": "Publish one post end to end: words editor, published flag, copy workflow, site build, RSS feed, profile writing card. Owner chose an 'About this blog' post (owner intro, AI body on the labels and coming posts). The profile writing card also needs profile-cards' feed fix.",
       "epic": "blog",
-      "status": "in_progress",
+      "status": "in_review",
       "depends_on": [
         "post-format"
       ],
@@ -138,7 +138,7 @@
       "gates": [
         {
           "gate": "G",
-          "passed": false,
+          "passed": true,
           "evidence": "https://doyled-it.com/words/about-this-blog/"
         },
         {
@@ -354,18 +354,19 @@
       "title": "Fix the profile now cards (Apple Music)",
       "detail": "Replace Last.fm with Apple Music for the listening card: the update-now job mints a MusicKit developer token each run from secrets in doyled-it/doyled-it and reads recent tracks and heavy rotation with a Music User Token the owner gets once from a small sign-in page. The feed fetch sends a proper user agent (or a Cloudflare allow rule, owner OK), and the job fails loudly when every source fails or the user token has expired. Credential work takes the high-effort reviewer.",
       "epic": "tidy",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [],
       "release": "tidy",
       "gates": [
         {
           "gate": "R",
           "passed": true,
-          "evidence": "https://github.com/doyled-it/doyled-it/pull/1"
+          "evidence": "https://github.com/doyled-it/doyled-it/pull/2"
         },
         {
           "gate": "G",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/doyled-it/actions/runs/51691454469"
         }
       ]
     },
@@ -501,6 +502,12 @@
       "author": "doyled-it-site level 1 (claude-opus-5-5)",
       "title": "Apple Music live, writing card blocked",
       "text": "The owner set up MusicKit; doyled-it/doyled-it PR #1 merged and the listening card refreshed. The update-now run still failed: heavy rotation returned 401 and the runner's feed fetch is still refused with 403. The profile-cards lead is fixing both, reading posts from GitHub instead of the Cloudflare-fronted feed."
+    },
+    {
+      "date": "2026-12-25",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "Profile cards fixed",
+      "text": "doyled-it/doyled-it PR #2 merged (Opus 4.8 high review clean): heavy rotation dropped for a most-played line from recent tracks, and posts are read from the site repo on GitHub instead of the Cloudflare-fronted feed. update-now run 51691454469 succeeded and both cards show live data, including About this blog. profile-cards is done; pipeline-proof passed G and waits only on the owner's U."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
