@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { FAVICON_LINKS, faviconTags, CLOUDFLARE_LOGIN_PATH } from "../lib/brand.mjs";
+import { FAVICON_LINKS, faviconTags, CLOUDFLARE_LOGIN_PATH, CLOUDFLARE_LOGIN_LIGHT_PATH, CLOUDFLARE_LOGIN_CREAM_PATH } from "../lib/brand.mjs";
 
 const src = (p) => fs.readFileSync(new URL(`../src/${p}`, import.meta.url), "utf8");
 const exists = (p) => fs.existsSync(new URL(`../src/${p}`, import.meta.url));
@@ -34,6 +34,17 @@ test("the manifest parses and its icons exist", () => {
 test("the Cloudflare login image is at a stable path and exists", () => {
   assert.equal(CLOUDFLARE_LOGIN_PATH, "/brand/cloudflare-login-400.png");
   assert.ok(exists(CLOUDFLARE_LOGIN_PATH.slice(1)));
+});
+
+test("the login image alternates exist at stable paths and are 400x300 PNGs", () => {
+  assert.equal(CLOUDFLARE_LOGIN_LIGHT_PATH, "/brand/cloudflare-login-400-light.png");
+  assert.equal(CLOUDFLARE_LOGIN_CREAM_PATH, "/brand/cloudflare-login-400-cream.png");
+  for (const p of [CLOUDFLARE_LOGIN_PATH, CLOUDFLARE_LOGIN_LIGHT_PATH, CLOUDFLARE_LOGIN_CREAM_PATH]) {
+    const buf = fs.readFileSync(new URL(`../src${p}`, import.meta.url));
+    assert.equal(buf.subarray(1, 4).toString(), "PNG", p);
+    assert.equal(buf.readUInt32BE(16), 400, p);
+    assert.equal(buf.readUInt32BE(20), 300, p);
+  }
 });
 
 test("brand assets get a cache policy that revalidates and is never immutable", () => {
