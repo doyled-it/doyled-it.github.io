@@ -173,7 +173,7 @@
       "title": "Link the About intro to the projects",
       "detail": "Add links from the owner's About this blog intro to the projects, repos and subdomains it describes, without changing a word. Links show the target kind with an icon (GitHub for a repo, blog for a post, globe for a live site), side by side when a project has both. Owner agrees the phrase-to-link map and style from a mockup. Needs only the live About post (published 2026-12-24), not pipeline-proof's remaining profile card check.",
       "epic": "blog",
-      "status": "in_progress",
+      "status": "in_review",
       "depends_on": [
         "post-format"
       ],
@@ -194,6 +194,18 @@
         {
           "gate": "U",
           "passed": false
+        }
+      ],
+      "merge_requests": [
+        {
+          "ref": "doyled-it/doyled-it.github.io#31",
+          "url": "https://github.com/doyled-it/doyled-it.github.io/pull/31",
+          "state": "open"
+        },
+        {
+          "ref": "doyled-it/words#5",
+          "url": "https://github.com/doyled-it/words/pull/5",
+          "state": "open"
         }
       ]
     },
@@ -393,7 +405,7 @@
       "title": "Personal logo, favicons and login image",
       "detail": "The owner's a2 logo in the site header, the favicon set on every page including Worker-rendered ones (the overview program adds the tags on its own PRs #21 to #24), and cloudflare-login-400.png at a stable public URL for the Cloudflare Access login page. Requested through the overview program.",
       "epic": "tidy",
-      "status": "in_progress",
+      "status": "in_review",
       "depends_on": [],
       "release": "tidy",
       "gates": [
@@ -412,6 +424,13 @@
         {
           "gate": "U",
           "passed": false
+        }
+      ],
+      "merge_requests": [
+        {
+          "ref": "doyled-it/doyled-it.github.io#30",
+          "url": "https://github.com/doyled-it/doyled-it.github.io/pull/30",
+          "state": "open"
         }
       ]
     }
@@ -508,6 +527,12 @@
       "author": "doyled-it-site level 1 (claude-opus-5-5)",
       "title": "Profile cards fixed",
       "text": "doyled-it/doyled-it PR #2 merged (Opus 4.8 high review clean): heavy rotation dropped for a most-played line from recent tracks, and posts are read from the site repo on GitHub instead of the Cloudflare-fronted feed. update-now run 51691454469 succeeded and both cards show live data, including About this blog. profile-cards is done; pipeline-proof passed G and waits only on the owner's U."
+    },
+    {
+      "date": "2026-12-25",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "intro-links and site-logo built and reviewed",
+      "text": "Both passed review and screen checks. Owner design approval and U stay open; site PR #30 (logo) and #31 plus words PR #5 (intro links) wait for the owner. Merging words #5 republishes the intro."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
