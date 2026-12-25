@@ -1,6 +1,6 @@
 {
   "title": "doyled-it.com roadmap",
-  "version": "3",
+  "version": "4",
   "date": "2026-12-24",
   "agreed": true,
   "goal": "Make doyled-it.com the place for writing about the projects: a blog with clear labels for what the owner wrote and what AI drafted, posts for the current projects, big-eiffel on the site, and the broken or unused pieces (the old baseball stats site, the stale profile cards, stale PRs) fixed or removed.",
@@ -138,7 +138,8 @@
       "gates": [
         {
           "gate": "G",
-          "passed": false
+          "passed": false,
+          "evidence": "https://doyled-it.com/words/about-this-blog/"
         },
         {
           "gate": "U",
@@ -168,12 +169,42 @@
       ]
     },
     {
+      "id": "intro-links",
+      "title": "Link the About intro to the projects",
+      "detail": "Add links from the owner's About this blog intro to the projects, repos and subdomains it describes, without changing a word. Links show the target kind with an icon (GitHub for a repo, blog for a post, globe for a live site), side by side when a project has both. Owner agrees the phrase-to-link map and style from a mockup.",
+      "epic": "blog",
+      "status": "in_progress",
+      "depends_on": [
+        "pipeline-proof"
+      ],
+      "release": "blog",
+      "gates": [
+        {
+          "gate": "D",
+          "passed": false
+        },
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "S",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ]
+    },
+    {
       "id": "post-big-eiffel",
       "title": "big-eiffel post and site card",
-      "detail": "Worker drafts the body from the repo; owner writes the intro; the site's Baseball section links the big-eiffel subdomain.",
+      "detail": "Worker drafts the body from the repo; owner writes the intro; the site's Baseball section links the big-eiffel subdomain. When it publishes, add its post link (blog icon) to the About this blog intro.",
       "epic": "blog",
       "status": "to_do",
       "depends_on": [
+        "intro-links",
         "pipeline-proof"
       ],
       "release": "blog",
@@ -195,10 +226,11 @@
     {
       "id": "post-fourfold",
       "title": "fourfold post",
-      "detail": "Body drafted from the repo and site; owner intro.",
+      "detail": "Body drafted from the repo and site; owner intro. When it publishes, add its post link (blog icon) to the About this blog intro.",
       "epic": "blog",
       "status": "to_do",
       "depends_on": [
+        "intro-links",
         "pipeline-proof"
       ],
       "release": "blog",
@@ -216,10 +248,11 @@
     {
       "id": "post-smart-home",
       "title": "Smart home and snaphouse post",
-      "detail": "Body drafted from snaphouse, homebody and nightstand with no private details (no addresses, hosts, people); owner intro.",
+      "detail": "Body drafted from snaphouse, homebody and nightstand with no private details (no addresses, hosts, people); owner intro. When it publishes, add its post link (blog icon) to the About this blog intro.",
       "epic": "blog",
       "status": "to_do",
       "depends_on": [
+        "intro-links",
         "pipeline-proof"
       ],
       "release": "blog",
@@ -237,10 +270,11 @@
     {
       "id": "post-knacksack",
       "title": "knacksack post",
-      "detail": "Body drafted from the repo and docs; owner intro.",
+      "detail": "Body drafted from the repo and docs; owner intro. When it publishes, add its post link (blog icon) to the About this blog intro.",
       "epic": "blog",
       "status": "to_do",
       "depends_on": [
+        "intro-links",
         "pipeline-proof"
       ],
       "release": "blog",
@@ -258,10 +292,11 @@
     {
       "id": "post-umps",
       "title": "umps-vs-players post",
-      "detail": "Body drafted from the analysis; owner intro; pairs with big-eiffel.",
+      "detail": "Body drafted from the analysis; owner intro; pairs with big-eiffel. When it publishes, add its post link (blog icon) to the About this blog intro.",
       "epic": "blog",
       "status": "to_do",
       "depends_on": [
+        "intro-links",
         "pipeline-proof"
       ],
       "release": "blog",
@@ -351,6 +386,33 @@
           "evidence": "https://github.com/doyled-it/doyled-it.github.io/pull/9"
         }
       ]
+    },
+    {
+      "id": "site-logo",
+      "title": "Personal logo, favicons and login image",
+      "detail": "The owner's a2 logo in the site header, the favicon set on every page including Worker-rendered ones (the overview program adds the tags on its own PRs #21 to #24), and cloudflare-login-400.png at a stable public URL for the Cloudflare Access login page. Requested through the overview program.",
+      "epic": "tidy",
+      "status": "in_progress",
+      "depends_on": [],
+      "release": "tidy",
+      "gates": [
+        {
+          "gate": "D",
+          "passed": false
+        },
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "S",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ]
     }
   ],
   "timeline": [
@@ -427,6 +489,18 @@
       "author": "doyled-it-site level 1 (claude-opus-5-5)",
       "title": "profile-cards ready for owner setup",
       "text": "doyled-it/doyled-it PR #1 replaces Last.fm with Apple Music and fails loudly on any failed source; R passed (Opus 4.8 high, then a Sonnet scoped round). G waits on the owner's four Apple Music secrets, the merge and one update-now run."
+    },
+    {
+      "date": "2026-12-24",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "First post live (version 4)",
+      "text": "The owner wrote the intro and published About this blog; words to site, build, live page and feed all passed. pipeline-proof G waits only on the profile writing card, which needs profile-cards' feed fix. The owner asked for intro links to the projects with GitHub and blog icons (new issue intro-links) and a personal logo (new issue site-logo, from the overview program). Each post issue now adds its link to the intro."
+    },
+    {
+      "date": "2026-12-24",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "Apple Music live, writing card blocked",
+      "text": "The owner set up MusicKit; doyled-it/doyled-it PR #1 merged and the listening card refreshed. The update-now run still failed: heavy rotation returned 401 and the runner's feed fetch is still refused with 403. The profile-cards lead is fixing both, reading posts from GitHub instead of the Cloudflare-fronted feed."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
