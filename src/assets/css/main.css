@@ -84,6 +84,14 @@ body {
 }
 
 .card-titlebar .label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Owner's logo in the title bar. Strokes use currentColor, so it follows the bar's ink. */
+.site-logo {
+  --logo-size: 34px;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  vertical-align: middle;
+  margin: -5px 8px -5px 0;
+}
 .card-titlebar .controls { letter-spacing: 2px; flex-shrink: 0; }
 
 .ctrl-btn {
@@ -236,6 +244,7 @@ a:visited { color: var(--accent-purple); }
 
 @media (max-width: 720px) {
   .desk { padding: 16px 8px; }
+  .site-logo { --logo-size: 30px; margin: -4px 6px -4px 0; }
   .key-hints { display: none; }
   .card-footer nav { display: none; }
   .card-footer { justify-content: center; }
@@ -251,7 +260,7 @@ a:visited { color: var(--accent-purple); }
 /* Desktop: File-menu style dropdown anchored to the hamburger button */
 .mobile-nav {
   position: absolute;
-  top: 28px;
+  top: 100%;
   left: 8px;
   z-index: 10000;
   background: var(--card-body);

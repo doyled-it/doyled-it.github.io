@@ -1,0 +1,12 @@
+{
+  "name": "doyled-it.com",
+  "short_name": "doyled-it",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#bfe4ff",
+  "theme_color": "#ffe14d",
+  "icons": [
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
