@@ -1,3 +1,12 @@
 {
-  "fall2026": { "program_id": "6a84e7f3cfc934c848298a70", "team": "Expos (25A)" }
+  "fall2026": {
+    "program_id": "6a84e7f3cfc934c848298a70",
+    "team": "Expos (25A)",
+    "playoffSpots": 4,
+    "totalGames": 9,
+    "note": "rain-shortened to 9 games, 2-round playoff",
+    "extraGames": [
+      { "isoDate": "2026-12-13", "time": "Morning", "away": "Bubblegum Boys", "home": "THE OG", "venue": "Makeup game (9th game, not yet on SDABL schedule)" }
+    ]
+  }
 }

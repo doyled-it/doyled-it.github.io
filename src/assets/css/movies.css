@@ -178,7 +178,7 @@
 /* 26-week calendar: 27-col grid (1 day-label + 26 week cols) × 7 rows */
 .movies-cal {
   display: grid;
-  grid-template-columns: 28px repeat(26, 1fr);
+  grid-template-columns: 28px repeat(26, minmax(0, 1fr));
   gap: 2px;
   font-family: var(--font-mono);
 }
@@ -190,6 +190,10 @@
   align-self: center;
   text-align: right;
   padding-right: 4px;
+}
+@media (max-width: 560px) {
+  .movies-cal { grid-template-columns: 20px repeat(26, minmax(0, 1fr)); gap: 1px; }
+  .movies-cal-day-label { font-size: 8px; padding-right: 2px; }
 }
 .movies-cal-cell {
   aspect-ratio: 1;
