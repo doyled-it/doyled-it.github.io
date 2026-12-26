@@ -9,6 +9,7 @@
   "projects": [
     {
       "name": "sample-planner",
+      "homepage": "https://example.org/planner",
       "repo": "example-org/sample-planner",
       "url": "https://github.com/example-org/sample-planner",
       "visibility": "public",
@@ -51,6 +52,7 @@
     },
     {
       "name": "sample-tool",
+      "homepage": "https://example.com/tool",
       "repo": "example-org/sample-tool",
       "url": "https://github.com/example-org/sample-tool",
       "visibility": "public",
