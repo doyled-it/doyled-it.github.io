@@ -222,7 +222,7 @@
       "title": "big-eiffel post and site card",
       "detail": "Worker drafts the body from the repo; owner writes the intro; the site's Baseball section links the big-eiffel subdomain. When it publishes, add its post link (blog icon) to the About this blog intro.",
       "epic": "blog",
-      "status": "in_progress",
+      "status": "in_review",
       "depends_on": [
         "intro-links",
         "pipeline-proof"
@@ -231,15 +231,29 @@
       "gates": [
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/words/pull/6"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/doyled-it.github.io/pull/34"
         },
         {
           "gate": "U",
           "passed": false
+        }
+      ],
+      "merge_requests": [
+        {
+          "ref": "doyled-it/words#6",
+          "url": "https://github.com/doyled-it/words/pull/6",
+          "state": "merged"
+        },
+        {
+          "ref": "doyled-it/doyled-it.github.io#34",
+          "url": "https://github.com/doyled-it/doyled-it.github.io/pull/34",
+          "state": "merged"
         }
       ]
     },
@@ -314,7 +328,7 @@
       "title": "umps-vs-players post",
       "detail": "Body drafted from the analysis; owner intro; pairs with big-eiffel. When it publishes, add its post link (blog icon) to the About this blog intro.",
       "epic": "blog",
-      "status": "in_progress",
+      "status": "in_review",
       "depends_on": [
         "intro-links",
         "pipeline-proof"
@@ -323,11 +337,19 @@
       "gates": [
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/words/pull/7"
         },
         {
           "gate": "U",
           "passed": false
+        }
+      ],
+      "merge_requests": [
+        {
+          "ref": "doyled-it/words#7",
+          "url": "https://github.com/doyled-it/words/pull/7",
+          "state": "merged"
         }
       ]
     },
@@ -559,6 +581,12 @@
       "author": "doyled-it-site level 1 (claude-opus-5-5)",
       "title": "Intro links live; first two posts started",
       "text": "Site PR #31 and words PR #5 merged; the About intro now shows blog and GitHub icon links on doyled-it.com. post-backlog wrote a 12-entry ranked list (reports/post-backlog.md); the owner pick (U) is open. Leads started on post-big-eiffel and post-umps; each drafts the AI body for the owner's intro."
+    },
+    {
+      "date": "2026-12-25",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "big-eiffel and umps drafts merged unpublished",
+      "text": "Both AI bodies passed an Opus 4.8 fact review and sit in words unpublished (words #6, #7). The projects page now links bigeiffel.doyled-it.com (site #34). Gate U waits for the owner to write each intro and publish. The umps post follows the repo: catchers challenge balls and batters challenge strikes."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
