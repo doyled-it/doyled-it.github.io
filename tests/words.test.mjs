@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { isPublished, wordsPermalink, publishedPosts, publishWords } from "../lib/words.mjs";
+import { isPublished, wordsPermalink, publishedPosts, publishWords, authorship } from "../lib/words.mjs";
 
 const fm = (line) => `---\ntitle: a\n${line}\n---\nbody`;
 
@@ -150,3 +150,42 @@ test("publishWords copies only index.md and images, nested folders included", ()
     assert.equal(await fs.readFile(path.join(dest, "hi/images/deep/b.png"), "utf8"), "png2");
     assert.equal(await exists(path.join(dest, "hi/images/.hidden")), false);
   }));
+
+// --- authorship labels ---
+
+const aPage = { inputPath: "./src/words/hi/index.md" };
+
+test("authorship defaults to an AI-drafted body with the owner's intro", () => {
+  const a = authorship({ published: true, intro: "  I wrote this.  ", page: aPage });
+  assert.deepEqual(a, { bodyBy: "ai", model: "", hasIntro: true, term: "ai-drafted-body", summary: "Intro by Michael, body drafted by AI" });
+});
+
+test("authorship carries the optional model name, trimmed", () => {
+  const a = authorship({ published: true, intro: "hi", body_by: "ai", ai_model: "  Claude ", page: aPage });
+  assert.equal(a.model, "Claude");
+  assert.equal(a.summary, "Intro by Michael, body drafted by AI (Claude)");
+});
+
+test("authorship for an owner-written body needs no intro and says so", () => {
+  const a = authorship({ published: true, body_by: "owner", page: aPage });
+  assert.deepEqual(a, { bodyBy: "owner", model: "", hasIntro: false, term: "owner-written", summary: "Written by Michael" });
+});
+
+test("authorship refuses to publish an AI body without an intro", () => {
+  for (const intro of [undefined, "", "   \n"]) {
+    assert.throws(() => authorship({ published: true, intro, page: aPage }), /src\/words\/hi\/index\.md.*intro/s);
+  }
+});
+
+test("authorship refuses an unknown body_by when published", () => {
+  assert.throws(() => authorship({ published: true, intro: "x", body_by: "robot", page: aPage }), /body_by/);
+});
+
+test("authorship never throws for a draft", () => {
+  assert.doesNotThrow(() => authorship({ published: false, page: aPage }));
+  assert.doesNotThrow(() => authorship({ page: aPage, body_by: "robot" }));
+});
+
+test("authorship ignores a model name on an owner-written body", () => {
+  assert.equal(authorship({ published: true, body_by: "owner", ai_model: "Claude", page: aPage }).model, "");
+});
