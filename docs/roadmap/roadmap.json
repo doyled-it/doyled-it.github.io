@@ -130,7 +130,7 @@
       "title": "Prove words to site publishing",
       "detail": "Publish one post end to end: words editor, published flag, copy workflow, site build, RSS feed, profile writing card. Owner chose an 'About this blog' post (owner intro, AI body on the labels and coming posts). The profile writing card also needs profile-cards' feed fix.",
       "epic": "blog",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [
         "post-format"
       ],
@@ -143,7 +143,9 @@
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-25"
         }
       ]
     },
@@ -173,7 +175,7 @@
       "title": "Link the About intro to the projects",
       "detail": "Add links from the owner's About this blog intro to the projects, repos and subdomains it describes, without changing a word. Links show the target kind with an icon (GitHub for a repo, blog for a post, globe for a live site), side by side when a project has both. Owner agrees the phrase-to-link map and style from a mockup. Needs only the live About post (published 2026-12-24), not pipeline-proof's remaining profile card check.",
       "epic": "blog",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [
         "post-format"
       ],
@@ -181,31 +183,37 @@
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-25"
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/doyled-it.github.io/pull/31"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/doyled-it.github.io/pull/31"
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-25"
         }
       ],
       "merge_requests": [
         {
           "ref": "doyled-it/doyled-it.github.io#31",
           "url": "https://github.com/doyled-it/doyled-it.github.io/pull/31",
-          "state": "open"
+          "state": "merged"
         },
         {
           "ref": "doyled-it/words#5",
           "url": "https://github.com/doyled-it/words/pull/5",
-          "state": "open"
+          "state": "merged"
         }
       ]
     },
@@ -214,7 +222,7 @@
       "title": "big-eiffel post and site card",
       "detail": "Worker drafts the body from the repo; owner writes the intro; the site's Baseball section links the big-eiffel subdomain. When it publishes, add its post link (blog icon) to the About this blog intro.",
       "epic": "blog",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [
         "intro-links",
         "pipeline-proof"
@@ -306,7 +314,7 @@
       "title": "umps-vs-players post",
       "detail": "Body drafted from the analysis; owner intro; pairs with big-eiffel. When it publishes, add its post link (blog icon) to the About this blog intro.",
       "epic": "blog",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [
         "intro-links",
         "pipeline-proof"
@@ -328,7 +336,7 @@
       "title": "Next posts list",
       "detail": "A ranked list of further posts (birddog after launch, Behind the Screen, the overview pages, unmicd results, three-blueberries and other finished drafts) for the owner to pick from. Include the GrapheneOS migration post from closed PR #9 (branch feat/grapheneos-degoogle-post kept), to move into words.",
       "epic": "blog",
-      "status": "to_do",
+      "status": "in_review",
       "depends_on": [
         "pipeline-proof"
       ],
@@ -405,32 +413,38 @@
       "title": "Personal logo, favicons and login image",
       "detail": "The owner's a2 logo in the site header, the favicon set on every page including Worker-rendered ones (the overview program adds the tags on its own PRs #21 to #24), and cloudflare-login-400.png at a stable public URL for the Cloudflare Access login page. Requested through the overview program.",
       "epic": "tidy",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [],
       "release": "tidy",
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-25"
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/doyled-it.github.io/pull/30"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/doyled-it.github.io/pull/30"
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-25"
         }
       ],
       "merge_requests": [
         {
           "ref": "doyled-it/doyled-it.github.io#30",
           "url": "https://github.com/doyled-it/doyled-it.github.io/pull/30",
-          "state": "open"
+          "state": "merged"
         }
       ]
     }
@@ -533,6 +547,18 @@
       "author": "doyled-it-site level 1 (claude-opus-5-5)",
       "title": "intro-links and site-logo built and reviewed",
       "text": "Both passed review and screen checks. Owner design approval and U stay open; site PR #30 (logo) and #31 plus words PR #5 (intro links) wait for the owner. Merging words #5 republishes the intro."
+    },
+    {
+      "date": "2026-12-25",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "Owner approved pipeline-proof, site-logo and intro-links",
+      "text": "pipeline-proof and site-logo are done (logo merged in PR #30, cream login image chosen). intro-links is approved and waits on a rebase of site PR #31, then words PR #5 republishes the intro. The old Last.fm secrets are deleted. Post issues can start once intro-links merges; post-backlog starts now."
+    },
+    {
+      "date": "2026-12-25",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "Intro links live; first two posts started",
+      "text": "Site PR #31 and words PR #5 merged; the About intro now shows blog and GitHub icon links on doyled-it.com. post-backlog wrote a 12-entry ranked list (reports/post-backlog.md); the owner pick (U) is open. Leads started on post-big-eiffel and post-umps; each drafts the AI body for the owner's intro."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
