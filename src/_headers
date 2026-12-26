@@ -1,0 +1,18 @@
+# Cloudflare static assets headers (copied to the site root by Eleventy).
+# Brand files keep stable URLs that other services link to (for example the
+# Cloudflare Access login image), so they are cached for a day and revalidated,
+# never marked immutable.
+/brand/*
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/favicon.ico
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/favicon.svg
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/site.webmanifest
+  Cache-Control: public, max-age=86400, must-revalidate

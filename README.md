@@ -24,6 +24,10 @@ Every post shows who wrote what. Front matter in the words repo drives it:
 
 A published post with an AI-drafted body and no `intro` fails the build (`authorship()` in `lib/words.mjs`). The feed carries the same labels as headings, puts the intro alone in `<summary>`, and adds an `authorship` `<category>`. Fixture posts for checking the look live in `tests/fixtures/words-sample/`; copy one into `src/words/` to preview it, and never commit it there.
 
+## Logo and favicons
+
+The owner's logo sits in the card title bar (`src/_includes/logo.njk`, inline SVG so its strokes follow the bar's text color). The favicon set is `src/favicon.ico`, `src/favicon.svg` (follows `prefers-color-scheme`), `src/apple-touch-icon.png` and `src/site.webmanifest`. The tags live in one place, `lib/brand.mjs`: the Eleventy layout calls the `faviconTags` shortcode, and any HTML the Worker renders itself should import `faviconTags()` from the same module. `src/brand/` holds the master logo SVGs, `icon-512.png` and `cloudflare-login-400.png`, served at `/brand/`. The login image path is stable (`CLOUDFLARE_LOGIN_PATH`), with a light-stroke and a cream-backed alternate for other login backgrounds (`scripts/gen-login-variants.mjs` rebuilds them from the master); `src/_headers` caches `/brand/*` for a day with revalidation, never `immutable`. Source drawings come from the owner's logo project, variant a2.
+
 ## Test
 
 ```sh

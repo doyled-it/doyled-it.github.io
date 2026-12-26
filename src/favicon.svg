@@ -1,4 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" fill="#fffbe6" stroke="#000" stroke-width="2"/>
-  <text x="16" y="22" text-anchor="middle" font-family="monospace" font-size="18" fill="#c0006e">◆</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+<style>:root{color:#111}@media(prefers-color-scheme:dark){:root{color:#f2f2f2}}</style>
+<path d="M34 80Q24 50 56 40Q72 14 112 20Q146 4 184 24Q226 24 232 64Q248 96 232 132Q236 168 206 202"/>
+<path d="M34 80Q24 112 38 142"/>
+<path d="M58 96C48 140 44 190 48 232"/>
+<path d="M58 96Q70 62 112 58Q156 56 190 72Q204 110 198 150"/>
+<path d="M66 248C110 244 166 226 200 196"/>
+<ellipse cx="108" cy="86" rx="24" ry="17" transform="rotate(10 108 86)"/><circle cx="103" cy="82" r="5" fill="currentColor" stroke="none"/>
+<ellipse cx="164" cy="102" rx="24" ry="17" transform="rotate(8 164 102)"/><circle cx="159" cy="97" r="5" fill="currentColor" stroke="none"/>
+<path d="M130 128C108 122 92 130 96 148"/>
+<path d="M70 170C86 162 106 170 130 164"/>
+<path d="M76 192C72 208 82 220 97 217C111 213 115 202 119 192"/>
+<path d="M54 232L60 250"/>
 </svg>

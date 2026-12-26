@@ -3,6 +3,7 @@ import { statColor } from "./lib/baseball-filters.mjs";
 import pluginRss from "@11ty/eleventy-plugin-rss";
 import fs from "node:fs";
 import { isPublished, publishedPosts } from "./lib/words.mjs";
+import { faviconTags } from "./lib/brand.mjs";
 
 export default function (eleventyConfig) {
   eleventyConfig.setInputDirectory("src");
@@ -13,7 +14,10 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy("CNAME");
-  eleventyConfig.addPassthroughCopy("src/favicon.svg");
+  for (const f of ["favicon.svg", "favicon.ico", "apple-touch-icon.png", "site.webmanifest", "_headers"])
+    eleventyConfig.addPassthroughCopy(`src/${f}`);
+  eleventyConfig.addPassthroughCopy("src/brand");
+  eleventyConfig.addShortcode("faviconTags", () => faviconTags("    "));
   eleventyConfig.addPassthroughCopy("src/robots.txt");
   eleventyConfig.addPassthroughCopy({ "src/resume.pdf": "resume.pdf" });
   for (const slug of fs.readdirSync("src/words")) {
