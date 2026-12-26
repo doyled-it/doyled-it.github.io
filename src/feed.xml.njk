@@ -30,7 +30,12 @@ metadata:
       <link href="{{ absolutePostUrl }}"/>
       <updated>{{ post.date | dateToRfc3339 }}</updated>
       <id>{{ absolutePostUrl }}</id>
-      <content type="html">{{ post.templateContent | htmlToAbsoluteUrls(absolutePostUrl) }}</content>
+      <category term="{{ post.data.authorship.term }}" scheme="{{ metadata.url }}authorship" label="{{ post.data.authorship.summary }}"/>
+      {%- if post.data.authorship.hasIntro %}
+      <summary type="text">{{ post.data.intro | markdown | striptags | safe }}</summary>
+      {%- endif %}
+      {% set entryHtml %}{% if post.data.authorship.bodyBy == "owner" %}<h2>Written by Michael</h2>{% if post.data.authorship.hasIntro %}{{ post.data.intro | markdown("feed") | safe }}{% endif %}{{ post.templateContent | safe }}{% else %}<h2>Written by Michael</h2>{{ post.data.intro | markdown("feed") | safe }}<hr/><h2>Drafted by AI{% if post.data.authorship.model %} ({{ post.data.authorship.model }}){% endif %}</h2>{{ post.templateContent | safe }}<p><em>End of the AI-drafted section.</em></p>{% endif %}{% endset %}
+      <content type="html">{{ entryHtml | htmlToAbsoluteUrls(absolutePostUrl) }}</content>
     </entry>
   {%- endfor %}
 </feed>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+<path d="M32 80Q22 54 46 46Q48 26 74 28Q86 10 112 18Q130 4 154 14Q180 6 198 22Q224 20 230 46Q248 58 238 82Q250 102 236 120Q246 142 228 158Q232 180 212 198Q206 216 188 210Q178 200 190 192"/>
+<path d="M32 80Q20 106 34 132Q30 158 44 178"/>
+<path d="M54 94C46 134 40 184 44 230"/>
+<path d="M54 94Q60 60 100 54Q142 48 172 56Q198 56 208 74Q216 110 206 142Q202 170 182 194"/>
+<path d="M222 70Q232 82 224 96M218 112Q230 124 222 138M214 156Q226 166 216 180"/>
+<path d="M40 112Q50 128 44 150"/>
+<path d="M46 226L52 248M60 234L64 248"/>
+<path d="M60 246C102 242 150 226 182 198"/>
+<ellipse cx="110" cy="86" rx="25" ry="14" transform="rotate(10 110 86)"/><circle cx="105" cy="83" r="5.5" fill="currentColor" stroke="none"/>
+<ellipse cx="168" cy="102" rx="26" ry="14" transform="rotate(8 168 102)"/><circle cx="163" cy="97" r="5.5" fill="currentColor" stroke="none"/>
+<path d="M130 108C112 100 94 104 91 118C89 131 101 137 109 129"/>
+<path d="M68 152C82 144 96 150 108 146S124 146 132 148"/>
+<path d="M68 170C64 186 70 203 86 203C102 201 110 184 118 172M68 170C84 164 102 166 116 170"/>
+</svg>
