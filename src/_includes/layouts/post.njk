@@ -13,12 +13,12 @@ cardTitle: words
     {% if authorship.bodyBy == "owner" %}
     <section class="authored authored--owner" aria-labelledby="by-owner">
       <p class="authored-label" role="heading" aria-level="2" id="by-owner">&#9670; Written by Michael</p>
-      <div class="authored-text">{% if authorship.hasIntro %}{{ intro | markdown | safe }}{% endif %}{{ content | safe }}</div>
+      <div class="authored-text">{% if authorship.hasIntro %}{{ intro | markdown("page") | safe }}{% endif %}{{ content | safe }}</div>
     </section>
     {% else %}
     <section class="authored authored--owner" aria-labelledby="by-owner">
       <p class="authored-label" role="heading" aria-level="2" id="by-owner">&#9670; Written by Michael</p>
-      <div class="authored-text">{{ intro | markdown | safe }}</div>
+      <div class="authored-text">{{ intro | markdown("page") | safe }}</div>
     </section>
     <section class="authored authored--ai" aria-labelledby="by-ai">
       <p class="authored-label" role="heading" aria-level="2" id="by-ai">&#9671; Drafted by AI{% if authorship.model %} <span class="authored-note">{{ authorship.model }}</span>{% endif %}</p>

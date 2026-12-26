@@ -515,6 +515,34 @@ a:visited { color: var(--accent-purple); }
 .authored-text > :first-child { margin-top: 12px; }
 .authored-text h3 { margin-top: 24px; }
 
+/* ---- link kinds in a post's intro (lib/link-kinds.mjs) ----
+   A link shows what it points at: a GitHub mark for a repo, a pen for a post
+   here, a globe for a live subdomain. The icon is decoration; the purpose is in
+   the hidden text, so it is read aloud and survives forced colours. Extra
+   targets for one phrase are small icon-only chips beside it. */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.link-kind .link-icon {
+  width: 0.78em; height: 0.78em; margin-left: 0.28em; vertical-align: -0.04em;
+  flex: none;
+}
+.link-kind--chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; margin: -3px 4px -3px 0.4em; vertical-align: middle;
+  border: 2px solid var(--ink); background: #fff; color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink); text-decoration: none;
+}
+.link-kind--chip + .link-kind--chip { margin-left: 0.3em; }
+.link-kind--chip .link-icon { width: 15px; height: 15px; margin: 0; vertical-align: baseline; }
+.link-kind--chip:hover { background: var(--accent-pink); }
+.link-kind--chip:active { box-shadow: none; transform: translate(2px, 2px); }
+.link-kind:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (forced-colors: active) {
+  .link-kind--chip { border-color: ButtonText; box-shadow: none; }
+}
+
 /* the existing .post-meta line gains a one-line summary of who wrote what */
 .post-meta .post-by { display: block; }
 .words-by { color: #555; }
