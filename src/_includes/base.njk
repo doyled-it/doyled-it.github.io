@@ -6,14 +6,15 @@
     <meta name="color-scheme" content="only light">
     <title>{% if title %}{{ title }} · {% endif %}{{ site.title }}</title>
     <meta name="description" content="{% if description %}{{ description }}{% else %}{{ site.description }}{% endif %}">
-    <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+    {% if noindex %}<meta name="robots" content="noindex, nofollow">{% else %}<link rel="canonical" href="{{ site.url }}{{ page.url }}">{% endif %}
     <link rel="alternate" type="application/rss+xml" title="doyled-it · words" href="/feed.xml">
-    <meta property="og:type" content="website">
+    {% if not noindex %}<meta property="og:type" content="website">
     <meta property="og:title" content="{% if title %}{{ title }} · {% endif %}{{ site.title }}">
     <meta property="og:description" content="{% if description %}{{ description }}{% else %}{{ site.description }}{% endif %}">
     <meta property="og:url" content="{{ site.url }}{{ page.url }}">
     <meta property="og:locale" content="{{ site.locale }}">
     <meta name="twitter:card" content="summary">
+    {% endif %}
     {% faviconTags %}
     <link rel="preload" href="/assets/fonts/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>

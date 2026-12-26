@@ -1,0 +1,21 @@
+---
+layout: layouts/private-page.njk
+title: overview
+cardTitle: overview
+permalink: /overview/index.html
+eleventyExcludeFromCollections: true
+noindex: true
+---
+{#- Static shell for the private overview. It holds no data. The Worker
+    (lib/overview-route.mjs) serves it only after verifying the Cloudflare
+    Access JWT, and swaps the text between the markers for rows rendered from
+    the private snapshot. The page is not in cards.json, the sitemap, robots.txt
+    or any public link. What shows without the Worker is the message below. -#}
+<h2>◆ Overview ◆</h2>
+<p class="projects-intro">Every repository and roadmap project, public and private.</p>
+
+{#- HOMELAB SLOT: the later homelab issue renders services, devices and
+    connections here, above the projects. Nothing is built for it yet. -#}
+<!-- homelab-slot -->
+
+<div id="overview-rows"><!--overview-rows--><p class="projects-empty">The overview is unavailable right now. Try again in a few minutes.</p><!--/overview-rows--></div>
