@@ -175,7 +175,7 @@
       "title": "Link the About intro to the projects",
       "detail": "Add links from the owner's About this blog intro to the projects, repos and subdomains it describes, without changing a word. Links show the target kind with an icon (GitHub for a repo, blog for a post, globe for a live site), side by side when a project has both. Owner agrees the phrase-to-link map and style from a mockup. Needs only the live About post (published 2026-12-24), not pipeline-proof's remaining profile card check.",
       "epic": "blog",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [
         "post-format"
       ],
@@ -208,12 +208,12 @@
         {
           "ref": "doyled-it/doyled-it.github.io#31",
           "url": "https://github.com/doyled-it/doyled-it.github.io/pull/31",
-          "state": "open"
+          "state": "merged"
         },
         {
           "ref": "doyled-it/words#5",
           "url": "https://github.com/doyled-it/words/pull/5",
-          "state": "open"
+          "state": "merged"
         }
       ]
     },
@@ -222,7 +222,7 @@
       "title": "big-eiffel post and site card",
       "detail": "Worker drafts the body from the repo; owner writes the intro; the site's Baseball section links the big-eiffel subdomain. When it publishes, add its post link (blog icon) to the About this blog intro.",
       "epic": "blog",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [
         "intro-links",
         "pipeline-proof"
@@ -314,7 +314,7 @@
       "title": "umps-vs-players post",
       "detail": "Body drafted from the analysis; owner intro; pairs with big-eiffel. When it publishes, add its post link (blog icon) to the About this blog intro.",
       "epic": "blog",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [
         "intro-links",
         "pipeline-proof"
@@ -336,7 +336,7 @@
       "title": "Next posts list",
       "detail": "A ranked list of further posts (birddog after launch, Behind the Screen, the overview pages, unmicd results, three-blueberries and other finished drafts) for the owner to pick from. Include the GrapheneOS migration post from closed PR #9 (branch feat/grapheneos-degoogle-post kept), to move into words.",
       "epic": "blog",
-      "status": "to_do",
+      "status": "in_review",
       "depends_on": [
         "pipeline-proof"
       ],
@@ -553,6 +553,12 @@
       "author": "doyled-it-site level 1 (claude-opus-5-5)",
       "title": "Owner approved pipeline-proof, site-logo and intro-links",
       "text": "pipeline-proof and site-logo are done (logo merged in PR #30, cream login image chosen). intro-links is approved and waits on a rebase of site PR #31, then words PR #5 republishes the intro. The old Last.fm secrets are deleted. Post issues can start once intro-links merges; post-backlog starts now."
+    },
+    {
+      "date": "2026-12-25",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "Intro links live; first two posts started",
+      "text": "Site PR #31 and words PR #5 merged; the About intro now shows blog and GitHub icon links on doyled-it.com. post-backlog wrote a 12-entry ranked list (reports/post-backlog.md); the owner pick (U) is open. Leads started on post-big-eiffel and post-umps; each drafts the AI body for the owner's intro."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
