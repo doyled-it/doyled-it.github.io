@@ -130,7 +130,7 @@
       "title": "Prove words to site publishing",
       "detail": "Publish one post end to end: words editor, published flag, copy workflow, site build, RSS feed, profile writing card. Owner chose an 'About this blog' post (owner intro, AI body on the labels and coming posts). The profile writing card also needs profile-cards' feed fix.",
       "epic": "blog",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [
         "post-format"
       ],
@@ -143,7 +143,9 @@
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-25"
         }
       ]
     },
@@ -181,19 +183,25 @@
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-25"
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/doyled-it.github.io/pull/31"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/doyled-it.github.io/pull/31"
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-25"
         }
       ],
       "merge_requests": [
@@ -405,32 +413,38 @@
       "title": "Personal logo, favicons and login image",
       "detail": "The owner's a2 logo in the site header, the favicon set on every page including Worker-rendered ones (the overview program adds the tags on its own PRs #21 to #24), and cloudflare-login-400.png at a stable public URL for the Cloudflare Access login page. Requested through the overview program.",
       "epic": "tidy",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [],
       "release": "tidy",
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-25"
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/doyled-it.github.io/pull/30"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/doyled-it.github.io/pull/30"
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-25"
         }
       ],
       "merge_requests": [
         {
           "ref": "doyled-it/doyled-it.github.io#30",
           "url": "https://github.com/doyled-it/doyled-it.github.io/pull/30",
-          "state": "open"
+          "state": "merged"
         }
       ]
     }
@@ -533,6 +547,12 @@
       "author": "doyled-it-site level 1 (claude-opus-5-5)",
       "title": "intro-links and site-logo built and reviewed",
       "text": "Both passed review and screen checks. Owner design approval and U stay open; site PR #30 (logo) and #31 plus words PR #5 (intro links) wait for the owner. Merging words #5 republishes the intro."
+    },
+    {
+      "date": "2026-12-25",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "Owner approved pipeline-proof, site-logo and intro-links",
+      "text": "pipeline-proof and site-logo are done (logo merged in PR #30, cream login image chosen). intro-links is approved and waits on a rebase of site PR #31, then words PR #5 republishes the intro. The old Last.fm secrets are deleted. Post issues can start once intro-links merges; post-backlog starts now."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
