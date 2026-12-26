@@ -5,6 +5,7 @@ cardTitle: overview
 permalink: /overview/index.html
 eleventyExcludeFromCollections: true
 noindex: true
+refreshSeconds: 60
 ---
 {#- Static shell for the private overview. It holds no data. The Worker
     (lib/overview-route.mjs) serves it only after verifying the Cloudflare
@@ -14,8 +15,10 @@ noindex: true
 <h2>◆ Overview ◆</h2>
 <p class="projects-intro">Every repository and roadmap project, public and private.</p>
 
-{#- HOMELAB SLOT: the later homelab issue renders services, devices and
-    connections here, above the projects. Nothing is built for it yet. -#}
-<!-- homelab-slot -->
+{#- The homelab block (services, devices, connections) sits above the projects.
+    The shell holds no data: the Worker swaps the text between the homelab
+    markers for a block rendered from the homelab snapshot (lib/render-homelab.mjs).
+    Without the Worker the markers stay empty. -#}
+<div id="homelab-rows"><!--homelab-rows--><!--/homelab-rows--></div>
 
 <div id="overview-rows"><!--overview-rows--><p class="projects-empty">The overview is unavailable right now. Try again in a few minutes.</p><!--/overview-rows--></div>

@@ -82,3 +82,28 @@ test("og and twitter tags are suppressed on noindex pages but kept on public pag
     assert.match(read("../_site/projects/index.html"), /og:locale[\s\S]*twitter:card/);
   }
 });
+
+// The private page reloads itself every 60 seconds so the homelab block stays
+// current. It is a meta refresh set by the page's own front matter. Nothing
+// public (and not the gate 404) may carry it.
+const REFRESH = /<meta http-equiv="refresh" content="60">/;
+
+test("only the private overview page asks for a refresh", () => {
+  assert.match(read("../src/overview.njk"), /^refreshSeconds: 60$/m);
+  const dirs = ["../src/", "../src/_includes/", "../src/_includes/layouts/"];
+  for (const d of dirs) {
+    for (const f of fs.readdirSync(new URL(d, import.meta.url))) {
+      if (f === "overview.njk" || !/\.(njk|md|html)$/.test(f)) continue;
+      assert.doesNotMatch(read(d + f), /refreshSeconds:/, d + f);
+    }
+  }
+  assert.match(read("../src/_includes/base.njk"), /\{% if refreshSeconds %\}<meta http-equiv="refresh" content="\{\{ refreshSeconds \}\}">\{% endif %\}/);
+});
+
+test("built /overview carries the refresh; /projects/ does not", () => {
+  const built = new URL("../_site/overview/index.html", import.meta.url);
+  if (!fs.existsSync(built)) return;
+  assert.match(read("../_site/overview/index.html"), REFRESH);
+  for (const p of ["../_site/projects/index.html", "../_site/index.html"]) assert.doesNotMatch(read(p), /http-equiv="refresh"/i, p);
+  if (fs.existsSync(new URL("../_site/404.html", import.meta.url))) assert.doesNotMatch(read("../_site/404.html"), /http-equiv="refresh"/i);
+});
