@@ -84,6 +84,14 @@ body {
 }
 
 .card-titlebar .label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Owner's logo in the title bar. Strokes use currentColor, so it follows the bar's ink. */
+.site-logo {
+  --logo-size: 34px;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  vertical-align: middle;
+  margin: -5px 8px -5px 0;
+}
 .card-titlebar .controls { letter-spacing: 2px; flex-shrink: 0; }
 
 .ctrl-btn {
@@ -236,6 +244,7 @@ a:visited { color: var(--accent-purple); }
 
 @media (max-width: 720px) {
   .desk { padding: 16px 8px; }
+  .site-logo { --logo-size: 30px; margin: -4px 6px -4px 0; }
   .key-hints { display: none; }
   .card-footer nav { display: none; }
   .card-footer { justify-content: center; }
@@ -251,7 +260,7 @@ a:visited { color: var(--accent-purple); }
 /* Desktop: File-menu style dropdown anchored to the hamburger button */
 .mobile-nav {
   position: absolute;
-  top: 28px;
+  top: 100%;
   left: 8px;
   z-index: 10000;
   background: var(--card-body);
@@ -470,6 +479,81 @@ a:visited { color: var(--accent-purple); }
 .music-list .when, .music-list .plays { color: #777; font-size: 13px; }
 .post-meta { font-family: var(--font-mono); color: #555; margin-top: -8px; }
 
+/* ---- authorship labels on posts (intro by the owner, body drafted by AI) ---- */
+.authored { margin: 22px 0; }
+.authored-label {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
+  margin: 0; padding: 5px 12px;
+  font-family: var(--font-display); font-weight: 700; font-size: 16px;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  border-bottom: 2px solid var(--ink);
+}
+.authored-label .authored-note {
+  font-family: var(--font-mono); font-weight: 400; font-size: 16px;
+  letter-spacing: 0; text-transform: none;
+}
+.card-body .authored-label { color: var(--ink); font-size: 16px; }
+.card-body .authored-label .authored-note { font-size: 17px; }
+.authored--owner {
+  border: 2px solid var(--ink);
+  background: #fff6bf;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.authored--owner .authored-label { background: var(--accent-yellow); }
+.authored--owner .authored-text { padding: 4px 16px 6px; font-size: 19px; }
+.authored--ai {
+  border: 2px dashed var(--ink);
+  background: #f4ebff;
+}
+.authored--ai .authored-label { background: var(--accent-purple); }
+.authored--ai .authored-text { padding: 4px 18px 8px; }
+.authored-end {
+  margin: 0; padding: 4px 12px;
+  border-top: 2px dashed var(--ink);
+  font-family: var(--font-mono); font-size: 16px; color: #333;
+}
+.authored-text > :first-child { margin-top: 12px; }
+.authored-text h3 { margin-top: 24px; }
+
+/* ---- link kinds in a post's intro (lib/link-kinds.mjs) ----
+   A link shows what it points at: a GitHub mark for a repo, a pen for a post
+   here, a globe for a live subdomain. The icon is decoration; the purpose is in
+   the hidden text, so it is read aloud and survives forced colours. Extra
+   targets for one phrase are small icon-only chips beside it. */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.link-kind .link-icon {
+  width: 0.78em; height: 0.78em; margin-left: 0.28em; vertical-align: -0.04em;
+  flex: none;
+}
+.link-kind--chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; margin: -3px 4px -3px 0.4em; vertical-align: middle;
+  border: 2px solid var(--ink); background: #fff; color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink); text-decoration: none;
+}
+.link-kind--chip + .link-kind--chip { margin-left: 0.3em; }
+.link-kind--chip .link-icon { width: 15px; height: 15px; margin: 0; vertical-align: baseline; }
+.link-kind--chip:hover { background: var(--accent-pink); }
+.link-kind--chip:active { box-shadow: none; transform: translate(2px, 2px); }
+.link-kind:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (forced-colors: active) {
+  .link-kind--chip { border-color: ButtonText; box-shadow: none; }
+}
+
+/* the existing .post-meta line gains a one-line summary of who wrote what */
+.post-meta .post-by { display: block; }
+.words-by { color: #555; }
+
+@media (max-width: 720px) {
+  .authored-label { padding: 5px 10px; }
+  .authored--owner .authored-text { font-size: 18px; padding: 2px 12px 4px; }
+  .authored--ai .authored-text { padding: 2px 12px 6px; }
+  .authored-label .authored-note { flex-basis: 100%; }
+}
+
 .chiptune-btn {
   position: fixed;
   bottom: 12px;
@@ -596,7 +680,7 @@ th[data-tip] {
   line-height: 1.35;
   padding: 8px 10px;
   width: max-content;
-  max-width: 260px;
+  max-width: min(260px, 80vw);
   white-space: normal;
   text-align: left;
   text-transform: none;
@@ -624,6 +708,11 @@ th[data-tip] {
 [data-tip]:focus::after,
 [data-tip]:hover::before,
 [data-tip]:focus::before { opacity: 1; }
+/* Resting tooltips are invisible but still take up layout, and a 260px box
+   hanging off a cell near the right edge widens the whole page on phones
+   (the "everything scrolls sideways" bug). Only render them while active. */
+[data-tip]:not(:hover):not(:focus)::after,
+[data-tip]:not(:hover):not(:focus)::before { display: none; }
 
 /* Projects page — sectioned layout with category icons */
 .projects-intro {

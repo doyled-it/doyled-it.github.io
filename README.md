@@ -13,6 +13,34 @@ npm install
 npm run dev    # http://localhost:8080
 ```
 
+
+## Post authorship labels
+
+Every post shows who wrote what. Front matter in the words repo drives it:
+
+- `intro`: markdown, written by the owner. Shown in a solid yellow block labelled "Written by Michael". Required when the body is AI-drafted.
+- `body_by`: `ai` (default) or `owner`. `ai` shows the body in a dashed lilac block labelled "Drafted by AI". `owner` shows one "Written by Michael" block.
+- `ai_model`: optional name shown beside the AI label, for example `Claude`.
+
+A published post with an AI-drafted body and no `intro` fails the build (`authorship()` in `lib/words.mjs`). The feed carries the same labels as headings, puts the intro alone in `<summary>`, and adds an `authorship` `<category>`. Fixture posts for checking the look live in `tests/fixtures/words-sample/`; copy one into `src/words/` to preview it, and never commit it there.
+
+## Logo and favicons
+
+The owner's logo sits in the card title bar (`src/_includes/logo.njk`, inline SVG so its strokes follow the bar's text color). The favicon set is `src/favicon.ico`, `src/favicon.svg` (follows `prefers-color-scheme`), `src/apple-touch-icon.png` and `src/site.webmanifest`. The tags live in one place, `lib/brand.mjs`: the Eleventy layout calls the `faviconTags` shortcode, and any HTML the Worker renders itself should import `faviconTags()` from the same module. `src/brand/` holds the master logo SVGs, `icon-512.png` and `cloudflare-login-400.png`, served at `/brand/`. The login image path is stable (`CLOUDFLARE_LOGIN_PATH`), with a light-stroke and a cream-backed alternate for other login backgrounds (`scripts/gen-login-variants.mjs` rebuilds them from the master); `src/_headers` caches `/brand/*` for a day with revalidation, never `immutable`. Source drawings come from the owner's logo project, variant a2.
+
+## Link icons in the intro
+
+Links in a post's `intro` show what they point at (`lib/link-kinds.mjs`, installed by the `markdown` filter in `.eleventy.js`). The owner writes plain markdown; the icon comes from the address:
+
+| Target | Icon |
+|---|---|
+| `github.com/...` | GitHub mark (repo) |
+| `doyled-it.com/words/<slug>/` | pen (a post here) |
+| `<name>.doyled-it.com` | globe (live site) |
+| anything else, including `doyled-it.com/projects/` | none |
+
+A second target for the same phrase goes right after it as an icon-only chip: `[+](url "project name")`. Each icon link carries hidden text naming its kind, so purpose does not depend on the icon. The layout asks for `markdown("page")` (icons) and the feed for `markdown("feed")` (no svg, no classes, a "(kind)" label after each link); with no mode, links are left as written and chips are dropped. Post bodies are not touched. Icons are inline SVG from Simple Icons (CC0) and Lucide (ISC).
+
 ## Test
 
 ```sh

@@ -3,6 +3,8 @@ import { statColor } from "./lib/baseball-filters.mjs";
 import pluginRss from "@11ty/eleventy-plugin-rss";
 import fs from "node:fs";
 import { isPublished, publishedPosts } from "./lib/words.mjs";
+import { faviconTags } from "./lib/brand.mjs";
+import { renderWithLinkKinds } from "./lib/link-kinds.mjs";
 
 export default function (eleventyConfig) {
   eleventyConfig.setInputDirectory("src");
@@ -13,7 +15,10 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy("CNAME");
-  eleventyConfig.addPassthroughCopy("src/favicon.svg");
+  for (const f of ["favicon.svg", "favicon.ico", "apple-touch-icon.png", "site.webmanifest", "_headers"])
+    eleventyConfig.addPassthroughCopy(`src/${f}`);
+  eleventyConfig.addPassthroughCopy("src/brand");
+  eleventyConfig.addShortcode("faviconTags", () => faviconTags("    "));
   eleventyConfig.addPassthroughCopy("src/robots.txt");
   eleventyConfig.addPassthroughCopy({ "src/resume.pdf": "resume.pdf" });
   for (const slug of fs.readdirSync("src/words")) {
@@ -43,6 +48,17 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("dateToISOString", (d) => {
     const date = d instanceof Date ? d : new Date(d);
     return date.toISOString();
+  });
+
+  // Renders a front matter string (a post's intro) with the site's own markdown
+  // library, so it matches post bodies exactly. No extra dependency. The optional
+  // mode ("page" or "feed") adds link-kind icons or labels (lib/link-kinds.mjs);
+  // without it links come out as written, and icon-only chips are dropped.
+  let md;
+  eleventyConfig.amendLibrary("md", (lib) => { md = lib; });
+  eleventyConfig.addFilter("markdown", (s, mode) => {
+    if (!md) throw new Error('the "markdown" filter ran before Eleventy created its markdown library');
+    return renderWithLinkKinds(md, s, mode);
   });
 
   eleventyConfig.addFilter("dateRange", dateRange);

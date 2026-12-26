@@ -12,7 +12,9 @@ import {
   clinchStatus,
   playoffHistory,
   evaluatePredictions,
+  defaultPlayoffSpots,
 } from "../../lib/league-predictions.mjs";
+import { rankTeams } from "../../lib/standings.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const jsonPath = join(here, "baseball.json");
@@ -70,17 +72,9 @@ function computeStandings(allEvents, fallback = []) {
     diff: t.RF - t.RA,
   }));
 
-  // Sort by PCT, then diff.
-  out.sort((a, b) => b.PCT - a.PCT || b.diff - a.diff || b.W - a.W);
-  // Rank with ties (same PCT → same rank).
-  let prev = null, rank = 0, seen = 0;
-  for (const t of out) {
-    seen++;
-    if (prev === null || t.PCT !== prev) rank = seen;
-    t.rank = rank;
-    prev = t.PCT;
-  }
-  return out;
+  // SDABL rule-book order (Section 8): win %, then head-to-head, then fewest
+  // runs allowed. rank is the seed; tiebreak explains a tie-decided spot.
+  return rankTeams(out, allEvents);
 }
 
 // Parse a schedule date string like "Apr 19" (with optional ISO fallback).
@@ -284,18 +278,29 @@ function computeCareerAnalytics(seasons, games) {
 
 function enrichLeague(league) {
   if (!league) return league;
-  const playoffSpots = league.playoffSpots ?? 6;
-  const totalGames = league.totalGames ?? null;
-  const allEvents = league.schedule ?? [];
-  const results = allEvents.filter((e) => e.completed);
+  // Once playoff results exist the regular season is over, whatever
+  // totalGames planned: nobody has games left to pad in the simulations.
+  const seasonOver = (league.playoffResults ?? []).length > 0;
+  const totalGames = seasonOver ? null : (league.totalGames ?? null);
   const TODAY = new Date().toISOString().slice(0, 10);
-  const upcoming = allEvents.filter((e) => !e.completed && (!e.isoDate || e.isoDate >= TODAY));
+  // A game still unplayed after its date was rained out / cancelled. Leave it
+  // out of every projection (odds, history, clinch math) so a rain-shortened
+  // season isn't simulated as if those games were still coming.
+  const allEvents = (league.schedule ?? []).filter(
+    (e) => e.completed || !e.isoDate || e.isoDate >= TODAY,
+  );
+  const results = allEvents.filter((e) => e.completed);
+  const upcoming = allEvents.filter((e) => !e.completed);
   const teams = computeStandings(allEvents, league.standings ?? []);
+  const playoffSpots = league.playoffSpots ?? defaultPlayoffSpots(teams.length);
   const userTeams = league.userTeams ?? [];
   const mine = teams.find((t) => userTeams.includes(t.team));
 
-  const standingsEnriched = teams.map((t) => {
-    const status = clinchStatus(t, teams, allEvents, playoffSpots, totalGames);
+  const standingsEnriched = teams.map((t, i) => {
+    // A finished season is settled by the final order (tiebreaks included).
+    const status = seasonOver
+      ? { clinched: i < playoffSpots, eliminated: i >= playoffSpots, remaining: 0 }
+      : clinchStatus(t, teams, allEvents, playoffSpots, totalGames);
     return {
       ...t,
       pyth: pythagWinPct(t.RF, t.RA),
@@ -304,6 +309,7 @@ function enrichLeague(league) {
         simulations: 1000,
         playoffSpots,
         totalGames,
+        played: results,
       }),
       clinched: status.clinched,
       eliminated: status.eliminated,
@@ -388,15 +394,22 @@ function enrichLeague(league) {
     }),
   }));
 
-  // Projected bracket if we have at least playoffSpots teams.
+  const mk = (high, low) => {
+    const p = winProbability(high, low, teams);
+    return { high, low, highWinProb: p, lowWinProb: 1 - p };
+  };
+
+  // Projected bracket if we have at least playoffSpots teams. Six-team
+  // brackets give the top two a bye; four-team brackets go straight to
+  // semifinals (1 v 4, 2 v 3).
   let bracket = null;
-  if (standingsEnriched.length >= playoffSpots && playoffSpots === 6) {
+  if (standingsEnriched.length >= playoffSpots && playoffSpots === 4) {
+    const [s1, s2, s3, s4] = standingsEnriched;
+    bracket = { size: 4, top1: s1, top2: s2, sf1: mk(s1, s4), sf2: mk(s2, s3) };
+  } else if (standingsEnriched.length >= playoffSpots && playoffSpots === 6) {
     const [s1, s2, s3, s4, s5, s6] = standingsEnriched;
-    const mk = (high, low) => {
-      const p = winProbability(high, low, teams);
-      return { high, low, highWinProb: p, lowWinProb: 1 - p };
-    };
     bracket = {
+      size: 6,
       top1: s1,
       top2: s2,
       qf1: mk(s3, s6),
@@ -411,10 +424,9 @@ function enrichLeague(league) {
   if (
     pResults.length > 0 &&
     standingsEnriched.length >= playoffSpots &&
-    playoffSpots === 6
+    (playoffSpots === 6 || playoffSpots === 4)
   ) {
     const [s1, s2, s3, s4, s5, s6] = standingsEnriched;
-    const byName = new Map(standingsEnriched.map((t) => [t.team, t]));
     const lookup = (a, b) =>
       pResults.find(
         (g) =>
@@ -443,9 +455,18 @@ function enrichLeague(league) {
       };
     };
 
+    if (playoffSpots === 4) {
+      const sf1 = gameDetails(lookup(s1.team, s4.team), s1.team, s4.team);
+      const sf2 = gameDetails(lookup(s2.team, s3.team), s2.team, s3.team);
+      const champ = sf1 && sf2
+        ? gameDetails(lookup(sf1.winner, sf2.winner), sf1.winner, sf2.winner)
+        : null;
+      playoffBracket = { size: 4, s1, s2, s3, s4, sf1, sf2, champ };
+    }
+
     // Quarterfinals
-    const qf1 = gameDetails(lookup(s3.team, s6.team), s3.team, s6.team);
-    const qf2 = gameDetails(lookup(s4.team, s5.team), s4.team, s5.team);
+    const qf1 = playoffSpots === 6 ? gameDetails(lookup(s3.team, s6.team), s3.team, s6.team) : null;
+    const qf2 = playoffSpots === 6 ? gameDetails(lookup(s4.team, s5.team), s4.team, s5.team) : null;
 
     // Semifinals — find whichever QF winner actually faced the top seed,
     // regardless of whether the league re-seeds or uses fixed brackets.
@@ -462,7 +483,9 @@ function enrichLeague(league) {
       }
     }
 
-    playoffBracket = { s1, s2, s3, s4, s5, s6, qf1, qf2, sf1, sf2, champ };
+    if (playoffSpots === 6) {
+      playoffBracket = { size: 6, s1, s2, s3, s4, s5, s6, qf1, qf2, sf1, sf2, champ };
+    }
   }
 
   // Unscheduled count = games the user's team has left on their slate that the league
