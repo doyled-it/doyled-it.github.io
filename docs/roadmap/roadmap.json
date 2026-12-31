@@ -157,7 +157,7 @@
       "title": "Deploy the words editor on merge",
       "detail": "Cloudflare Workers Builds deploys the words-editor Worker when editor files change on words main, so no Cloudflare token is stored in GitHub (owner choice, 2026-12-31; replaces the GitHub Actions version in words PR #13, closed). The owner connects the repo in the dashboard; level 1 then merges the README change (words #16) and checks the first deploy.",
       "epic": "blog",
-      "status": "in_progress",
+      "status": "in_review",
       "depends_on": [
         "pipeline-proof"
       ],
@@ -169,14 +169,15 @@
         },
         {
           "gate": "G",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/words/commit/2a494ebf11647dbd2fb3a9d5319f658f3900ccb2"
         }
       ],
       "merge_requests": [
         {
           "ref": "doyled-it/words#16",
           "url": "https://github.com/doyled-it/words/pull/16",
-          "state": "open"
+          "state": "merged"
         }
       ]
     },
@@ -692,6 +693,11 @@
           "ref": "doyled-it/words#17",
           "url": "https://github.com/doyled-it/words/pull/17",
           "state": "merged"
+        },
+        {
+          "ref": "doyled-it/words#20",
+          "url": "https://github.com/doyled-it/words/pull/20",
+          "state": "merged"
         }
       ]
     },
@@ -723,21 +729,38 @@
       "title": "Match the ratchet essay to its sources",
       "detail": "Correct the 12 places where the live essay misstates or goes past its sources, then check every other health claim. A PR only; the owner decides on the merge. The post waits for it.",
       "epic": "blog",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [],
       "release": "blog",
       "gates": [
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/ratchet/pull/2"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/ratchet/pull/2"
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner (Michael)",
+          "approved_on": "2026-12-31",
+          "evidence": "https://github.com/doyled-it/ratchet/pull/2"
+        }
+      ],
+      "merge_requests": [
+        {
+          "ref": "doyled-it/ratchet#2",
+          "url": "https://github.com/doyled-it/ratchet/pull/2",
+          "state": "merged"
+        },
+        {
+          "ref": "doyled-it/words#20",
+          "url": "https://github.com/doyled-it/words/pull/20",
+          "state": "merged"
         }
       ]
     }
@@ -900,6 +923,32 @@
       "author": "doyled-it-site level 1 (claude-opus-5-6)",
       "title": "Reviews move from Opus 4.8 to Opus 5.6",
       "text": "Owner decision: Opus 4.8 is a legacy model and costs more per token. Task reviews run at medium effort; security, credential, privacy and final reviews at high. The review caps do not change. Reviews already running may finish."
+    },
+    {
+      "date": "2026-12-31",
+      "author": "doyled-it-site level 1 (claude-opus-5-6)",
+      "title": "Ratchet essay corrected and live",
+      "text": "The owner approved ratchet #2. The essay now matches its sources, says which parts are disputed or a hypothesis, and leaves the owner's own section as written. The ratchet post only waits for its intro.",
+      "children": [
+        {
+          "date": "2026-12-31",
+          "author": "doyled-it-site level 1 (claude-opus-5-6)",
+          "title": "The site no longer publishes its .git folder",
+          "text": "Without a Cloudflare config the whole repo folder was served. The config in ratchet #2 publishes only the page. The old addresses return 404 on the live site."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "author": "doyled-it-site level 1 (claude-opus-5-6)",
+      "title": "The words editor deploys itself",
+      "text": "The owner connected Cloudflare Workers Builds. Merging words #16 started a build that passed, and the live editor config matches main. The independent review (gate R) is running."
+    },
+    {
+      "date": "2026-12-31",
+      "author": "doyled-it-site level 1 (claude-opus-5-6)",
+      "title": "three-blueberries final read found answers to fix",
+      "text": "The final review found seven blocking problems, including a hidden 40% tax rate and a waiting comparison that left out the buyer's costs. Level 1 approved fixes for all of them. An independent recalculation and the owner's approval come next."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
