@@ -607,7 +607,7 @@
       "title": "From Google to Graphene",
       "detail": "The finished GrapheneOS guide from closed site PR #9, moved into words as plain markdown (no widget infrastructure), fact-checked against current GrapheneOS docs; owner intro.",
       "epic": "blog",
-      "status": "in_progress",
+      "status": "in_review",
       "depends_on": [
         "pipeline-proof"
       ],
@@ -615,11 +615,24 @@
       "gates": [
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/words/pull/18"
         },
         {
           "gate": "U",
           "passed": false
+        }
+      ],
+      "merge_requests": [
+        {
+          "ref": "doyled-it/words#18",
+          "url": "https://github.com/doyled-it/words/pull/18",
+          "state": "merged"
+        },
+        {
+          "ref": "doyled-it/doyled-it.github.io#39",
+          "url": "https://github.com/doyled-it/doyled-it.github.io/pull/39",
+          "state": "merged"
         }
       ]
     },
@@ -874,6 +887,12 @@
       "author": "doyled-it-site level 1 (claude-opus-5-6)",
       "title": "Three more drafts merged; two project sites get truth fixes",
       "text": "Drafts for agentic-dev-setup, three-blueberries and ratchet passed review and sit in words unpublished. The reviews found claims on the three-blueberries and ratchet sites that do not hold up, so both posts wait for fixes to those sites. The words editor will deploy through Cloudflare Workers Builds; the owner still has to connect it."
+    },
+    {
+      "date": "2026-12-31",
+      "author": "doyled-it-site level 1 (claude-opus-5-6)",
+      "title": "GrapheneOS draft merged; posts fit on phones",
+      "text": "The guide was checked against current docs, not re-run on a phone, and says so. It sits in words unpublished. Site PR #39 stops code blocks and tables from making posts scroll sideways on phones; four drafts were affected."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
