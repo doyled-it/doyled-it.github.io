@@ -1,6 +1,6 @@
 {
   "title": "doyled-it.com roadmap",
-  "version": "5",
+  "version": "6",
   "date": "2026-12-24",
   "agreed": true,
   "goal": "Make doyled-it.com the place for writing about the projects: a blog with clear labels for what the owner wrote and what AI drafted, posts for the current projects, big-eiffel on the site, and the broken or unused pieces (the old baseball stats site, the stale profile cards, stale PRs) fixed or removed.",
@@ -155,7 +155,7 @@
       "title": "Deploy the words editor on merge",
       "detail": "A GitHub Actions step in words deploys the editor Worker (wrangler deploy) when editor files change on main, using a scoped Cloudflare API token stored as an Actions secret that the owner creates. Today the editor is deployed by hand and went stale after words PR #3. Security review at high effort.",
       "epic": "blog",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [
         "pipeline-proof"
       ],
@@ -293,7 +293,7 @@
       "title": "Smart home and snaphouse post",
       "detail": "Body drafted from snaphouse, homebody and nightstand with no private details (no addresses, hosts, people); owner intro. When it publishes, add its post link (blog icon) to the About this blog intro.",
       "epic": "blog",
-      "status": "in_progress",
+      "status": "in_review",
       "depends_on": [
         "intro-links",
         "pipeline-proof"
@@ -302,11 +302,19 @@
       "gates": [
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/words/pull/12"
         },
         {
           "gate": "U",
           "passed": false
+        }
+      ],
+      "merge_requests": [
+        {
+          "ref": "doyled-it/words#12",
+          "url": "https://github.com/doyled-it/words/pull/12",
+          "state": "merged"
         }
       ]
     },
@@ -315,7 +323,7 @@
       "title": "knacksack post",
       "detail": "Body drafted from the repo and docs; owner intro. When it publishes, add its post link (blog icon) to the About this blog intro.",
       "epic": "blog",
-      "status": "in_progress",
+      "status": "in_review",
       "depends_on": [
         "intro-links",
         "pipeline-proof"
@@ -324,11 +332,19 @@
       "gates": [
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/words/pull/11"
         },
         {
           "gate": "U",
           "passed": false
+        }
+      ],
+      "merge_requests": [
+        {
+          "ref": "doyled-it/words#11",
+          "url": "https://github.com/doyled-it/words/pull/11",
+          "state": "merged"
         }
       ]
     },
@@ -367,7 +383,7 @@
       "title": "Next posts list",
       "detail": "A ranked list of further posts (birddog after launch, Behind the Screen, the overview pages, unmicd results, three-blueberries and other finished drafts) for the owner to pick from. Include the GrapheneOS migration post from closed PR #9 (branch feat/grapheneos-degoogle-post kept), to move into words.",
       "epic": "blog",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [
         "pipeline-proof"
       ],
@@ -375,7 +391,9 @@
       "gates": [
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-31"
         }
       ]
     },
@@ -513,6 +531,45 @@
       "title": "sgt-cook post",
       "detail": "Owner decision 2026-12-31: a public version of the private sgt-cook family site (Grandpa's World War II service, built from his papers) that leaves out the hospital bill, then a post linking it. The private build and its secret link stay private and never appear anywhere public. Privacy review at high effort; the owner deploys the public version. Owner intro.",
       "epic": "blog",
+      "status": "in_review",
+      "depends_on": [
+        "pipeline-proof"
+      ],
+      "release": "blog",
+      "gates": [
+        {
+          "gate": "R",
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/words/pull/10"
+        },
+        {
+          "gate": "S",
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/sgt-cook/pull/3"
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ],
+      "merge_requests": [
+        {
+          "ref": "doyled-it/words#10",
+          "url": "https://github.com/doyled-it/words/pull/10",
+          "state": "merged"
+        },
+        {
+          "ref": "doyled-it/sgt-cook#3",
+          "url": "https://github.com/doyled-it/sgt-cook/pull/3",
+          "state": "merged"
+        }
+      ]
+    },
+    {
+      "id": "post-three-blueberries",
+      "title": "What a California house actually costs",
+      "detail": "Post on the three-blueberries mortgage calculator (lender and true totals), from the public repo and live site; owner intro.",
+      "epic": "blog",
       "status": "in_progress",
       "depends_on": [
         "pipeline-proof"
@@ -524,7 +581,66 @@
           "passed": false
         },
         {
-          "gate": "S",
+          "gate": "U",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "post-grapheneos",
+      "title": "From Google to Graphene",
+      "detail": "The finished GrapheneOS guide from closed site PR #9, moved into words as plain markdown (no widget infrastructure), fact-checked against current GrapheneOS docs; owner intro.",
+      "epic": "blog",
+      "status": "in_progress",
+      "depends_on": [
+        "pipeline-proof"
+      ],
+      "release": "blog",
+      "gates": [
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "post-agentic-dev-setup",
+      "title": "How I set up agents to build software",
+      "detail": "Post on the agentic-dev-setup workflow behind these projects, from the public repo; owner intro.",
+      "epic": "blog",
+      "status": "to_do",
+      "depends_on": [
+        "pipeline-proof"
+      ],
+      "release": "blog",
+      "gates": [
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "post-ratchet",
+      "title": "The body fights back",
+      "detail": "Post on the ratchet weight-loss research data essay; every health citation checked; owner intro.",
+      "epic": "blog",
+      "status": "to_do",
+      "depends_on": [
+        "pipeline-proof"
+      ],
+      "release": "blog",
+      "gates": [
+        {
+          "gate": "R",
           "passed": false
         },
         {
@@ -662,6 +778,12 @@
       "author": "doyled-it-site level 1 (claude-opus-5-5)",
       "title": "Four post drafts ready; three more posts started",
       "text": "cuba and fourfold drafts passed fact review and sit in words unpublished (#8, #9), joining big-eiffel and umps; all four wait on the owner's intro. The owner raised the lead cap to 4 and asked for a public sgt-cook site without the hospital bill. Leads started on knacksack, sgt-cook and smart home."
+    },
+    {
+      "date": "2026-12-31",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "Seven drafts wait on the owner; four more posts picked",
+      "text": "Roadmap version 6. knacksack, smart home and sgt-cook drafts passed review and sit in words unpublished. sgt-cook's public build (no hospital bill) is merged; the owner deploys it at sgt-cook.doyled-it.com before publishing. The owner picked four posts from the ranked list; three-blueberries, GrapheneOS and words-editor-deploy started, agentic-dev-setup and ratchet queue for the next free slot. snaphouse privacy findings went to the smart-home orchestrator."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
