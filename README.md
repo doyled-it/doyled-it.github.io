@@ -41,7 +41,7 @@ The publish script holds a published post back when:
 - a field above is missing, or an AI-drafted body has no `intro`;
 - the front matter is not valid YAML, read with the same parser the build uses (`vendor/js-yaml/`, a copy of the installed `js-yaml`; a test fails if the two differ, so copy it again after an upgrade);
 - a file in `images/` is not a webp, png, jpg or gif, whatever its name says;
-- a picture carries EXIF, XMP, comment or text metadata, or has data after the end of the image, so a camera location cannot reach this public repo (the one exception is the colour space and pixel size block Safari adds to every PNG);
+- a webp, png or jpg carries EXIF, XMP, comment or text metadata, or has data after the end of the image (a gif is only checked for XMP data), so a camera location cannot reach this public repo (the one exception is the colour space and pixel size block Safari adds to every PNG);
 - `index.md`, `images/` or anything inside it is a link.
 
 Pictures of unpublished posts are never copied here.
