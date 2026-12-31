@@ -6,16 +6,25 @@ cardTitle: words
 ---
 <h2>◆ Words ◆</h2>
 <p>Things I've written.</p>
-<ul class="words-index">
+{% if collections.words.length %}
+<ul class="deck{% if collections.words.length % 2 %} deck--odd{% endif %}">
   {% for post in collections.words %}
-    <li>
-      <time datetime="{{ post.date | dateToISOString }}">{{ post.date | readableDate }}</time> —
-      <a href="{{ post.url }}">{{ post.data.title }}</a>
-      <span class="words-by">· {{ post.data.authorship.summary }}</span>
+    {# The picture follows the text in the source, so a screen reader meets the
+       title first; CSS puts it on top. #}
+    <li class="mini">
+      <div class="mini-text">
+        <h3 class="mini-title"><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+        <p class="mini-desc">{{ post.data.description }}</p>
+        <p class="mini-meta">
+          <time datetime="{{ post.date | dateToISOString }}">{{ post.date | readableDate }}</time>
+          <span>{{ post.data.authorship.summary }}</span>
+        </p>
+      </div>
+      <img class="mini-pic" src="{{ post.data.picture.url }}" alt="{{ post.data.picture.alt }}" width="800" height="500"{% if loop.index > 2 %} loading="lazy"{% endif %} decoding="async">
     </li>
   {% endfor %}
-  {% if collections.words.length == 0 %}
-    <li><em>No posts yet.</em></li>
-  {% endif %}
 </ul>
+{% else %}
+<p><em>No posts yet.</em></p>
+{% endif %}
 <p class="words-rss"><a href="/feed.xml" rel="alternate" type="application/rss+xml">▸ rss</a></p>

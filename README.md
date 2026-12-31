@@ -24,6 +24,28 @@ Every post shows who wrote what. Front matter in the words repo drives it:
 
 A published post with an AI-drafted body and no `intro` fails the build (`authorship()` in `lib/words.mjs`). The feed carries the same labels as headings, puts the intro alone in `<summary>`, and adds an `authorship` `<category>`. Fixture posts for checking the look live in `tests/fixtures/words-sample/`; copy one into `src/words/` to preview it, and never commit it there.
 
+## Post list, subtitles and pictures
+
+`/words/` shows each published post as a card: picture, title, subtitle, date and authorship summary. The whole card is one link, the title. Two cards sit side by side on wide screens, and a lone first card spans the row.
+
+A published post needs all of these in its front matter. A draft may leave them out.
+
+- `description`: the subtitle.
+- `image`: `images/<name>.webp`, `.png` or `.jpg`, a file in the post's `images/` folder, under 500 KB. The list crops it to 16:10, and it is also the post's `og:image`.
+- `image_alt`: what the picture shows.
+
+`lib/words.mjs` checks this in two places, and both name the post and the problem. The Eleventy build fails. The publish script (`scripts/publish-words.mjs`) holds that one post back: the site keeps whatever copy of it was already here, every other post and removal is still applied, and the script exits 2 so the workflow run goes red.
+
+The publish script holds a published post back when:
+
+- a field above is missing, or an AI-drafted body has no `intro`;
+- the front matter is not valid YAML, read with the same parser the build uses (`vendor/js-yaml/`, a copy of the installed `js-yaml`; a test fails if the two differ, so copy it again after an upgrade);
+- a file in `images/` is not a webp, png, jpg or gif, whatever its name says;
+- a webp, png or jpg carries EXIF, XMP, comment or text metadata, or has data after the end of the image (a gif is only checked for XMP data), so a camera location cannot reach this public repo (the one exception is the colour space and pixel size block Safari adds to every PNG);
+- `index.md`, `images/` or anything inside it is a link.
+
+Pictures of unpublished posts are never copied here.
+
 ## Logo and favicons
 
 The owner's logo sits in the card title bar (`src/_includes/logo.njk`, inline SVG so its strokes follow the bar's text color). The favicon set is `src/favicon.ico`, `src/favicon.svg` (follows `prefers-color-scheme`), `src/apple-touch-icon.png` and `src/site.webmanifest`. The tags live in one place, `lib/brand.mjs`: the Eleventy layout calls the `faviconTags` shortcode, and any HTML the Worker renders itself should import `faviconTags()` from the same module. `src/brand/` holds the master logo SVGs, `icon-512.png` and `cloudflare-login-400.png`, served at `/brand/`. The login image path is stable (`CLOUDFLARE_LOGIN_PATH`), with a light-stroke and a cream-backed alternate for other login backgrounds (`scripts/gen-login-variants.mjs` rebuilds them from the master); `src/_headers` caches `/brand/*` for a day with revalidation, never `immutable`. Source drawings come from the owner's logo project, variant a2.

@@ -13,7 +13,13 @@
     <meta property="og:description" content="{% if description %}{{ description }}{% else %}{{ site.description }}{% endif %}">
     <meta property="og:url" content="{{ site.url }}{{ page.url }}">
     <meta property="og:locale" content="{{ site.locale }}">
+    {% if picture %}
+    <meta property="og:image" content="{{ site.url }}{{ picture.url }}">
+    <meta property="og:image:alt" content="{{ picture.alt }}">
+    <meta name="twitter:card" content="summary_large_image">
+    {% else %}
     <meta name="twitter:card" content="summary">
+    {% endif %}
     {% faviconTags %}
     <link rel="preload" href="/assets/fonts/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
