@@ -467,9 +467,49 @@ a:visited { color: var(--accent-purple); }
 }
 .skip-link:focus { left: 8px; }
 
-.words-index { list-style: none; padding: 0; font-family: var(--font-mono); font-size: 16px; }
-.words-index li { padding: 4px 0; border-bottom: 1px dashed #999; }
-.words-index time { color: #555; }
+/* ---- the post list on /words/: a deck of cards, newest first ----
+   One link per card, stretched over the whole card. With an odd count the
+   newest card takes the full row. */
+.deck {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px;
+  list-style: none; padding: 0; margin: 18px 0;
+}
+.mini {
+  position: relative; display: flex; flex-direction: column;
+  background: #fff; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+}
+.mini:hover { background: #fff6bf; }
+.mini:active { box-shadow: none; transform: translate(4px, 4px); }
+.mini-pic {
+  order: -1; display: block; width: 100%; height: auto;
+  aspect-ratio: 16 / 10; object-fit: cover;
+  border-bottom: 2px solid var(--ink); background: #fff;
+}
+.mini-text { display: flex; flex-direction: column; flex: 1; padding: 10px 12px 12px; }
+.card-body .mini-title { margin: 0; font-size: 22px; line-height: 1.2; }
+.card-body .mini-title a { color: var(--ink); text-decoration: none; }
+.mini-title a::after { content: ""; position: absolute; inset: 0; }
+.card-body .mini:hover .mini-title a { color: var(--accent-pink-dark); text-decoration: underline; }
+.mini-desc { margin: 6px 0 0; font-size: 16px; line-height: 1.45; }
+.mini-meta {
+  display: flex; flex-wrap: wrap; gap: 0 12px; margin: auto 0 0; padding-top: 8px;
+  font-family: var(--font-mono); font-size: 16px; line-height: 1.2; color: #555;
+}
+/* The outline goes round the card where the browser can do that, and stays on
+   the title link where it cannot. */
+@supports selector(:has(a)) {
+  .mini-title a:focus-visible { outline: none; }
+  .mini:has(a:focus-visible) { outline: 3px solid var(--ink); outline-offset: 6px; }
+}
+@media (min-width: 601px) {
+  .deck--odd .mini:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 1fr; }
+  .deck--odd .mini:first-child .mini-pic { height: 100%; border-width: 0 2px 0 0; }
+  .card-body .deck--odd .mini:first-child .mini-title { font-size: 28px; }
+}
+@media (max-width: 600px) {
+  .deck { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .deck--odd .mini:first-child { grid-column: auto; }
+}
 
 .music-list { list-style: none; padding: 0; font-family: var(--font-mono); font-size: 15px; }
 .music-list.top { list-style: decimal inside; }
@@ -557,7 +597,6 @@ a:visited { color: var(--accent-purple); }
 
 /* the existing .post-meta line gains a one-line summary of who wrote what */
 .post-meta .post-by { display: block; }
-.words-by { color: #555; }
 
 @media (max-width: 720px) {
   .authored-label { padding: 5px 10px; }

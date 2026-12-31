@@ -24,6 +24,18 @@ Every post shows who wrote what. Front matter in the words repo drives it:
 
 A published post with an AI-drafted body and no `intro` fails the build (`authorship()` in `lib/words.mjs`). The feed carries the same labels as headings, puts the intro alone in `<summary>`, and adds an `authorship` `<category>`. Fixture posts for checking the look live in `tests/fixtures/words-sample/`; copy one into `src/words/` to preview it, and never commit it there.
 
+## Post list, subtitles and pictures
+
+`/words/` shows each published post as a card: picture, title, subtitle, date and authorship summary. The whole card is one link, the title. Two cards sit side by side on wide screens, and a lone first card spans the row.
+
+A published post needs all of these in its front matter. A draft may leave them out.
+
+- `description`: the subtitle.
+- `image`: `images/<name>.webp`, `.png` or `.jpg`, a file in the post's `images/` folder, under 500 KB. The list crops it to 16:10, and it is also the post's `og:image`.
+- `image_alt`: what the picture shows.
+
+`publishProblems()` in `lib/words.mjs` checks this in two places. `scripts/publish-words.mjs` refuses the whole publish before writing anything, and the Eleventy build fails. Both name the post and the missing field. The check also rejects a file whose contents do not match its extension, and any file in `images/` that carries EXIF, XMP or text metadata, so a camera location cannot reach this public repo. Pictures of unpublished posts are never copied here.
+
 ## Logo and favicons
 
 The owner's logo sits in the card title bar (`src/_includes/logo.njk`, inline SVG so its strokes follow the bar's text color). The favicon set is `src/favicon.ico`, `src/favicon.svg` (follows `prefers-color-scheme`), `src/apple-touch-icon.png` and `src/site.webmanifest`. The tags live in one place, `lib/brand.mjs`: the Eleventy layout calls the `faviconTags` shortcode, and any HTML the Worker renders itself should import `faviconTags()` from the same module. `src/brand/` holds the master logo SVGs, `icon-512.png` and `cloudflare-login-400.png`, served at `/brand/`. The login image path is stable (`CLOUDFLARE_LOGIN_PATH`), with a light-stroke and a cream-backed alternate for other login backgrounds (`scripts/gen-login-variants.mjs` rebuilds them from the master); `src/_headers` caches `/brand/*` for a day with revalidation, never `immutable`. Source drawings come from the owner's logo project, variant a2.

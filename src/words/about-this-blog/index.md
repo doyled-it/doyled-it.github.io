@@ -3,6 +3,8 @@ title: About this blog
 date: 2026-12-24
 published: true
 description: How the writing here is labelled, and what is coming.
+image: images/card.webp
+image_alt: 'The two labels a post carries: a solid yellow block, Written by Michael, above a dashed lilac one, Drafted by AI.'
 intro: |-
   Hello!
 

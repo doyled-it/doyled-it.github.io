@@ -3,7 +3,16 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { isPublished, wordsPermalink, publishedPosts, publishWords, authorship } from "../lib/words.mjs";
+import { isPublished, wordsPermalink, publishedPosts, publishWords, authorship, frontMatterValue, postPicture } from "../lib/words.mjs";
+import { webp, png, jpeg, chunk, segment } from "./fixtures/images.mjs";
+
+test("the sample posts can be copied into src/words and published", async () => {
+  const samples = new URL("./fixtures/words-sample/", import.meta.url).pathname;
+  const out = await fs.mkdtemp(path.join(os.tmpdir(), "words-sample-"));
+  const { published } = await publishWords(samples, out);
+  assert.deepEqual(published.sort(), ["ai-sample", "owner-sample"]);
+  await fs.rm(out, { recursive: true, force: true });
+});
 
 const fm = (line) => `---\ntitle: a\n${line}\n---\nbody`;
 
@@ -64,7 +73,12 @@ test("publishedPosts filters and sorts newest first", () => {
   assert.deepEqual(out.map((x) => x.name), ["new", "old"]);
 });
 
-const post = (published) => `---\ntitle: a\npublished: ${published}\n---\nbody`;
+// A post as the editor writes it. A field set to null is left out.
+const post = (published, fields = {}) => {
+  const all = { title: "a", published, description: "What it is about.", image: "images/card.webp", image_alt: "A picture.", ...fields };
+  const lines = Object.entries(all).filter(([, v]) => v !== null).map(([k, v]) => `${k}: ${v}`);
+  return `---\n${lines.join("\n")}\n---\nbody`;
+};
 const exists = (p) => fs.access(p).then(() => true, () => false);
 
 async function withDirs(fn) {
@@ -85,12 +99,18 @@ const write = async (file, text) => {
   await fs.writeFile(file, text);
 };
 
+// A post folder with its card picture.
+const writePost = async (root, slug, published, fields) => {
+  await write(path.join(root, slug, "index.md"), post(published, fields));
+  await write(path.join(root, slug, "images/card.webp"), webp());
+};
+
 test("publishWords copies published folders with images and skips drafts", () =>
   withDirs(async (src, dest) => {
-    await write(path.join(src, "hi/index.md"), post("true"));
+    await writePost(src, "hi", "true");
     await write(path.join(src, "hi/images/a.png"), "png");
     await write(path.join(src, "hi/.DS_Store"), "x");
-    await write(path.join(src, "wip/index.md"), post("false"));
+    await writePost(src, "wip", "false");
     const out = await publishWords(src, dest);
     assert.deepEqual(out, { published: ["hi"], removed: [] });
     assert.equal(await fs.readFile(path.join(dest, "hi/index.md"), "utf8"), post("true"));
@@ -112,7 +132,7 @@ test("publishWords removes folders that became drafts or lost their source", () 
 
 test("publishWords drops images deleted from the source", () =>
   withDirs(async (src, dest) => {
-    await write(path.join(src, "hi/index.md"), post("true"));
+    await writePost(src, "hi", "true");
     await write(path.join(src, "hi/images/a.png"), "png");
     await publishWords(src, dest);
     await fs.rm(path.join(src, "hi/images/a.png"));
@@ -136,7 +156,7 @@ test("publishWords ignores dot dirs and folders without index.md, and keeps dest
 
 test("publishWords copies only index.md and images, nested folders included", () =>
   withDirs(async (src, dest) => {
-    await write(path.join(src, "hi/index.md"), post("true"));
+    await writePost(src, "hi", "true");
     await write(path.join(src, "hi/notes.md"), "stray");
     await write(path.join(src, "hi/x.11tydata.js"), "stray");
     await write(path.join(src, "hi/images/a.png"), "png");
@@ -189,3 +209,116 @@ test("authorship never throws for a draft", () => {
 test("authorship ignores a model name on an owner-written body", () => {
   assert.equal(authorship({ published: true, body_by: "owner", ai_model: "Claude", page: aPage }).model, "");
 });
+
+// --- subtitle and picture: needed to publish ---
+
+test("frontMatterValue reads the YAML the editor writes", () => {
+  const value = (lines) => frontMatterValue(`---\n${lines}\nnext: x\n---\nbody: no`, "description");
+  assert.equal(value("description: plain words # note"), "plain words");
+  assert.equal(value("description: C# and a#b #tag"), "C# and a#b");
+  assert.equal(value('description: "quoted # kept"'), "quoted # kept");
+  assert.equal(value("description: 'it''s here'"), "it's here");
+  assert.equal(value("description: >-\n  folded\n  text"), "folded text");
+  assert.equal(value("description: |-\n  block # kept"), "block # kept");
+  assert.equal(value("description: starts here\n  and goes on"), "starts here and goes on");
+  assert.equal(value("description:\n  on the next line"), "on the next line");
+  for (const empty of ["description:", "description: ''", 'description: ""', "description: null", "description: ~", "description: '   '", "description: >-", "description: []", "other: 1"])
+    assert.equal(value(empty), "", empty);
+  assert.equal(frontMatterValue("---\ntitle: a\n---\ndescription: in the body", "description"), "");
+  assert.equal(frontMatterValue("---\r\ndescription: crlf\r\n---\r\nbody", "description"), "crlf");
+});
+
+const refuses = (src, dest, pattern) => assert.rejects(publishWords(src, dest), pattern);
+
+test("publishWords refuses a published post missing a subtitle, picture or alt text, naming post and field", () =>
+  withDirs(async (src, dest) => {
+    for (const [field, value] of [["description", null], ["description", "''"], ["image", null], ["image", "''"], ["image_alt", null], ["image_alt", "'  '"]]) {
+      await writePost(src, "hi", "true", { [field]: value });
+      await refuses(src, dest, new RegExp(`hi/index\\.md: .*"${field}"`));
+    }
+  }));
+
+test("publishWords reports every problem at once and writes nothing", () =>
+  withDirs(async (src, dest) => {
+    await writePost(src, "good", "true");
+    await writePost(src, "bad", "true", { description: null });
+    await writePost(src, "worse", "true", { image: null });
+    await write(path.join(dest, "gone/index.md"), "old");
+    await refuses(src, dest, (e) => /bad\/index\.md.*description/.test(e.message) && /worse\/index\.md.*image/.test(e.message));
+    assert.equal(await exists(path.join(dest, "good")), false);
+    assert.equal(await exists(path.join(dest, "gone/index.md")), true);
+  }));
+
+test("publishWords lets a draft lack everything, and never copies a draft's picture", () =>
+  withDirs(async (src, dest) => {
+    await writePost(src, "bare", "false", { description: null, image: null, image_alt: null });
+    await writePost(src, "ready", "false");
+    await write(path.join(src, "rough/index.md"), post("false", { image: "images/nope.webp" }));
+    assert.deepEqual(await publishWords(src, dest), { published: [], removed: [] });
+    assert.deepEqual(await fs.readdir(dest), []);
+  }));
+
+test("publishWords accepts a clean webp, png or jpg picture", () =>
+  withDirs(async (src, dest) => {
+    for (const [name, bytes] of [["a.webp", webp()], ["b.png", png()], ["c.JPG", jpeg()], ["d.jpeg", jpeg()]]) {
+      const slug = name[0];
+      await write(path.join(src, slug, "index.md"), post("true", { image: `images/${name}` }));
+      await write(path.join(src, slug, "images", name), bytes);
+    }
+    await write(path.join(src, "e/index.md"), post("true", { image: "./images/card.webp" }));
+    await write(path.join(src, "e/images/card.webp"), webp());
+    assert.deepEqual((await publishWords(src, dest)).published, ["a", "b", "c", "d", "e"]);
+  }));
+
+test("publishWords refuses a picture path that is not a picture in the post's images folder", () =>
+  withDirs(async (src, dest) => {
+    await write(path.join(src, "other/images/card.webp"), webp());
+    await write(path.join(src, "hi/images/card.svg"), "<svg/>");
+    await write(path.join(src, "hi/images/.card.webp"), webp());
+    await write(path.join(src, "hi/images/deep/card.webp"), webp());
+    for (const image of ["../other/images/card.webp", "images/../../other/images/card.webp", "/media/card.webp", "https://example.com/card.webp", "card.webp", "images/card.svg", "images/.card.webp", "images/deep/card.webp"]) {
+      await write(path.join(src, "hi/index.md"), post("true", { image }));
+      await refuses(src, dest, /hi\/index\.md: .*"image"/);
+    }
+  }));
+
+test("publishWords refuses a picture that is missing, mislabelled or too large", () =>
+  withDirs(async (src, dest) => {
+    await write(path.join(src, "hi/index.md"), post("true"));
+    await refuses(src, dest, /hi\/index\.md: .*images\/card\.webp.*not there/);
+    await write(path.join(src, "hi/images/card.webp"), png());
+    await refuses(src, dest, /hi\/index\.md: .*not a webp/);
+    await write(path.join(src, "hi/images/card.webp"), webp(chunk("VP8 ", Buffer.alloc(600 * 1024))));
+    await refuses(src, dest, /hi\/index\.md: .*limit is 500 KB/);
+  }));
+
+test("publishWords refuses any image in a published post that still carries metadata", () =>
+  withDirs(async (src, dest) => {
+    const dirty = {
+      "a.webp": webp(chunk("EXIF", Buffer.from("gps"))),
+      "b.webp": webp(chunk("XMP ", Buffer.from("<x/>"))),
+      "c.jpg": jpeg(segment(0xe1, "Exif\0\0gps")),
+      "d.jpg": jpeg(segment(0xed, "Photoshop 3.0")),
+      "e.png": png(["eXIf", "gps"]),
+      "f.png": png(["iTXt", "XML:com.adobe.xmp"]),
+      "deep/g.jpg": jpeg(segment(0xe1, "Exif\0\0gps")),
+    };
+    for (const [name, bytes] of Object.entries(dirty)) {
+      await writePost(src, "hi", "true");
+      await write(path.join(src, "hi/images", name), bytes);
+      await refuses(src, dest, new RegExp(`hi/index\\.md: .*images/${name}.*metadata`));
+      await fs.rm(path.join(src, "hi"), { recursive: true });
+    }
+  }));
+
+test("postPicture gives the build the picture's URL and alt text, and nothing for a draft", () =>
+  withDirs(async (src) => {
+    await writePost(src, "hi", "true");
+    await write(path.join(src, "hi/images/my shot.webp"), webp());
+    const page = { inputPath: path.join(src, "hi/index.md"), filePathStem: "/words/hi/index" };
+    const data = { published: true, description: "d", image: "images/my shot.webp", image_alt: " A shot. ", page };
+    assert.deepEqual(postPicture(data), { url: "/words/hi/images/my%20shot.webp", alt: "A shot." });
+    assert.equal(postPicture({ published: false, page }), false);
+    for (const field of ["description", "image", "image_alt"])
+      assert.throws(() => postPicture({ ...data, [field]: undefined }), new RegExp(`hi/index\\.md: .*"${field}"`));
+  }));
