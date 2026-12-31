@@ -1,6 +1,6 @@
 {
   "title": "doyled-it.com roadmap",
-  "version": "7",
+  "version": "8",
   "date": "2026-12-24",
   "agreed": true,
   "goal": "Make doyled-it.com the place for writing about the projects: a blog with clear labels for what the owner wrote and what AI drafted, posts for the current projects, big-eiffel on the site, and the broken or unused pieces (the old baseball stats site, the stale profile cards, stale PRs) fixed or removed.",
@@ -157,7 +157,7 @@
       "title": "Deploy the words editor on merge",
       "detail": "Cloudflare Workers Builds deploys the words-editor Worker when editor files change on words main, so no Cloudflare token is stored in GitHub (owner choice, 2026-12-31; replaces the GitHub Actions version in words PR #13, closed). The owner connects the repo in the dashboard; level 1 then merges the README change (words #16) and checks the first deploy.",
       "epic": "blog",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [
         "pipeline-proof"
       ],
@@ -165,7 +165,8 @@
       "gates": [
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/words/pull/22"
         },
         {
           "gate": "G",
@@ -178,6 +179,40 @@
           "ref": "doyled-it/words#16",
           "url": "https://github.com/doyled-it/words/pull/16",
           "state": "merged"
+        },
+        {
+          "ref": "doyled-it/words#22",
+          "url": "https://github.com/doyled-it/words/pull/22",
+          "state": "merged"
+        }
+      ]
+    },
+    {
+      "id": "words-index",
+      "title": "Make the post list worth clicking",
+      "detail": "Owner request, 2026-12-31: each post on /words/ shows a title, a subtitle saying what it is about, and an image. Adds an optional image to post front matter and the editor. The owner sees a mockup before anything is built.",
+      "epic": "blog",
+      "status": "in_progress",
+      "depends_on": [
+        "pipeline-proof"
+      ],
+      "release": "blog",
+      "gates": [
+        {
+          "gate": "D",
+          "passed": false
+        },
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "S",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
         }
       ]
     },
@@ -949,6 +984,12 @@
       "author": "doyled-it-site level 1 (claude-opus-5-6)",
       "title": "three-blueberries final read found answers to fix",
       "text": "The final review found seven blocking problems, including a hidden 40% tax rate and a waiting comparison that left out the buyer's costs. Level 1 approved fixes for all of them. An independent recalculation and the owner's approval come next."
+    },
+    {
+      "date": "2026-12-31",
+      "author": "doyled-it-site level 1 (claude-opus-5-6)",
+      "title": "Owner asked for a richer post list",
+      "text": "Roadmap version 8: words-index gives every post a subtitle and an image on /words/. Design approval (gate D) comes first. words-editor-deploy is done: its review passed, and words #22 added the notes the review asked for."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
