@@ -65,7 +65,8 @@
       "Sub-sessions are nested Orca workers: leads, implementers and reviewers start with `orca orchestration worker-start --environment local --worktree new-child --name <short-name> --agent claude --model <id> --effort <level>` from the starting session's checkout, not the Agent tool or claude -p (except a quick read-only lookup within one turn). Leads follow the same rule for their workers.",
       "Sidebar: start workers without --keep-open unless the owner asks to watch or talk to one, so finished workers close on their own. Before a lead reports worker_done, it closes every worker it kept open (orca terminal close --worktree <selector> --all) once that work is merged or handed on.",
       "Every lead brief and every handoff document carries these rules.",
-      "Standing authority (owner, 2026-12-24): level 1 merges any PR whose required gates have all passed. Deploys outside a merge, publishing a post, and anything else outward-facing still go to the owner."
+      "Standing authority (owner, 2026-12-24): level 1 merges any PR whose required gates have all passed. Deploys outside a merge, publishing a post, and anything else outward-facing still go to the owner.",
+      "Lead cap (owner, 2026-12-31): up to 4 level 2 leads at once for this program."
     ],
     "rules_recorded_on": "2026-12-21"
   },
@@ -262,7 +263,7 @@
       "title": "fourfold post",
       "detail": "Body drafted from the repo and site; owner intro. When it publishes, add its post link (blog icon) to the About this blog intro.",
       "epic": "blog",
-      "status": "in_progress",
+      "status": "in_review",
       "depends_on": [
         "intro-links",
         "pipeline-proof"
@@ -271,11 +272,19 @@
       "gates": [
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/words/pull/9"
         },
         {
           "gate": "U",
           "passed": false
+        }
+      ],
+      "merge_requests": [
+        {
+          "ref": "doyled-it/words#9",
+          "url": "https://github.com/doyled-it/words/pull/9",
+          "state": "merged"
         }
       ]
     },
@@ -284,7 +293,7 @@
       "title": "Smart home and snaphouse post",
       "detail": "Body drafted from snaphouse, homebody and nightstand with no private details (no addresses, hosts, people); owner intro. When it publishes, add its post link (blog icon) to the About this blog intro.",
       "epic": "blog",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [
         "intro-links",
         "pipeline-proof"
@@ -306,7 +315,7 @@
       "title": "knacksack post",
       "detail": "Body drafted from the repo and docs; owner intro. When it publishes, add its post link (blog icon) to the About this blog intro.",
       "epic": "blog",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [
         "intro-links",
         "pipeline-proof"
@@ -475,6 +484,35 @@
       "title": "Who decides for Cuba? post",
       "detail": "Body drafted from the public cuba repo and the live essay at cuba.doyled-it.com; owner intro. The essay itself was researched and drafted by Claude, so the post says so. When it publishes, add its post link (blog icon) to the About this blog intro.",
       "epic": "blog",
+      "status": "in_review",
+      "depends_on": [
+        "pipeline-proof"
+      ],
+      "release": "blog",
+      "gates": [
+        {
+          "gate": "R",
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/words/pull/8"
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ],
+      "merge_requests": [
+        {
+          "ref": "doyled-it/words#8",
+          "url": "https://github.com/doyled-it/words/pull/8",
+          "state": "merged"
+        }
+      ]
+    },
+    {
+      "id": "post-sgt-cook",
+      "title": "sgt-cook post",
+      "detail": "Owner decision 2026-12-31: a public version of the private sgt-cook family site (Grandpa's World War II service, built from his papers) that leaves out the hospital bill, then a post linking it. The private build and its secret link stay private and never appear anywhere public. Privacy review at high effort; the owner deploys the public version. Owner intro.",
+      "epic": "blog",
       "status": "in_progress",
       "depends_on": [
         "pipeline-proof"
@@ -486,24 +524,7 @@
           "passed": false
         },
         {
-          "gate": "U",
-          "passed": false
-        }
-      ]
-    },
-    {
-      "id": "post-sgt-cook",
-      "title": "sgt-cook post",
-      "detail": "A post about the private family site on Grandpa's World War II service, built from his papers. The site and its link stay private: the post never links or names the secret address, and shares only what the owner approves. Privacy review at high effort. Owner intro.",
-      "epic": "blog",
-      "status": "to_do",
-      "depends_on": [
-        "pipeline-proof"
-      ],
-      "release": "blog",
-      "gates": [
-        {
-          "gate": "R",
+          "gate": "S",
           "passed": false
         },
         {
@@ -635,6 +656,12 @@
       "author": "doyled-it-site level 1 (claude-opus-5-5)",
       "title": "Owner added cuba and sgt-cook posts",
       "text": "Roadmap version 5: the owner asked for posts on two new projects. post-cuba starts now with post-fourfold. post-sgt-cook waits on the owner's privacy call for a private family site."
+    },
+    {
+      "date": "2026-12-31",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "Four post drafts ready; three more posts started",
+      "text": "cuba and fourfold drafts passed fact review and sit in words unpublished (#8, #9), joining big-eiffel and umps; all four wait on the owner's intro. The owner raised the lead cap to 4 and asked for a public sgt-cook site without the hospital bill. Leads started on knacksack, sgt-cook and smart home."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
