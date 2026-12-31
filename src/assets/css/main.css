@@ -514,6 +514,18 @@ a:visited { color: var(--accent-purple); }
 }
 .authored-text > :first-child { margin-top: 12px; }
 .authored-text h3 { margin-top: 24px; }
+/* Long commands scroll inside their own box, so the page never scrolls sideways. */
+.authored-text pre {
+  max-width: 100%; overflow-x: auto; padding: 10px 12px;
+  border: 2px solid var(--ink); background: #fff;
+}
+.authored-text :not(pre) > code { overflow-wrap: anywhere; }
+.authored-text table { width: 100%; margin: 16px 0; border-collapse: collapse; }
+.authored-text th, .authored-text td {
+  padding: 5px 10px 5px 0; border-bottom: 1px solid #999;
+  text-align: left; vertical-align: top;
+}
+.authored-text th { border-bottom: 2px solid var(--ink); }
 
 /* ---- link kinds in a post's intro (lib/link-kinds.mjs) ----
    A link shows what it points at: a GitHub mark for a repo, a pen for a post
@@ -552,6 +564,9 @@ a:visited { color: var(--accent-purple); }
   .authored--owner .authored-text { font-size: 18px; padding: 2px 12px 4px; }
   .authored--ai .authored-text { padding: 2px 12px 6px; }
   .authored-label .authored-note { flex-basis: 100%; }
+  .authored-text table { font-size: 16px; line-height: 1.4; }
+  .authored-text th, .authored-text td { padding-right: 8px; }
+  .authored-text th:last-child, .authored-text td:last-child { padding-right: 0; }
 }
 
 .chiptune-btn {
