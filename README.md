@@ -34,7 +34,17 @@ A published post needs all of these in its front matter. A draft may leave them 
 - `image`: `images/<name>.webp`, `.png` or `.jpg`, a file in the post's `images/` folder, under 500 KB. The list crops it to 16:10, and it is also the post's `og:image`.
 - `image_alt`: what the picture shows.
 
-`publishProblems()` in `lib/words.mjs` checks this in two places. `scripts/publish-words.mjs` refuses the whole publish before writing anything, and the Eleventy build fails. Both name the post and the missing field. The check also rejects a file whose contents do not match its extension, and any file in `images/` that carries EXIF, XMP or text metadata, so a camera location cannot reach this public repo. Pictures of unpublished posts are never copied here.
+`lib/words.mjs` checks this in two places, and both name the post and the problem. The Eleventy build fails. The publish script (`scripts/publish-words.mjs`) holds that one post back: the site keeps whatever copy of it was already here, every other post and removal is still applied, and the script exits 2 so the workflow run goes red.
+
+The publish script holds a published post back when:
+
+- a field above is missing, or an AI-drafted body has no `intro`;
+- the front matter is not valid YAML, read with the same parser the build uses (`vendor/js-yaml/`, a copy of the installed `js-yaml`; a test fails if the two differ, so copy it again after an upgrade);
+- a file in `images/` is not a webp, png, jpg or gif, whatever its name says;
+- a picture carries EXIF, XMP, comment or text metadata, or has data after the end of the image, so a camera location cannot reach this public repo;
+- `index.md`, `images/` or anything inside it is a link.
+
+Pictures of unpublished posts are never copied here.
 
 ## Logo and favicons
 

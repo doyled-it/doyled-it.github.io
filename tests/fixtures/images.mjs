@@ -25,5 +25,13 @@ export const segment = (marker, data) => {
   return Buffer.concat([b, Buffer.from(data)]);
 };
 
+const eoi = Buffer.from("ffd9", "hex");
+
 export const jpeg = (...extra) =>
-  Buffer.concat([Buffer.from("ffd8", "hex"), ...extra, segment(0xdb, "q"), segment(0xda, "s"), Buffer.from("scanffd9")]);
+  Buffer.concat([Buffer.from("ffd8", "hex"), ...extra, segment(0xdb, "q"), segment(0xda, "s"), Buffer.from("scan"), eoi]);
+
+// Two scans, with the stuffed bytes and restart markers real image data has.
+export const progressiveJpeg = () =>
+  Buffer.concat([Buffer.from("ffd8", "hex"), segment(0xda, "s"), Buffer.from("aaff00bbffd0ccffff", "hex"), segment(0xc4, "h"), segment(0xda, "s"), Buffer.from("dd", "hex"), eoi]);
+
+export const gif = (body = "frame") => Buffer.from(`GIF89a${body};`);

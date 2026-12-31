@@ -16,7 +16,7 @@ const exists = (p) => fs.access(p).then(() => true, () => false);
 async function withSite(posts, fn) {
   const site = await fs.mkdtemp(path.join(os.tmpdir(), "words-site-"));
   try {
-    for (const f of [".eleventy.js", "package.json", "CNAME", "lib", "scripts", "src"])
+    for (const f of [".eleventy.js", "package.json", "CNAME", "lib", "scripts", "vendor", "src"])
       await fs.cp(path.join(root, f), path.join(site, f), { recursive: true });
     await fs.symlink(path.join(root, "node_modules"), path.join(site, "node_modules"));
     const words = path.join(site, "src/words");
