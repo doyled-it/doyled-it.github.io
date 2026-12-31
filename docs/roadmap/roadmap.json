@@ -1,6 +1,6 @@
 {
   "title": "doyled-it.com roadmap",
-  "version": "6",
+  "version": "7",
   "date": "2026-12-24",
   "agreed": true,
   "goal": "Make doyled-it.com the place for writing about the projects: a blog with clear labels for what the owner wrote and what AI drafted, posts for the current projects, big-eiffel on the site, and the broken or unused pieces (the old baseball stats site, the stale profile cards, stale PRs) fixed or removed.",
@@ -66,7 +66,8 @@
       "Sidebar: start workers without --keep-open unless the owner asks to watch or talk to one, so finished workers close on their own. Before a lead reports worker_done, it closes every worker it kept open (orca terminal close --worktree <selector> --all) once that work is merged or handed on.",
       "Every lead brief and every handoff document carries these rules.",
       "Standing authority (owner, 2026-12-24): level 1 merges any PR whose required gates have all passed. Deploys outside a merge, publishing a post, and anything else outward-facing still go to the owner.",
-      "Lead cap (owner, 2026-12-31): up to 4 level 2 leads at once for this program."
+      "Lead cap (owner, 2026-12-31): up to 4 level 2 leads at once for this program.",
+      "Owner steps (owner, 2026-12-31): anything the owner must do goes in a markdown document opened beside the level 1 tab with ~/.claude/bin/owner-steps. When level 1 is fully blocked on the owner, it also opens a question modal. Leads put owner steps in their report."
     ],
     "rules_recorded_on": "2026-12-21"
   },
@@ -153,7 +154,7 @@
     {
       "id": "words-editor-deploy",
       "title": "Deploy the words editor on merge",
-      "detail": "A GitHub Actions step in words deploys the editor Worker (wrangler deploy) when editor files change on main, using a scoped Cloudflare API token stored as an Actions secret that the owner creates. Today the editor is deployed by hand and went stale after words PR #3. Security review at high effort.",
+      "detail": "Cloudflare Workers Builds deploys the words-editor Worker when editor files change on words main, so no Cloudflare token is stored in GitHub (owner choice, 2026-12-31; replaces the GitHub Actions version in words PR #13, closed). The owner connects the repo in the dashboard; level 1 then merges the README change (words #16) and checks the first deploy.",
       "epic": "blog",
       "status": "in_progress",
       "depends_on": [
@@ -168,6 +169,13 @@
         {
           "gate": "G",
           "passed": false
+        }
+      ],
+      "merge_requests": [
+        {
+          "ref": "doyled-it/words#16",
+          "url": "https://github.com/doyled-it/words/pull/16",
+          "state": "open"
         }
       ]
     },
@@ -568,9 +576,9 @@
     {
       "id": "post-three-blueberries",
       "title": "What a California house actually costs",
-      "detail": "Post on the three-blueberries mortgage calculator (lender and true totals), from the public repo and live site; owner intro.",
+      "detail": "Post on the three-blueberries mortgage calculator (lender and true totals), from the public repo and live site; owner intro. Publish only after blueberries-truth is done.",
       "epic": "blog",
-      "status": "in_progress",
+      "status": "in_review",
       "depends_on": [
         "pipeline-proof"
       ],
@@ -578,11 +586,19 @@
       "gates": [
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/words/pull/15"
         },
         {
           "gate": "U",
           "passed": false
+        }
+      ],
+      "merge_requests": [
+        {
+          "ref": "doyled-it/words#15",
+          "url": "https://github.com/doyled-it/words/pull/15",
+          "state": "merged"
         }
       ]
     },
@@ -612,7 +628,7 @@
       "title": "How I set up agents to build software",
       "detail": "Post on the agentic-dev-setup workflow behind these projects, from the public repo; owner intro.",
       "epic": "blog",
-      "status": "in_progress",
+      "status": "in_review",
       "depends_on": [
         "pipeline-proof"
       ],
@@ -620,6 +636,66 @@
       "gates": [
         {
           "gate": "R",
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/words/pull/14"
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ],
+      "merge_requests": [
+        {
+          "ref": "doyled-it/words#14",
+          "url": "https://github.com/doyled-it/words/pull/14",
+          "state": "merged"
+        }
+      ]
+    },
+    {
+      "id": "post-ratchet",
+      "title": "The body fights back",
+      "detail": "Post on the ratchet weight-loss research data essay; every health citation checked; owner intro. Publish only after ratchet-truth is done.",
+      "epic": "blog",
+      "status": "in_review",
+      "depends_on": [
+        "pipeline-proof"
+      ],
+      "release": "blog",
+      "gates": [
+        {
+          "gate": "R",
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/words/pull/17"
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ],
+      "merge_requests": [
+        {
+          "ref": "doyled-it/words#17",
+          "url": "https://github.com/doyled-it/words/pull/17",
+          "state": "merged"
+        }
+      ]
+    },
+    {
+      "id": "blueberries-truth",
+      "title": "Make every three-blueberries claim true",
+      "detail": "Owner request, 2026-12-31: fix the privacy, license and loan limit problems the post review found, check every other claim on the site, then run one holistic review. The post waits for it.",
+      "epic": "blog",
+      "status": "in_progress",
+      "depends_on": [],
+      "release": "blog",
+      "gates": [
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "S",
           "passed": false
         },
         {
@@ -629,18 +705,20 @@
       ]
     },
     {
-      "id": "post-ratchet",
-      "title": "The body fights back",
-      "detail": "Post on the ratchet weight-loss research data essay; every health citation checked; owner intro.",
+      "id": "ratchet-truth",
+      "title": "Match the ratchet essay to its sources",
+      "detail": "Correct the 12 places where the live essay misstates or goes past its sources, then check every other health claim. A PR only; the owner decides on the merge. The post waits for it.",
       "epic": "blog",
-      "status": "to_do",
-      "depends_on": [
-        "pipeline-proof"
-      ],
+      "status": "in_progress",
+      "depends_on": [],
       "release": "blog",
       "gates": [
         {
           "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "S",
           "passed": false
         },
         {
@@ -790,6 +868,12 @@
       "author": "doyled-it-site level 1 (claude-opus-5-6)",
       "title": "Level 1 on Opus 5.6, leads on Sonnet 5.6",
       "text": "Owner model change. Implementers stay on Sonnet 5.5 and reviewers on Opus 4.8. The agentic-dev-setup post started in the fourth lead slot; ratchet is next."
+    },
+    {
+      "date": "2026-12-31",
+      "author": "doyled-it-site level 1 (claude-opus-5-6)",
+      "title": "Three more drafts merged; two project sites get truth fixes",
+      "text": "Drafts for agentic-dev-setup, three-blueberries and ratchet passed review and sit in words unpublished. The reviews found claims on the three-blueberries and ratchet sites that do not hold up, so both posts wait for fixes to those sites. The words editor will deploy through Cloudflare Workers Builds; the owner still has to connect it."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
