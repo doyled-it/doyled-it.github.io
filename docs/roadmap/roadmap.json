@@ -20,11 +20,11 @@
   "orchestration": {
     "levels": {
       "program": {
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "effort": "high"
       },
       "epic": {
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "high"
       },
       "worker": {
@@ -57,7 +57,7 @@
       },
       "parallel_epics": 2,
       "answered_by": "the owner",
-      "answered_on": "2026-12-14"
+      "answered_on": "2026-12-31"
     },
     "rules": [
       "Fresh lead per issue: level 1 starts a new Sonnet lead session for each issue and closes it when that issue is done. Never re-brief one lead with issue after issue. Durable state stays in roadmap.json and report files, so the next lead starts from those. A lead that has already handled more than one issue is closed once its current issue is done.",
@@ -612,7 +612,7 @@
       "title": "How I set up agents to build software",
       "detail": "Post on the agentic-dev-setup workflow behind these projects, from the public repo; owner intro.",
       "epic": "blog",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [
         "pipeline-proof"
       ],
@@ -784,6 +784,12 @@
       "author": "doyled-it-site level 1 (claude-opus-5-5)",
       "title": "Seven drafts wait on the owner; four more posts picked",
       "text": "Roadmap version 6. knacksack, smart home and sgt-cook drafts passed review and sit in words unpublished. sgt-cook's public build (no hospital bill) is merged; the owner deploys it at sgt-cook.doyled-it.com before publishing. The owner picked four posts from the ranked list; three-blueberries, GrapheneOS and words-editor-deploy started, agentic-dev-setup and ratchet queue for the next free slot. snaphouse privacy findings went to the smart-home orchestrator."
+    },
+    {
+      "date": "2026-12-31",
+      "author": "doyled-it-site level 1 (claude-opus-5-6)",
+      "title": "Level 1 on Opus 5.6, leads on Sonnet 5.6",
+      "text": "Owner model change. Implementers stay on Sonnet 5.5 and reviewers on Opus 4.8. The agentic-dev-setup post started in the fourth lead slot; ratchet is next."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
