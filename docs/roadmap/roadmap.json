@@ -1,6 +1,6 @@
 {
   "title": "doyled-it.com roadmap",
-  "version": "8",
+  "version": "9",
   "date": "2026-12-24",
   "agreed": true,
   "goal": "Make doyled-it.com the place for writing about the projects: a blog with clear labels for what the owner wrote and what AI drafted, posts for the current projects, big-eiffel on the site, and the broken or unused pieces (the old baseball stats site, the stale profile cards, stale PRs) fixed or removed.",
@@ -190,7 +190,7 @@
     {
       "id": "words-index",
       "title": "Make the post list worth clicking",
-      "detail": "Owner request, 2026-12-31: each post on /words/ shows a title, a subtitle saying what it is about, and an image. Adds an optional image to post front matter and the editor. The owner sees a mockup before anything is built.",
+      "detail": "Owner request, 2026-12-31: each post on /words/ shows a title, a subtitle saying what it is about, and an image. The owner picked the two-column card layout and asked that a post have both a subtitle and an image, with alt text, before it can be published. Unpublished drafts can still be saved without them.",
       "epic": "blog",
       "status": "in_progress",
       "depends_on": [
@@ -200,7 +200,9 @@
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-31"
         },
         {
           "gate": "R",
@@ -990,6 +992,12 @@
       "author": "doyled-it-site level 1 (claude-opus-5-6)",
       "title": "Owner asked for a richer post list",
       "text": "Roadmap version 8: words-index gives every post a subtitle and an image on /words/. Design approval (gate D) comes first. words-editor-deploy is done: its review passed, and words #22 added the notes the review asked for."
+    },
+    {
+      "date": "2026-12-31",
+      "author": "doyled-it-site level 1 (claude-opus-5-6)",
+      "title": "Owner picked the card layout for the post list",
+      "text": "Roadmap version 9: words-index passed design approval (gate D). A subtitle and an image are now required before a post is published, which is stricter than the first plan. Building has started. Review, the screen check and the owner's final approval are open."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
