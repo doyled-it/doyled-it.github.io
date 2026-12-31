@@ -406,6 +406,41 @@ test("publishWords refuses metadata hidden in comments or after the end of a pic
     }
   }));
 
+// The block Safari's engine puts in every PNG it saves, byte for byte: colour
+// space and pixel size.
+const safariExif =
+  "4d4d002a000000080001876900040000000100000 01a00000000" +
+  "0003a001000300000001000100 00a00200040000000100000640a003000400000001 0000042a00000000";
+
+test("publishWords accepts the size-only EXIF block Safari writes into a PNG, and nothing beyond it", () =>
+  withDirs(async (src, dest) => {
+    const exif = Buffer.from(safariExif.replaceAll(" ", ""), "hex");
+    assert.equal(exif.length, 68);
+    await writePost(src, "hi", "true");
+    await write(path.join(src, "hi/images/a.png"), png(["eXIf", exif]));
+    assert.deepEqual((await publishWords(src, dest)).published, ["hi"]);
+
+    const changed = (at, hex) => {
+      const copy = Buffer.from(exif);
+      copy.write(hex, at, "hex");
+      return copy;
+    };
+    const dirty = {
+      "a GPS pointer": changed(10, "8825"),
+      "a camera maker": changed(28, "010f"),
+      "text in place of a number": changed(30, "0002"),
+      "a further block": changed(64, "00000008"),
+      "bytes after the end": Buffer.concat([exif, Buffer.from("home")]),
+      "a shortened block": exif.subarray(0, 40),
+    };
+    for (const [what, bytes] of Object.entries(dirty)) {
+      await write(path.join(src, "hi/images/a.png"), png(["eXIf", bytes]));
+      const out = await publishWords(src, dest);
+      assert.deepEqual(out.held, ["hi"], what);
+      assert.match(out.problems[0], /images\/a\.png carries/, what);
+    }
+  }));
+
 test("publishWords refuses links, which would copy something other than what was checked", () =>
   withDirs(async (src, dest) => {
     await write(path.join(src, "draft/images/card.webp"), webp());
