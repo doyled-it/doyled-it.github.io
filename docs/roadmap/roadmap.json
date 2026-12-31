@@ -1,6 +1,6 @@
 {
   "title": "doyled-it.com roadmap",
-  "version": "4",
+  "version": "5",
   "date": "2026-12-24",
   "agreed": true,
   "goal": "Make doyled-it.com the place for writing about the projects: a blog with clear labels for what the owner wrote and what AI drafted, posts for the current projects, big-eiffel on the site, and the broken or unused pieces (the old baseball stats site, the stale profile cards, stale PRs) fixed or removed.",
@@ -262,7 +262,7 @@
       "title": "fourfold post",
       "detail": "Body drafted from the repo and site; owner intro. When it publishes, add its post link (blog icon) to the About this blog intro.",
       "epic": "blog",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [
         "intro-links",
         "pipeline-proof"
@@ -469,6 +469,48 @@
           "state": "merged"
         }
       ]
+    },
+    {
+      "id": "post-cuba",
+      "title": "Who decides for Cuba? post",
+      "detail": "Body drafted from the public cuba repo and the live essay at cuba.doyled-it.com; owner intro. The essay itself was researched and drafted by Claude, so the post says so. When it publishes, add its post link (blog icon) to the About this blog intro.",
+      "epic": "blog",
+      "status": "in_progress",
+      "depends_on": [
+        "pipeline-proof"
+      ],
+      "release": "blog",
+      "gates": [
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "post-sgt-cook",
+      "title": "sgt-cook post",
+      "detail": "A post about the private family site on Grandpa's World War II service, built from his papers. The site and its link stay private: the post never links or names the secret address, and shares only what the owner approves. Privacy review at high effort. Owner intro.",
+      "epic": "blog",
+      "status": "to_do",
+      "depends_on": [
+        "pipeline-proof"
+      ],
+      "release": "blog",
+      "gates": [
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ]
     }
   ],
   "timeline": [
@@ -587,6 +629,12 @@
       "author": "doyled-it-site level 1 (claude-opus-5-5)",
       "title": "big-eiffel and umps drafts merged unpublished",
       "text": "Both AI bodies passed an Opus 4.8 fact review and sit in words unpublished (words #6, #7). The projects page now links bigeiffel.doyled-it.com (site #34). Gate U waits for the owner to write each intro and publish. The umps post follows the repo: catchers challenge balls and batters challenge strikes."
+    },
+    {
+      "date": "2026-12-31",
+      "author": "doyled-it-site level 1 (claude-opus-5-5)",
+      "title": "Owner added cuba and sgt-cook posts",
+      "text": "Roadmap version 5: the owner asked for posts on two new projects. post-cuba starts now with post-fourfold. post-sgt-cook waits on the owner's privacy call for a private family site."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
