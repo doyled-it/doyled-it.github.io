@@ -1,6 +1,6 @@
 {
   "title": "doyled-it.com roadmap",
-  "version": "9",
+  "version": "10",
   "date": "2026-12-24",
   "agreed": true,
   "goal": "Make doyled-it.com the place for writing about the projects: a blog with clear labels for what the owner wrote and what AI drafted, posts for the current projects, big-eiffel on the site, and the broken or unused pieces (the old baseball stats site, the stale profile cards, stale PRs) fixed or removed.",
@@ -192,7 +192,7 @@
       "title": "Make the post list worth clicking",
       "detail": "Owner request, 2026-12-31: each post on /words/ shows a title, a subtitle saying what it is about, and an image. The owner picked the two-column card layout and asked that a post have both a subtitle and an image, with alt text, before it can be published. Unpublished drafts can still be saved without them.",
       "epic": "blog",
-      "status": "in_progress",
+      "status": "in_review",
       "depends_on": [
         "pipeline-proof"
       ],
@@ -206,15 +206,31 @@
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/doyled-it.github.io/pull/45"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/doyled-it.github.io/pull/45"
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-31"
+        }
+      ],
+      "merge_requests": [
+        {
+          "ref": "doyled-it/words#25",
+          "url": "https://github.com/doyled-it/words/pull/25",
+          "state": "merged"
+        },
+        {
+          "ref": "doyled-it/doyled-it.github.io#45",
+          "url": "https://github.com/doyled-it/doyled-it.github.io/pull/45",
+          "state": "merged"
         }
       ]
     },
@@ -743,8 +759,49 @@
       "title": "Make every three-blueberries claim true",
       "detail": "Owner request, 2026-12-31: fix the privacy, license and loan limit problems the post review found, check every other claim on the site, then run one holistic review. The post waits for it.",
       "epic": "blog",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [],
+      "release": "blog",
+      "gates": [
+        {
+          "gate": "R",
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/three-blueberries/pull/1"
+        },
+        {
+          "gate": "S",
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/three-blueberries/pull/1"
+        },
+        {
+          "gate": "U",
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-31"
+        }
+      ],
+      "merge_requests": [
+        {
+          "ref": "doyled-it/three-blueberries#1",
+          "url": "https://github.com/doyled-it/three-blueberries/pull/1",
+          "state": "merged"
+        },
+        {
+          "ref": "doyled-it/words#23",
+          "url": "https://github.com/doyled-it/words/pull/23",
+          "state": "merged"
+        }
+      ]
+    },
+    {
+      "id": "blueberries-data-refresh",
+      "title": "Refresh the three-blueberries market data",
+      "detail": "Owner request, 2026-12-31: bring the market data, which stops at March 2026, up to date, and score the forecast again with the new figures. The page dates the old figures until then. Also fix small leftovers: an income of zero shows Infinity%, a price of $1 crashes the page, and in rare cases the VA income card asks for slightly more than needed.",
+      "epic": "blog",
+      "status": "to_do",
+      "depends_on": [
+        "blueberries-truth"
+      ],
       "release": "blog",
       "gates": [
         {
@@ -998,6 +1055,12 @@
       "author": "doyled-it-site level 1 (claude-opus-5-6)",
       "title": "Owner picked the card layout for the post list",
       "text": "Roadmap version 9: words-index passed design approval (gate D). A subtitle and an image are now required before a post is published, which is stricter than the first plan. Building has started. Review, the screen check and the owner's final approval are open."
+    },
+    {
+      "date": "2026-12-31",
+      "author": "doyled-it-site level 1 (claude-opus-5-6)",
+      "title": "Post list and three-blueberries corrections are live",
+      "text": "Roadmap version 10. /words/ shows cards, and a post now needs a subtitle, an image and alt text to be published. words-index stays in review until the changed publish job has run once, which waits on a runner fix. blueberries-truth is done, so its post can be published once the owner writes the intro. The owner also agreed a data refresh for three-blueberries."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
