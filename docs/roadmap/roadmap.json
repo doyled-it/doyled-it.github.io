@@ -1,6 +1,6 @@
 {
   "title": "doyled-it.com roadmap",
-  "version": "12",
+  "version": "13",
   "date": "2026-12-24",
   "agreed": true,
   "goal": "Make doyled-it.com the place for writing about the projects: a blog with clear labels for what the owner wrote and what AI drafted, posts for the current projects, big-eiffel on the site, and the broken or unused pieces (the old baseball stats site, the stale profile cards, stale PRs) fixed or removed.",
@@ -798,7 +798,7 @@
       "title": "Refresh the three-blueberries market data",
       "detail": "Owner request, 2026-12-31: bring the market data, which stops at March 2026, up to date, and score the forecast again with the new figures. The page dates the old figures until then. Also fix small leftovers: an income of zero shows Infinity%, a price of $1 crashes the page, and in rare cases the VA income card asks for slightly more than needed.",
       "epic": "blog",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "blueberries-truth"
       ],
@@ -806,15 +806,31 @@
       "gates": [
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/three-blueberries/pull/2"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/three-blueberries/pull/2"
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-31"
+        }
+      ],
+      "merge_requests": [
+        {
+          "ref": "doyled-it/three-blueberries#2",
+          "url": "https://github.com/doyled-it/three-blueberries/pull/2",
+          "state": "merged"
+        },
+        {
+          "ref": "doyled-it/words#26",
+          "url": "https://github.com/doyled-it/words/pull/26",
+          "state": "merged"
         }
       ]
     },
@@ -1101,6 +1117,12 @@
       "author": "doyled-it-site level 1 (claude-opus-5-6)",
       "title": "iPhone picture fix added",
       "text": "Roadmap version 12. A simulator test found that none of six pictures added from an iPhone would pass the publish check, and that all six pass once the editor may run its WebP converter. The owner chose that fix. Security review and a test in the deployed editor are open."
+    },
+    {
+      "date": "2026-12-31",
+      "author": "doyled-it-site level 1 (claude-opus-5-6)",
+      "title": "Three-blueberries data is up to date",
+      "text": "Roadmap version 13. The owner approved the refresh and it is live, with prices through September 2026 and newer rates and incomes. The forecaster was scored again and still fails its own tests, and the page says so. The unpublished post matches the new figures."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
