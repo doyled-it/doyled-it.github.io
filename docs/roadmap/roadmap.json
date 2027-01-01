@@ -1,6 +1,6 @@
 {
   "title": "doyled-it.com roadmap",
-  "version": "11",
+  "version": "12",
   "date": "2026-12-24",
   "agreed": true,
   "goal": "Make doyled-it.com the place for writing about the projects: a blog with clear labels for what the owner wrote and what AI drafted, posts for the current projects, big-eiffel on the site, and the broken or unused pieces (the old baseball stats site, the stale profile cards, stale PRs) fixed or removed.",
@@ -857,6 +857,34 @@
           "state": "merged"
         }
       ]
+    },
+    {
+      "id": "iphone-pictures",
+      "title": "Accept iPhone photos in the words editor",
+      "detail": "Owner decision, 2026-12-31: pictures added from an iPhone are saved as large PNGs and held back at publishing, because the editor's security policy blocks its WebP converter in Safari. Allow the converter, pin the extra script to one version if possible, and test it in the deployed editor before calling it done.",
+      "epic": "blog",
+      "status": "in_progress",
+      "depends_on": [
+        "words-editor-deploy",
+        "words-index"
+      ],
+      "release": "blog",
+      "gates": [
+        {
+          "gate": "D",
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-31"
+        },
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "S",
+          "passed": false
+        }
+      ]
     }
   ],
   "timeline": [
@@ -1067,6 +1095,12 @@
       "author": "doyled-it-site level 1 (claude-opus-5-6)",
       "title": "Post list done, data refresh started",
       "text": "Roadmap version 11. The changed publish job has run successfully on GitHub, which was the last thing words-index waited for, so it is done. Work on the three-blueberries data refresh has started. Its review, screen check and the owner's approval are open."
+    },
+    {
+      "date": "2026-12-31",
+      "author": "doyled-it-site level 1 (claude-opus-5-6)",
+      "title": "iPhone picture fix added",
+      "text": "Roadmap version 12. A simulator test found that none of six pictures added from an iPhone would pass the publish check, and that all six pass once the editor may run its WebP converter. The owner chose that fix. Security review and a test in the deployed editor are open."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
